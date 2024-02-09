@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TutorialTwoScene.unity
     guid: 7eb8a70b83eb9de4f943c281c69296d0
+  - enabled: 1
+    path: Assets/Scenes/SettingScene.unity
+    guid: 779749f974137444a8c1b2fd1c3f5f58
   m_configObjects: {}
