@@ -156,9 +156,7 @@ public class GameManager : MonoBehaviour
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
         PrintBoard();
-
         ResetButtons();
-
         pieceSelected = null;
         moveInProgress = false;
 
@@ -205,7 +203,6 @@ public class GameManager : MonoBehaviour
     {
         if (column != 'A' && column != 'E' && row != '1' && row != '5')
         {
-            // TODO: ADD INVALID MOVE MADE TEXT
             PrintBoard();
             moveInProgress = false;
             pieceSelected = null;
@@ -223,7 +220,6 @@ public class GameManager : MonoBehaviour
             moveInProgress = false;
             pieceSelected = null;
             piece.GetComponent<SquareSelect>().isSelected = false;
-            // TODO: ADD INVALID MOVE MADE TEXT
             return false;
         }
         return true;
@@ -390,6 +386,7 @@ public class GameManager : MonoBehaviour
     public void UndoPieceSelect()
     {
         PrintBoard();
+        ResetButtons();
         moveInProgress = false;
         pieceSelected = null;
         return;
