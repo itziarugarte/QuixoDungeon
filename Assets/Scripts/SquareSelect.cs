@@ -22,8 +22,13 @@ public class SquareSelect : MonoBehaviour
 
     private void OnMouseDown()
     {
-        GameObject board = GameObject.Find("Board");
 
+        GameObject board = GameObject.Find("Board");
+        bool gameOver = board.GetComponent<GameManager>().isGameFinished;
+        if (gameOver)
+        {
+            return;
+        }
         if (isAvailableMove)
         {
             board.GetComponent<GameManager>().PlayMove(nameOfObject);

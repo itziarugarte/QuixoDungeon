@@ -30,6 +30,12 @@ public class GameManager : MonoBehaviour
         playerTurn = 'O';
         isGameFinished = false;
         moveInProgress = false;
+        playAgainButton.gameObject.SetActive(false);
+    }
+
+    private void Awake()
+    {
+        playAgainButton = GameObject.Find("PlayAgainBtn");
     }
 
     // Function that takes in potential piece to be moved and returns if move is valid
@@ -164,10 +170,14 @@ public class GameManager : MonoBehaviour
             if (isoWinner)
             {
                 Debug.Log("O Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
             }
 
         }
@@ -176,10 +186,14 @@ public class GameManager : MonoBehaviour
             if (isxWinner)
             {
                 Debug.Log("X Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
             }
         }
         return true;
