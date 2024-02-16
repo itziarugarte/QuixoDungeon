@@ -18,8 +18,8 @@ public class AIValueIteration : MonoBehaviour
 {
     public int layersToSearch = 2;
 
-    private List<MoveList> listOfMoves = new List<MoveList>(); 
-    private char[,] masterBoard = new char[5,5];
+    private List<MoveList> listOfMoves = new List<MoveList>();
+    private char[,] masterBoard = new char[5, 5];
     private char AIChar;
     private bool isOMove;
     private GameObject console;
@@ -37,23 +37,23 @@ public class AIValueIteration : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        console = GameObject.Find("Controller");
+        console = GameObject.Find("Board");
     }
 
     void Update()
     {
-        
+
     }
 
     // defining the action space, aka all possible actions on the board
     private List<string> AllPossibleActions(char[,] board)
     {
         List<string> currentListOfMoves = new List<string>();
-        if(board != null)
+        if (board != null)
         {
-            for(int i = 0; i < 5; i++)
+            for (int i = 0; i < 5; i++)
             {
-                if ((board[i, 0] == AIChar || board[i, 0] ==  '-') && i != 4) // check left side
+                if ((board[i, 0] == AIChar || board[i, 0] == '-') && i != 4) // check left side
                 {
                     currentListOfMoves.Add("A" + (i + 1) + " E" + (i + 1)); // Right Move
                     if (i != 0) currentListOfMoves.Add("A" + (i + 1) + " A1"); // Up Move
@@ -77,7 +77,7 @@ public class AIValueIteration : MonoBehaviour
                     if (i != 0) currentListOfMoves.Add(Convert.ToChar(i + 'A') + "5" + " A5"); // Left Move
                     currentListOfMoves.Add(Convert.ToChar(i + 'A') + "5 " + Convert.ToChar(i + 'A') + "1"); // Up Move
                 }
-            }      
+            }
         }
         return currentListOfMoves;
     }
@@ -92,9 +92,9 @@ public class AIValueIteration : MonoBehaviour
         else
             opponentChar = 'O';
 
-        if (console.GetComponent<BasicConsoleQuixo>().CheckWin(AIChar))
+        if (console.GetComponent<GameManager>().CheckWin(AIChar))
             reward += win_reward;
-        else if(console.GetComponent<BasicConsoleQuixo>().CheckWin(opponentChar))
+        else if (console.GetComponent<GameManager>().CheckWin(opponentChar))
             reward += loss_reward;
 
         else
@@ -131,7 +131,7 @@ public class AIValueIteration : MonoBehaviour
                 if (board[j, i] == controlChar)
                     colControl++;
             }
-            if(rowControl > 2)
+            if (rowControl > 2)
                 totalControl++;
             if (colControl > 2)
                 totalControl++;
@@ -288,7 +288,15 @@ public class AIValueIteration : MonoBehaviour
     public void StartAIMove(char[,] board)
     {
         listOfMoves = new List<MoveList>();
-        bool isOMove = console.GetComponent<BasicConsoleQuixo>().oMove;
+        bool isOMove;
+        if(console.GetComponent<GameManager>().playerTurn == 'O')
+        {
+             isOMove = true;
+        }
+        else
+        {
+            isOMove = false;
+        }
         if (isOMove)
             AIChar = 'O';
         else
