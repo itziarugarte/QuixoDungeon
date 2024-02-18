@@ -24,29 +24,29 @@ public class SquareSelect : MonoBehaviour
     {
 
         GameObject board = GameObject.Find("Board");
-        bool gameOver = board.GetComponent<GameManager>().isGameFinished;
+        bool gameOver = board.GetComponent<AIGameManager>().isGameFinished;
         if (gameOver)
         {
             return;
         }
         if (isAvailableMove)
         {
-            board.GetComponent<GameManager>().PlayMove(nameOfObject);
+            board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
             return;
         }
 
         if (isSelected)
         {
-            board.GetComponent<GameManager>().UndoPieceSelect();
+            board.GetComponent<AIGameManager>().UndoPieceSelect();
             isSelected = false;
             return;
         }
 
-        if (!board.GetComponent<GameManager>().moveInProgress)
+        if (!board.GetComponent<AIGameManager>().moveInProgress)
         {
             blueSprite.color = Color.blue;
             isSelected = true;
-            board.GetComponent<GameManager>().GetPieceToBeMoved(nameOfObject);
+            board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
 
         }
         else

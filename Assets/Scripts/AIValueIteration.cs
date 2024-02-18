@@ -92,9 +92,9 @@ public class AIValueIteration : MonoBehaviour
         else
             opponentChar = 'O';
 
-        if (console.GetComponent<GameManager>().CheckWin(AIChar))
+        if (console.GetComponent<AIGameManager>().CheckWin(AIChar))
             reward += win_reward;
-        else if (console.GetComponent<GameManager>().CheckWin(opponentChar))
+        else if (console.GetComponent<AIGameManager>().CheckWin(opponentChar))
             reward += loss_reward;
 
         else
@@ -289,7 +289,7 @@ public class AIValueIteration : MonoBehaviour
     {
         listOfMoves = new List<MoveList>();
         bool isOMove;
-        if(console.GetComponent<GameManager>().playerTurn == 'O')
+        if (console.GetComponent<AIGameManager>().playerTurn == 'O')
         {
              isOMove = true;
         }
@@ -323,8 +323,9 @@ public class AIValueIteration : MonoBehaviour
         string firstSelectedPiece = Convert.ToString(listOfMoves[optimalMove].moveToMake[0]) + Convert.ToString(listOfMoves[optimalMove].moveToMake[1]);
         string secondSelectedPiece = Convert.ToString(listOfMoves[optimalMove].moveToMake[3]) + Convert.ToString(listOfMoves[optimalMove].moveToMake[4]);
 
-        console.SendMessage("GetMove", firstSelectedPiece);
-        console.SendMessage("PlayMove", secondSelectedPiece);
+        console.GetComponent<AIGameManager>().PlayAIMove(firstSelectedPiece, secondSelectedPiece);
+        //console.SendMessage("GetPieceToBeMoved", firstSelectedPiece);
+        //console.SendMessage("PlayMove", secondSelectedPiece);
     }
 
     private void IterateBoards(char[,] board, int layers, List<MoveList> moveSet, short originalBranch = 0)
