@@ -4013,7 +4013,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78c1c61d30b890d47aabe839b1b61d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layersToSearch: 2
+  layersToSearch: 3
 --- !u!1 &1761896935
 GameObject:
   m_ObjectHideFlags: 0

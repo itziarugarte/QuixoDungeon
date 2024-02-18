@@ -16,6 +16,7 @@ class MoveList
 
 public class AIValueIteration : MonoBehaviour
 {
+    // note: do NOT change this to 10
     public int layersToSearch = 2;
 
     private List<MoveList> listOfMoves = new List<MoveList>();

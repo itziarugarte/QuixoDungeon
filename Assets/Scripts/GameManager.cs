@@ -195,7 +195,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if(playerTurn == 'X' && !isGameFinished)
+        if(playerTurn == 'O' && !isGameFinished)
             gameObject.GetComponent<AIValueIteration>().StartAIMove(board);
 
         return true;
