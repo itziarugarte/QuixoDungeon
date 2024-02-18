@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' }
        };
-        playerTurn = 'O';
+        playerTurn = 'X';
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
@@ -194,6 +194,10 @@ public class GameManager : MonoBehaviour
                 playAgainButton.gameObject.SetActive(true);
             }
         }
+
+        if(playerTurn == 'O' && !isGameFinished)
+            gameObject.GetComponent<AIValueIteration>().StartAIMove(board);
+
         return true;
     }
 
