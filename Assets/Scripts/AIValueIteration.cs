@@ -21,14 +21,15 @@ public class AIValueIteration : MonoBehaviour
     private List<MoveList> listOfMoves = new List<MoveList>();
     private char[,] masterBoard = new char[5, 5];
     private char AIChar;
-    private bool isOMove;
+    private char opponentChar;
+    private bool isAIMove;
     private GameObject console;
     private string sendToPositionString;
     private short layersDeep = 0;
 
     // rewards for the reward system function for the AI
     private const short win_reward = 10;
-    private const short loss_reward = -10;
+    private const short loss_reward = -30;
     private const short draw_reward = 1;
     private const short tile_reward = 1;
     private const short rowcol_reward = 2;
@@ -82,19 +83,18 @@ public class AIValueIteration : MonoBehaviour
         return currentListOfMoves;
     }
 
-    private int RewardSystem(char[,] board)
+    private int RewardSystem(char[,] board, int layer)
     {
         int reward = 0;
-        char opponentChar;
 
-        if (AIChar == 'O')
-            opponentChar = 'X';
-        else
-            opponentChar = 'O';
-
-        if (console.GetComponent<GameManager>().CheckWin(AIChar))
-            reward += win_reward;
-        else if (console.GetComponent<GameManager>().CheckWin(opponentChar))
+        if (CheckSimWin(AIChar, board))
+        {
+            if (layer == 0)
+                reward += (win_reward * 500);
+            else
+                reward += win_reward;
+        }
+        else if (CheckSimWin(opponentChar, board))
             reward += loss_reward;
 
         else
@@ -173,7 +173,30 @@ public class AIValueIteration : MonoBehaviour
         return false;
     }
 
-    private bool SimulateMove(char[,] board, MoveList moveSet, int currentLayer, short currentBranch)
+    public bool CheckSimWin(char letter, char[,] board)
+    {
+        // Check Columns for Winner
+        if (board[0, 0] == letter && board[1, 0] == letter && board[2, 0] == letter && board[3, 0] == letter && board[4, 0] == letter) return true;
+        if (board[0, 1] == letter && board[1, 1] == letter && board[2, 1] == letter && board[3, 1] == letter && board[4, 1] == letter) return true;
+        if (board[0, 2] == letter && board[1, 2] == letter && board[2, 2] == letter && board[3, 2] == letter && board[4, 2] == letter) return true;
+        if (board[0, 3] == letter && board[1, 3] == letter && board[2, 3] == letter && board[3, 3] == letter && board[4, 3] == letter) return true;
+        if (board[0, 4] == letter && board[1, 4] == letter && board[2, 4] == letter && board[3, 4] == letter && board[4, 4] == letter) return true;
+
+        // Check Rows for Winner
+        if (board[0, 0] == letter && board[0, 1] == letter && board[0, 2] == letter && board[0, 3] == letter && board[0, 4] == letter) return true;
+        if (board[1, 0] == letter && board[1, 1] == letter && board[1, 2] == letter && board[1, 3] == letter && board[1, 4] == letter) return true;
+        if (board[2, 0] == letter && board[2, 1] == letter && board[2, 2] == letter && board[2, 3] == letter && board[2, 4] == letter) return true;
+        if (board[3, 0] == letter && board[3, 1] == letter && board[3, 2] == letter && board[3, 3] == letter && board[3, 4] == letter) return true;
+        if (board[4, 0] == letter && board[4, 1] == letter && board[4, 2] == letter && board[4, 3] == letter && board[4, 4] == letter) return true;
+
+        // Check Diagonals for Winner
+        if (board[0, 0] == letter && board[1, 1] == letter && board[2, 2] == letter && board[3, 3] == letter && board[4, 4] == letter) return true;
+        if (board[0, 4] == letter && board[1, 3] == letter && board[2, 2] == letter && board[3, 1] == letter && board[4, 0] == letter) return true;
+
+        return false;
+    }
+
+    private bool SimulateMove(char[,] board, MoveList moveSet, int currentLayer, short currentBranch, bool isAITurn)
     {
 
         char[,] currentBoard = new char[5, 5];
@@ -186,7 +209,10 @@ public class AIValueIteration : MonoBehaviour
         int row = (int)sendToPositionString[1] - '1';
 
         // changes the character value at the specified part of the board.
-        currentBoard[row, column] = AIChar;
+        if (isAITurn)
+            currentBoard[row, column] = AIChar;
+        else
+            currentBoard[row, column] = opponentChar;
 
         char temp = currentBoard[row, column];
 
@@ -279,8 +305,8 @@ public class AIValueIteration : MonoBehaviour
             moveLists.Add(move);
         }
 
-        IterateBoards(currentBoard, currentLayer + 1, moveLists, currentBranch);
-        listOfMoves[currentBranch].rewardWorth += RewardSystem(currentBoard);
+        IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, currentBranch);
+        listOfMoves[currentBranch].rewardWorth += RewardSystem(currentBoard, currentLayer);
 
         return true;
     }
@@ -288,6 +314,7 @@ public class AIValueIteration : MonoBehaviour
     public void StartAIMove(char[,] board)
     {
         listOfMoves = new List<MoveList>();
+        isAIMove = true;
         bool isOMove;
         if(console.GetComponent<GameManager>().playerTurn == 'O')
         {
@@ -298,9 +325,15 @@ public class AIValueIteration : MonoBehaviour
             isOMove = false;
         }
         if (isOMove)
+        {
             AIChar = 'O';
+            opponentChar = 'X';
+        }
         else
+        {
             AIChar = 'X';
+            opponentChar = 'O';
+        }
 
         masterBoard = board;
         layersDeep = 0;
@@ -317,26 +350,26 @@ public class AIValueIteration : MonoBehaviour
             move.branch = (short)i;
             listOfMoves.Add(move);
         }
-        IterateBoards(moveToMake, layersDeep, listOfMoves);
+        IterateBoards(moveToMake, layersDeep, listOfMoves, isAIMove);
 
         int optimalMove = FindMaxReward(listOfMoves);
         string firstSelectedPiece = Convert.ToString(listOfMoves[optimalMove].moveToMake[0]) + Convert.ToString(listOfMoves[optimalMove].moveToMake[1]);
         string secondSelectedPiece = Convert.ToString(listOfMoves[optimalMove].moveToMake[3]) + Convert.ToString(listOfMoves[optimalMove].moveToMake[4]);
 
-        console.SendMessage("GetMove", firstSelectedPiece);
+        console.SendMessage("GetPieceToBeMoved", firstSelectedPiece);
         console.SendMessage("PlayMove", secondSelectedPiece);
     }
 
-    private void IterateBoards(char[,] board, int layers, List<MoveList> moveSet, short originalBranch = 0)
+    private void IterateBoards(char[,] board, int layers, List<MoveList> moveSet, bool isAITurn, short originalBranch = 0)
     {
         if (layersToSearch != layers)
         {
             foreach (var move in moveSet)
             {
                 if (layers == 0)
-                    SimulateMove(board, move, layers, move.branch);
+                    SimulateMove(board, move, layers, move.branch, isAIMove);
                 else
-                    SimulateMove(board, move, layers, originalBranch);
+                    SimulateMove(board, move, layers, originalBranch, isAIMove);
             }
         }
     }
