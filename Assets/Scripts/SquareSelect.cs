@@ -20,9 +20,46 @@ public class SquareSelect : MonoBehaviour
         isSelected = false;
     }
 
-    private void OnMouseDown()
+    void AIScript()
     {
+        GameObject board = GameObject.Find("Board");
+        if (board.GetComponent<AIGameManager>() == null)
+        {
+            Debug.Log("NON-AI");
+        }
+        bool gameOver = board.GetComponent<AIGameManager>().isGameFinished;
+        if (gameOver)
+        {
+            return;
+        }
+        if (isAvailableMove)
+        {
+            board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
+            return;
+        }
 
+        if (isSelected)
+        {
+            board.GetComponent<AIGameManager>().UndoPieceSelect();
+            isSelected = false;
+            return;
+        }
+
+        if (!board.GetComponent<AIGameManager>().moveInProgress)
+        {
+            blueSprite.color = Color.blue;
+            isSelected = true;
+            board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+
+        }
+        else
+        {
+            isSelected = false;
+        }
+    }
+
+    void OfflineScript()
+    {
         GameObject board = GameObject.Find("Board");
         bool gameOver = board.GetComponent<GameManager>().isGameFinished;
         if (gameOver)
@@ -53,5 +90,57 @@ public class SquareSelect : MonoBehaviour
         {
             isSelected = false;
         }
+    }
+
+    private void OnMouseDown()
+    {
+        GameObject board = GameObject.Find("Board");
+
+        if (board.GetComponent<AIGameManager>() != null)
+        {
+            AIScript();
+        }
+        else
+        {
+            OfflineScript();
+            Debug.Log("NON-AI");
+        }
+
+
+
+        //GameObject board = GameObject.Find("Board");
+        //if (board.GetComponent<AIGameManager>() == null )
+        //{
+        //    Debug.Log("NON-AI");
+        //}
+        //bool gameOver = board.GetComponent<AIGameManager>().isGameFinished;
+        //if (gameOver)
+        //{
+        //    return;
+        //}
+        //if (isAvailableMove)
+        //{
+        //    board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
+        //    return;
+        //}
+
+        //if (isSelected)
+        //{
+        //    board.GetComponent<AIGameManager>().UndoPieceSelect();
+        //    isSelected = false;
+        //    return;
+        //}
+
+        //if (!board.GetComponent<AIGameManager>().moveInProgress)
+        //{
+        //    blueSprite.color = Color.blue;
+        //    isSelected = true;
+        //    board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+
+        //}
+        //else
+        //{
+        //    isSelected = false;
+        //}
     }
 }
