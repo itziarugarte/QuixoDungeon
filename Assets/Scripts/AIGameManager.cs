@@ -339,8 +339,8 @@ public class AIGameManager : MonoBehaviour
                 playAgainButton.gameObject.SetActive(true);
             }
         }
-        GameObject a = GameObject.Find("Board");
-        a.GetComponent<AIValueIteration>().StartAIMove(board);
+        GameObject AI = GameObject.Find("Board");
+        AI.GetComponent<AIValueIteration>().StartAIMove(board);
         return true;
     }
 
