@@ -13,6 +13,10 @@ public class GameManager : MonoBehaviour
     public bool moveInProgress;
     public bool isGameFinished;
 
+    public Sprite nullSprite;
+    public Sprite OSprite;
+    public Sprite XSprite;
+
     // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
 
@@ -31,6 +35,7 @@ public class GameManager : MonoBehaviour
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
+        PrintBoard();
     }
 
     private void Awake()
@@ -406,14 +411,23 @@ public class GameManager : MonoBehaviour
 
                 boardPiece = (col + row);
                 GameObject gameObject = GameObject.Find(boardPiece);
-                SpriteRenderer colorPicker = gameObject.GetComponent<SpriteRenderer>();
+                SpriteRenderer spritePicker = gameObject.GetComponent<SpriteRenderer>();
 
                 if (board[i, j] == 'O')
-                    colorPicker.color = Color.red;
+                {
+                    spritePicker.sprite = OSprite;
+                    spritePicker.color = Color.white;
+                }
                 else if (board[i, j] == 'X')
-                    colorPicker.color = Color.green;
+                {
+                    spritePicker.sprite = XSprite;
+                    spritePicker.color = Color.white;
+                }
                 else
-                    colorPicker.color = Color.white;
+                {
+                    spritePicker.sprite = nullSprite;
+                    spritePicker.color = Color.white;
+                }
 
             }
         }
