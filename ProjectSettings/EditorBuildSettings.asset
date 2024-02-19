@@ -4,5 +4,44 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainScene.unity
+    guid: 1820e5411e3c7dd45b86b8445bdb4ba0
+  - enabled: 1
+    path: Assets/Scenes/TutorialThreeScene.unity
+    guid: 24308afdec7bb514ca0e0e219c30452c
+  - enabled: 1
+    path: Assets/Scenes/TutorialTwoScene.unity
+    guid: 7eb8a70b83eb9de4f943c281c69296d0
+  - enabled: 1
+    path: Assets/Scenes/TutorialOneScene.unity
+    guid: d35a015a86ef8fc47b49a947e6c85746
+  - enabled: 1
+    path: Assets/Scenes/SettingScene.unity
+    guid: 779749f974137444a8c1b2fd1c3f5f58
+  - enabled: 1
+    path: Assets/Scenes/AIGameScene.unity
+    guid: c37601ad913a10e4c963cdc724c55d59
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 8a4a2bfb2e9da0146ae4c86c7778d855
+  - enabled: 1
+    path: Assets/Scenes/HostGameScene.unity
+    guid: a7abb1c09f978c141837b81ac4f0209f
+  - enabled: 1
+    path: Assets/Scenes/JoinGameScene.unity
+    guid: 1a264c35f13c71f4a9996fbfdec774ea
+  - enabled: 1
+    path: Assets/Scenes/Lobby.unity
+    guid: de93aaa71cb474638ab440b208f03b16
+  - enabled: 1
+    path: Assets/Scenes/ModeScene.unity
+    guid: 1034fc70fb29a6d418ae401d37bf8b05
+  - enabled: 1
+    path: Assets/Scenes/MultiplayerGameScene.unity
+    guid: 82f5665cffaa2de44b626c75481eb765
+  - enabled: 1
+    path: Assets/Scenes/PlayOptionScene.unity
+    guid: a615d5c4ddfce8347a7825fe1dcec2c7
   m_configObjects: {}
