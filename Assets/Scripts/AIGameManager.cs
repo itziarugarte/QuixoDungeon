@@ -345,7 +345,8 @@ public class AIGameManager : MonoBehaviour
             }
         }
         GameObject AI = GameObject.Find("Board");
-        AI.GetComponent<AIValueIteration>().StartAIMove(board);
+        if (!isGameFinished)
+            AI.GetComponent<AIValueIteration>().StartAIMove(board);
         return true;
     }
 

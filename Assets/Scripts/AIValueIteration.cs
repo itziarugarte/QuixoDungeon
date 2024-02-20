@@ -31,7 +31,6 @@ public class AIValueIteration : MonoBehaviour
     // rewards for the reward system function for the AI
     private const short win_reward = 10;
     private const short loss_reward = -30;
-    private const short draw_reward = 1;
     private const short tile_reward = 1;
     private const short rowcol_reward = 2;
     private const short nearWin_reward = 3;
@@ -217,81 +216,17 @@ public class AIValueIteration : MonoBehaviour
 
         char temp = currentBoard[row, column];
 
-        //Top Left
-        if (selectedBoardPosition == "A1")
+        if (selectedBoardPosition[0] == sendToPositionString[0])
         {
-            if (sendToPositionString != "A5" && sendToPositionString != "E1") return false;
-            if (sendToPositionString == "A5") currentBoard = DownMove(row, column, currentBoard);
-            if (sendToPositionString == "E1") currentBoard = RightMove(row, column, currentBoard);
+            if (selectedBoardPosition[1] < sendToPositionString[1]) currentBoard = DownMove(row, column, currentBoard);
+            else if (selectedBoardPosition[1] > sendToPositionString[1]) currentBoard = UpMove(row, column, currentBoard);
         }
-        // Bottom Left
-        else if (selectedBoardPosition == "A5")
+        else if (selectedBoardPosition[1] == sendToPositionString[1])
         {
-            if (sendToPositionString != "A1" && sendToPositionString != "E5") return false;
-            if (sendToPositionString == "A1") currentBoard = UpMove(row, column, currentBoard);
-            if (sendToPositionString == "E5") currentBoard = RightMove(row, column, currentBoard);
-        }
-        // Top Right
-        else if (selectedBoardPosition == "E1")
-        {
-            if (sendToPositionString != "A1" && sendToPositionString != "E5") return false;
-            if (sendToPositionString == "A1") currentBoard = LeftMove(row, column, currentBoard);
-            if (sendToPositionString == "E5") currentBoard = DownMove(row, column, currentBoard);
-        }
-        // Bottom Right
-        else if (selectedBoardPosition == "E5")
-        {
-            if (sendToPositionString != "A5" && sendToPositionString != "E1") return false;
-            if (sendToPositionString == "A5") currentBoard = LeftMove(row, column, currentBoard);
-            if (sendToPositionString == "E1") currentBoard = UpMove(row, column, currentBoard);
+            if (selectedBoardPosition[1] < sendToPositionString[1]) currentBoard = RightMove(row, column, currentBoard);
+            else if (selectedBoardPosition[1] > sendToPositionString[1]) currentBoard = LeftMove(row, column, currentBoard);
         }
 
-        else
-        {
-            // Top Row
-            if (selectedBoardPosition[1] == '1')
-            {
-                string potentialPosition = selectedBoardPosition[0] + "5";
-
-                if (sendToPositionString != "A1" && sendToPositionString != "E1" && sendToPositionString != potentialPosition) return false;
-                if (sendToPositionString == "A1") currentBoard = LeftMove(row, column, currentBoard);
-                else if (sendToPositionString == "E1") currentBoard = RightMove(row, column, currentBoard);
-                else currentBoard = DownMove(row, column, currentBoard);
-            }
-            // Bottom Row
-            else if (selectedBoardPosition[1] == '5')
-            {
-                string potentialPosition = selectedBoardPosition[0] + "1";
-
-                if (sendToPositionString != "A5" && sendToPositionString != "E5" && sendToPositionString != potentialPosition) return false;
-                if (sendToPositionString == "A5") currentBoard = LeftMove(row, column, currentBoard);
-                else if (sendToPositionString == "E5") currentBoard = RightMove(row, column, currentBoard);
-                else currentBoard = UpMove(row, column, currentBoard);
-            }
-
-            // Left column
-            else if (selectedBoardPosition[0] == 'A')
-            {
-                string potentialPosition = "E" + selectedBoardPosition[1];
-
-                if (sendToPositionString != "A1" && sendToPositionString != "A5" && sendToPositionString != potentialPosition) return false;
-                if (sendToPositionString == "A1") currentBoard = UpMove(row, column, currentBoard);
-                else if (sendToPositionString == "A5") currentBoard = DownMove(row, column, currentBoard);
-                else currentBoard = RightMove(row, column, currentBoard);
-
-            }
-            // Right column
-            else if ((sendToPositionString[0] == 'E'))
-            {
-                string potentialPosition = "A" + selectedBoardPosition[1];
-
-                if (sendToPositionString != "E1" && sendToPositionString != "E5" && sendToPositionString != potentialPosition) return false;
-
-                if (sendToPositionString == "E1") currentBoard = UpMove(row, column, currentBoard);
-                else if (sendToPositionString == "E5") currentBoard = DownMove(row, column, currentBoard);
-                else currentBoard = LeftMove(row, column, currentBoard);
-            }
-        }
 
         currentBoard[(int)sendToPositionString[1] - '1', (int)sendToPositionString[0] - 'A'] = temp;
 
@@ -306,7 +241,8 @@ public class AIValueIteration : MonoBehaviour
             moveLists.Add(move);
         }
 
-        IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, currentBranch);
+        if (masterBoard != board)
+            IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, currentBranch);
         listOfMoves[currentBranch].rewardWorth += RewardSystem(currentBoard, currentLayer);
 
         return true;
