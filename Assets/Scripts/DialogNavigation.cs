@@ -58,5 +58,11 @@ public class DialogNavigation : MonoBehaviour
         {
             dialogPanels[i].SetActive(false);
         }
+        currentPanelIndex = 0;
+    }
+
+    public void OpenPanel()
+    {
+        ShowPanel(0);
     }
 }

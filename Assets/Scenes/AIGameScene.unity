@@ -3473,8 +3473,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
-        m_MethodName: ShowPanel
-        m_Mode: 3
+        m_MethodName: OpenPanel
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
