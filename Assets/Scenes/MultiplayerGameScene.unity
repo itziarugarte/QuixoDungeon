@@ -3882,12 +3882,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'The game ends whe you or your opponent achieves 5 in a row with your assigned
-    symbol.
+  m_text: 'The game ends when you or your opponent achieves 5 in a row with your
+    assigned symbol.
 
 
-    Achieving 5 in a row with your opponent''s symbol (and vice versa)
-    results in a loss, even if you achieved 5 in a row with your symbol.'
+    Achieving 5 in a row with your opponent''s symbol (and
+    vice versa) results in a loss, even if you achieved 5 in a row with your symbol.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f7b3de3f880ca49a08beb964b680626d, type: 2}
   m_sharedMaterial: {fileID: 7827136263026126733, guid: f7b3de3f880ca49a08beb964b680626d, type: 2}
