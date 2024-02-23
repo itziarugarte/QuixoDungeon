@@ -30,10 +30,10 @@ public class AIValueIteration : MonoBehaviour
 
     // rewards for the reward system function for the AI
     private const short win_reward = 10;
-    private const short loss_reward = -30;
-    private const short tile_reward = 1;
-    private const short rowcol_reward = 2;
-    private const short nearWin_reward = 3;
+    private const short loss_reward = -50;
+    private const short tile_reward = 2;
+    private const short rowcol_reward = 3;
+    private const short nearWin_reward = 5;
 
     // Start is called before the first frame update
     void Start()
@@ -210,7 +210,12 @@ public class AIValueIteration : MonoBehaviour
 
         // changes the character value at the specified part of the board.
         if (isAITurn)
-            currentBoard[row, column] = AIChar;
+        {
+            if (currentBoard[selectedBoardPosition[1] - '1', selectedBoardPosition[0] - 'A'] != AIChar)
+                currentBoard[row, column] = AIChar;
+            else
+                listOfMoves[currentBranch].rewardWorth -= 1;
+        }
         else
             currentBoard[row, column] = opponentChar;
 
@@ -230,6 +235,8 @@ public class AIValueIteration : MonoBehaviour
 
         currentBoard[(int)sendToPositionString[1] - '1', (int)sendToPositionString[0] - 'A'] = temp;
 
+        listOfMoves[currentBranch].rewardWorth += RewardSystem(currentBoard, currentLayer);
+
         List<string> moveList = AllPossibleActions(currentBoard);
         List<MoveList> moveLists = new List<MoveList>();
         MoveList move = new MoveList();
@@ -241,9 +248,8 @@ public class AIValueIteration : MonoBehaviour
             moveLists.Add(move);
         }
 
-        if (masterBoard != board)
+        if (masterBoard != board /*&& FindAverageReward(listOfMoves) < listOfMoves[currentBranch].rewardWorth*/ && (!CheckSimWin(AIChar, board) || !CheckSimWin(opponentChar, board)))
             IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, currentBranch);
-        listOfMoves[currentBranch].rewardWorth += RewardSystem(currentBoard, currentLayer);
 
         return true;
     }
@@ -300,7 +306,7 @@ public class AIValueIteration : MonoBehaviour
 
     private void IterateBoards(char[,] board, int layers, List<MoveList> moveSet, bool isAITurn, short originalBranch = 0)
     {
-        if (layersToSearch != layers)
+        if (layersToSearch > layers)
         {
             foreach (var move in moveSet)
             {
@@ -310,6 +316,16 @@ public class AIValueIteration : MonoBehaviour
                     SimulateMove(board, move, layers, originalBranch, isAIMove);
             }
         }
+    }
+
+    private int FindAverageReward(List<MoveList> moveSet)
+    {
+        int sum = 0;
+        foreach (var move in moveSet)
+        {
+            sum += move.rewardWorth;
+        }
+        return sum / moveSet.Count;
     }
 
     //General structure from stack overflow at https://stackoverflow.com/questions/3464934/get-max-value-from-listmytype
