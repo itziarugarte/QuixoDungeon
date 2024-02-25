@@ -25,7 +25,6 @@ public class AIValueIteration : MonoBehaviour
     private char opponentChar;
     private bool isAIMove;
     private GameObject console;
-    private string sendToPositionString;
     private short layersDeep = 0;
 
     // rewards for the reward system function for the AI
@@ -97,9 +96,10 @@ public class AIValueIteration : MonoBehaviour
         else if (CheckSimWin(opponentChar, board))
         {
             if (layer == 0 || layer == 1)
-                reward += (loss_reward * 100);
+                reward += (loss_reward * 1000);
             else
                 reward += loss_reward;
+            PrintBoard(board);
         }
 
         else
@@ -201,7 +201,7 @@ public class AIValueIteration : MonoBehaviour
         return false;
     }
 
-    private bool SimulateMove(char[,] board, MoveList moveSet, int currentLayer, short currentBranch, bool isAITurn)
+    private bool SimulateMove(char[,] board, MoveList moveSet, int currentLayer, short currentBranch, bool isAITurn, bool pruned = true)
     {
 
         char[,] currentBoard = new char[5, 5];
@@ -253,15 +253,23 @@ public class AIValueIteration : MonoBehaviour
             moveLists.Add(move);
         }
 
-        if (masterBoard != board /*&& FindAverageReward(listOfMoves) < listOfMoves[currentBranch].rewardWorth*/ && (!CheckSimWin(AIChar, board) || !CheckSimWin(opponentChar, board)))
-            IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, currentBranch);
+        //if (masterBoard != board /*&& FindAverageReward(listOfMoves) < listOfMoves[currentBranch].rewardWorth*/ && (!CheckSimWin(AIChar, board) || !CheckSimWin(opponentChar, board)))
+        //    IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, currentBranch);
+
+        if (masterBoard != board && pruned && (!CheckSimWin(AIChar, board) || !CheckSimWin(opponentChar, board)))
+        {
+            if(currentLayer % 2 == 0)
+                IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, false, currentBranch);
+            else
+                IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, true, currentBranch);
+        }
 
         return true;
     }
 
     void PrintBoard(char[,] board)
     {
-        string printedBoard = new string("");
+        string printedBoard = new string("\n");
         for (int i = 0; i < 5; i++)
         {
             for(int j = 0; j < 5; j++)
@@ -275,19 +283,15 @@ public class AIValueIteration : MonoBehaviour
 
     public void StartAIMove(char[,] board)
     {
-        PrintBoard(board);
-
         listOfMoves = new List<MoveList>();
         isAIMove = true;
         bool isOMove;
+
         if(console.GetComponent<AIGameManager>().playerTurn == 'O')
-        {
              isOMove = true;
-        }
         else
-        {
             isOMove = false;
-        }
+
         if (isOMove)
         {
             AIChar = 'O';
@@ -325,16 +329,29 @@ public class AIValueIteration : MonoBehaviour
         //console.SendMessage("PlayMove", secondSelectedPiece);
     }
 
-    private void IterateBoards(char[,] board, int layers, List<MoveList> moveSet, bool isAITurn, short originalBranch = 0)
+    private void IterateBoards(char[,] board, int layers, List<MoveList> moveSet, bool isAITurn, bool pruned = false, short originalBranch = 0)
     {
         if (layersToSearch > layers)
         {
             foreach (var move in moveSet)
             {
                 if (layers == 0)
-                    SimulateMove(board, move, layers, move.branch, isAIMove);
+                {
+                    SimulateMove(board, move, layers, move.branch, isAITurn, pruned);
+                }
                 else
-                    SimulateMove(board, move, layers, originalBranch, isAIMove);
+                    SimulateMove(board, move, layers, originalBranch, isAITurn);
+            }
+            if(!pruned)
+            {
+                List<MoveList> moves = new();
+                int average = FindAverageReward(moveSet);
+                foreach (var move in moveSet)
+                {
+                    if(move.rewardWorth > average)
+                        moves.Add(move);
+                }
+                IterateBoards(board, layers, moves, isAIMove, true);
             }
         }
     }
