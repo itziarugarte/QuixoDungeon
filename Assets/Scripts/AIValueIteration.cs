@@ -95,7 +95,12 @@ public class AIValueIteration : MonoBehaviour
                 reward += win_reward;
         }
         else if (CheckSimWin(opponentChar, board))
-            reward += loss_reward;
+        {
+            if (layer == 0 || layer == 1)
+                reward += (loss_reward * 100);
+            else
+                reward += loss_reward;
+        }
 
         else
         {
@@ -205,8 +210,8 @@ public class AIValueIteration : MonoBehaviour
         string sendToPositionString = moveSet.moveToMake[3].ToString() + moveSet.moveToMake[4].ToString();
         string selectedBoardPosition = moveSet.moveToMake[0].ToString() + moveSet.moveToMake[1].ToString();
 
-        int column = (int)sendToPositionString[0] - 'A';
-        int row = (int)sendToPositionString[1] - '1';
+        int column = (int)selectedBoardPosition[0] - 'A';
+        int row = (int)selectedBoardPosition[1] - '1';
 
         // changes the character value at the specified part of the board.
         if (isAITurn)
@@ -254,8 +259,24 @@ public class AIValueIteration : MonoBehaviour
         return true;
     }
 
+    void PrintBoard(char[,] board)
+    {
+        string printedBoard = new string("");
+        for (int i = 0; i < 5; i++)
+        {
+            for(int j = 0; j < 5; j++)
+            {
+                printedBoard += (board[i, j] + " ");
+            }
+            printedBoard += "\n";
+        }
+        Debug.Log(printedBoard);
+    }
+
     public void StartAIMove(char[,] board)
     {
+        PrintBoard(board);
+
         listOfMoves = new List<MoveList>();
         isAIMove = true;
         bool isOMove;
