@@ -258,10 +258,7 @@ public class AIValueIteration : MonoBehaviour
 
         if (masterBoard != board && pruned && (!CheckSimWin(AIChar, board) || !CheckSimWin(opponentChar, board)))
         {
-            if(currentLayer % 2 == 0)
-                IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, false, currentBranch);
-            else
-                IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, true, currentBranch);
+            IterateBoards(currentBoard, currentLayer + 1, moveLists, !isAITurn, true, currentBranch);
         }
 
         return true;
@@ -345,7 +342,7 @@ public class AIValueIteration : MonoBehaviour
             if(!pruned)
             {
                 List<MoveList> moves = new();
-                int average = FindAverageReward(moveSet);
+                int average = FindAverageReward(listOfMoves);
                 foreach (var move in moveSet)
                 {
                     if(move.rewardWorth > average)
