@@ -46,7 +46,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Displacement: 0.0375
-    - _DistortX: 1.0714285
+    - _DistortX: 1.63
     - _DistortY: 0
     - _RefractTexTiling: 1
     m_Colors:
