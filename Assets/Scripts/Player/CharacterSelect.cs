@@ -9,6 +9,7 @@ public class CharacterSelect : MonoBehaviour
     private int selectedCharacterIndex; // Variable to store the index of the selected character
     private GameObject currentCharacterDisplay; // GameObject to hold the current display
     public Transform spawnPoint;
+    public string sceneName;
 
     // Static variable to hold the index of the selected character across scenes
     public static int SelectedCharacterIndex { get; private set; }
@@ -16,26 +17,37 @@ public class CharacterSelect : MonoBehaviour
     private void Start()
     {
         selectedCharacterIndex = 0; // Initialize with the first character selected
+        characters[0].SetActive(true);
+        for (int i = 1; i < characters.Length; i++)
+        {
+            characters[i].SetActive(false);
+        }
         UpdateCharacterDisplay(); // Update the character display at the start
     }
 
     public void NextCharacter()
     {
-        selectedCharacterIndex++;
-        if (selectedCharacterIndex >= characters.Length)
-        {
-            selectedCharacterIndex = 0; // Loop back to the first character
-        }
+        // Deactivate current character
+        characters[selectedCharacterIndex].SetActive(false);
+
+        // Increment current character index
+        selectedCharacterIndex = (selectedCharacterIndex + 1) % characters.Length;
+
+        // Activate new character
+        characters[selectedCharacterIndex].SetActive(true);
         UpdateCharacterDisplay();
     }
 
     public void PreviousCharacter()
     {
-        selectedCharacterIndex--;
-        if (selectedCharacterIndex < 0)
-        {
-            selectedCharacterIndex = characters.Length - 1; // Loop back to the last character
-        }
+        // Deactivate current character
+        characters[selectedCharacterIndex].SetActive(false);
+
+        // Decrement current character index
+        selectedCharacterIndex = (selectedCharacterIndex - 1 + characters.Length) % characters.Length;
+
+        // Activate new character
+        characters[selectedCharacterIndex].SetActive(true);
         UpdateCharacterDisplay();
     }
 
@@ -59,7 +71,11 @@ public class CharacterSelect : MonoBehaviour
 
     public void StartGame()
     {
-        SelectedCharacterIndex = selectedCharacterIndex; // Save the selected character index
+        // Save the selected character index
+        PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
+        PlayerPrefs.Save();
+        // Retrieve index in another scene using PlayerPrefs.GetInt("SelectedCharacterIndex", 0). 0 = default to 0 if not found
+
         SceneManager.LoadScene("GameScene"); // Change "GameScene" to your actual game scene name
     }
 }
