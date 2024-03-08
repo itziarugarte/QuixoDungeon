@@ -1108,7 +1108,7 @@ GameObject:
   - component: {fileID: 1645913975}
   - component: {fileID: 1645913974}
   m_Layer: 0
-  m_Name: GameSceneManager
+  m_Name: CharacterSceneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1126,7 +1126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c891912960ce54d9609b35964e8226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: GameScene
+  sceneName: SelectCharacter
 --- !u!4 &1645913975
 Transform:
   m_ObjectHideFlags: 0
