@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &2741139743161345771
+--- !u!1001 &3686890829734243687
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,7 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6877857282064580046, guid: ce497ef7ad20b42bdaaa90e4c88c4665, type: 3}
       propertyPath: m_Name
-      value: Darius_prefab Variant II Variant
+      value: Darius_prefab Variant II 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877857282064580046, guid: ce497ef7ad20b42bdaaa90e4c88c4665, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6877857282064903254, guid: ce497ef7ad20b42bdaaa90e4c88c4665, type: 3}
       propertyPath: m_LocalScale.x
