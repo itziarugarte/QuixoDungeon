@@ -1823,7 +1823,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c891912960ce54d9609b35964e8226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: GameScene
+  sceneName: ChooseCharacter
 --- !u!1 &1593901166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1853,7 +1853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c891912960ce54d9609b35964e8226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: AIGameScene
+  sceneName: ChooseCharacter
 --- !u!4 &1593901168
 Transform:
   m_ObjectHideFlags: 0

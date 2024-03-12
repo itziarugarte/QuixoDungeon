@@ -50,4 +50,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Lobby.unity
     guid: de93aaa71cb474638ab440b208f03b16
+  - enabled: 1
+    path: Assets/Scenes/ChooseCharacter.unity
+    guid: 015bf60588c87a349816d8269d3a43b6
   m_configObjects: {}

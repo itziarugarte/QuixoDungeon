@@ -76,6 +76,6 @@ public class CharacterSelect : MonoBehaviour
         PlayerPrefs.Save();
         // Retrieve index in another scene using PlayerPrefs.GetInt("SelectedCharacterIndex", 0). 0 = default to 0 if not found
 
-        SceneManager.LoadScene("GameScene"); // Change "GameScene" to your actual game scene name
+        SceneManager.LoadScene(sceneName); // Change "GameScene" to your actual game scene name
     }
 }
