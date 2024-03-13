@@ -1000,6 +1000,7 @@ GameObject:
   - component: {fileID: 860652028}
   - component: {fileID: 860652031}
   - component: {fileID: 860652030}
+  - component: {fileID: 860652032}
   m_Layer: 4
   m_Name: Novice_Front
   m_TagString: Untagged
@@ -1131,6 +1132,27 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 32, y: 48.011723}
   m_EdgeRadius: 0
+--- !u!95 &860652032
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860652027}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 40e84c1799fef459680410c78ceea2e6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &890575609
 GameObject:
   m_ObjectHideFlags: 0
