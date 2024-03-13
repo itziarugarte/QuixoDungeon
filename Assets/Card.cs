@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Card : MonoBehaviour
 {
     private Animator animator;
     private bool isFlipped = false;
 
-    // Start is called before the first frame update
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -15,28 +15,39 @@ public class Card : MonoBehaviour
 
     private void OnMouseDown()
     {
-        FlipCard();
+        // Directly flip the card on mouse click, and start scene transition coroutine
+        StartFlipAndLoadSequence();
+    }
+
+    public void StartFlipAndLoadSequence()
+    {
+        if (!isFlipped)
+        {
+            FlipCard();
+            // Begin the coroutine to load the scene after a delay
+            StartCoroutine(LoadGameSceneAfterDelay(2)); // Adjust delay as needed
+        }
     }
 
     public void FlipCard()
     {
+        // Ensures the card flips only if it hasn't already been flipped
         if (!isFlipped)
         {
-            animator.Play("CardFlip");
+            animator.SetTrigger("Flip"); 
             isFlipped = true;
-        }
-        else
-        {
-            
-            isFlipped = false;
         }
     }
 
     public void OnFlipComplete()
     {
-    // Example of what might happen after a card flip
-    Debug.Log("Card flip complete. Implement further actions here.");
-
+        Debug.Log("Card flip complete.");
     }
 
+    // Coroutine to load the scene after a specified delay
+    public IEnumerator LoadGameSceneAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        SceneManager.LoadScene("ChooseCharacter"); // Ensure this scene name matches your project
+    }
 }
