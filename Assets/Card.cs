@@ -4,62 +4,39 @@ using UnityEngine;
 
 public class Card : MonoBehaviour
 {
-    private SpriteRenderer rend;
+    private Animator animator;
+    private bool isFlipped = false;
 
-    [SerializeField]
-    private Sprite faceSprite, backSprite;
-
-    private bool coroutineAllowed, facedUp;
     // Start is called before the first frame update
     void Start()
     {
-        rend = GetComponent<SpriteRenderer>();
-        rend.sprite = backSprite;
-        coroutineAllowed = true;
-        facedUp = false;
+        animator = GetComponent<Animator>();
     }
 
     private void OnMouseDown()
     {
-        if(coroutineAllowed)
+        FlipCard();
+    }
+
+    public void FlipCard()
+    {
+        if (!isFlipped)
         {
-            StartCoroutine(RotateCard());
+            animator.Play("CardFlip");
+            isFlipped = true;
+        }
+        else
+        {
+            
+            isFlipped = false;
         }
     }
 
-    private IEnumerator RotateCard()
+    public void OnFlipComplete()
     {
-        coroutineAllowed = false;
+    // Example of what might happen after a card flip
+    Debug.Log("Card flip complete. Implement further actions here.");
 
-        if(!facedUp)
-        {
-            for (float i = 0f; i <= 180f; i += 10f)
-            {
-                transform.rotation = Quaternion.Euler(0f, i, 0f);
-                if (i == 90f)
-                {
-                    rend.sprite = faceSprite;
-                }
-                yield return new WaitForSeconds(0.01f);
-            }
-        }
-
-        else if (facedUp)
-        {
-            for (float i = 180f; i >= 0f; i -= 10f)
-            {
-                transform.rotation = Quaternion.Euler(0f, i, 0f);
-                if (i == 90f)
-                {
-                    rend.sprite = backSprite;
-                }
-                yield return new WaitForSeconds(0.01f);
-            }
-        }
-
-        coroutineAllowed = true;
-
-        facedUp = !facedUp;
     }
 
 }
