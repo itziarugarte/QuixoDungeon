@@ -2318,8 +2318,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   monsterPrefabs:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4694312306433325741, guid: 566bd3f377f044f13b7787b2facd606f, type: 3}
+  - {fileID: 7933032057364007878, guid: cfaf4ad8fdc0b4445b3eec637f1813d4, type: 3}
   - {fileID: 718643659510065270, guid: ca51e21507d7441229c98a2335b98c0a, type: 3}
   spawnPoint: {fileID: 1798482476}
 --- !u!4 &475624160
