@@ -2,11 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
     private Animator animator;
     private bool isFlipped = false;
+    public Button button;
 
     void Start()
     {
@@ -24,6 +26,7 @@ public class Card : MonoBehaviour
         if (!isFlipped)
         {
             FlipCard();
+            StartCoroutine(HideButton());
             // Begin the coroutine to load the scene after a delay
             StartCoroutine(LoadGameSceneAfterDelay(4)); // Adjust delay as needed
         }
@@ -34,7 +37,7 @@ public class Card : MonoBehaviour
         // Ensures the card flips only if it hasn't already been flipped
         if (!isFlipped)
         {
-            animator.SetTrigger("Flip"); 
+            animator.SetTrigger("Flip");
             isFlipped = true;
         }
     }
@@ -49,5 +52,11 @@ public class Card : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         SceneManager.LoadScene("ChooseCharacter"); // Ensure this scene name matches your project
+    }
+
+    public IEnumerator HideButton()
+    {
+        yield return new WaitForSeconds((float)1.1);
+        button.gameObject.SetActive(false);
     }
 }

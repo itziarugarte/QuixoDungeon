@@ -852,6 +852,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef5109f7fabd340dcb7cafff2d4941f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  button: {fileID: 109078649}
 --- !u!95 &623530327
 Animator:
   serializedVersion: 5
@@ -1161,6 +1162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef5109f7fabd340dcb7cafff2d4941f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  button: {fileID: 0}
 --- !u!61 &860652031
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1503,6 +1505,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef5109f7fabd340dcb7cafff2d4941f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  button: {fileID: 0}
 --- !u!61 &1024617756
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2217,6 +2220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef5109f7fabd340dcb7cafff2d4941f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  button: {fileID: 109078649}
 --- !u!95 &1633932028
 Animator:
   serializedVersion: 5
@@ -2393,6 +2397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef5109f7fabd340dcb7cafff2d4941f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  button: {fileID: 109078649}
 --- !u!1 &1719882557
 GameObject:
   m_ObjectHideFlags: 0
@@ -2702,6 +2707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef5109f7fabd340dcb7cafff2d4941f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  button: {fileID: 0}
 --- !u!61 &1944855526
 BoxCollider2D:
   m_ObjectHideFlags: 0
