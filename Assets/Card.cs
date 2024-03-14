@@ -25,7 +25,7 @@ public class Card : MonoBehaviour
         {
             FlipCard();
             // Begin the coroutine to load the scene after a delay
-            StartCoroutine(LoadGameSceneAfterDelay(5)); // Adjust delay as needed
+            StartCoroutine(LoadGameSceneAfterDelay(4)); // Adjust delay as needed
         }
     }
 
