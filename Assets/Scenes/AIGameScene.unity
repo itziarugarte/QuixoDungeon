@@ -952,7 +952,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ClosePanels
         m_Mode: 1
@@ -1314,7 +1314,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ClosePanels
         m_Mode: 1
@@ -1691,6 +1691,7 @@ MonoBehaviour:
   - {fileID: 2669448641926624659, guid: d96cd3d06a6f04e53bce75f8d6bb7f4e, type: 3}
   - {fileID: 375280262939151620, guid: 306d18d84f82549df8d3532570e5f751, type: 3}
   spawnPoint: {fileID: 1081869121}
+  spawnPtTwo: {fileID: 0}
 --- !u!4 &359106893
 Transform:
   m_ObjectHideFlags: 0
@@ -5293,7 +5294,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ShowNextPanel
         m_Mode: 1
@@ -6645,7 +6646,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ShowPreviousPanel
         m_Mode: 1
@@ -7744,7 +7745,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ShowNextPanel
         m_Mode: 1
@@ -9312,7 +9313,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ShowPreviousPanel
         m_Mode: 1
@@ -9666,9 +9667,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogPanels:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 644632838}
+  - {fileID: 648191504}
+  - {fileID: 2109555867}
 --- !u!4 &1961580354
 Transform:
   m_ObjectHideFlags: 0
@@ -10611,7 +10612,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1961580353}
         m_TargetAssemblyTypeName: DialogNavigation, Assembly-CSharp
         m_MethodName: ClosePanels
         m_Mode: 1
