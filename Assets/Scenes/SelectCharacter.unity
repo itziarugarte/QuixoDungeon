@@ -748,9 +748,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1775296439}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: CharTwoNext
+      - m_Target: {fileID: 1775296441}
+        m_TargetAssemblyTypeName: CharacterTwoSelect, Assembly-CSharp
+        m_MethodName: Next
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2160,9 +2160,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1775296439}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: CharTwoPrevious
+      - m_Target: {fileID: 1775296441}
+        m_TargetAssemblyTypeName: CharacterTwoSelect, Assembly-CSharp
+        m_MethodName: Previous
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2453,7 +2453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1775296440}
-  - component: {fileID: 1775296439}
+  - component: {fileID: 1775296441}
   m_Layer: 0
   m_Name: Characters Player 2
   m_TagString: Untagged
@@ -2461,24 +2461,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1775296439
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775296438}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a382ec22194c54e80b1eef1703a71cf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  characters:
-  - {fileID: 6877857282064580046, guid: ce497ef7ad20b42bdaaa90e4c88c4665, type: 3}
-  - {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
-  - {fileID: 2628365915539746128, guid: 0d0666bc546da4997be1d52b2cbf4e70, type: 3}
-  spawnPoint: {fileID: 1747843282}
-  sceneName: GameScene
 --- !u!4 &1775296440
 Transform:
   m_ObjectHideFlags: 0
@@ -2494,6 +2476,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1775296441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775296438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f785f16312cb74f84366081c734b9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characters:
+  - {fileID: 6877857282064580046, guid: ce497ef7ad20b42bdaaa90e4c88c4665, type: 3}
+  - {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+  - {fileID: 2628365915539746128, guid: 0d0666bc546da4997be1d52b2cbf4e70, type: 3}
+  spawnPoint: {fileID: 1747843282}
 --- !u!1 &1828428861
 GameObject:
   m_ObjectHideFlags: 0
