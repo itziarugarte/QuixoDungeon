@@ -25,7 +25,7 @@ public class CharacterSelect : MonoBehaviour
         {
             characters[i].SetActive(false);
         }
-        UpdateCharacterDisplay(selectedCharacterIndex); // Update the character display at the start
+        UpdateCharacterDisplay(0); // Update the character display at the start
     }
 
     public void NextCharacter()
@@ -39,17 +39,21 @@ public class CharacterSelect : MonoBehaviour
         // Activate new character
         characters[selectedCharacterIndex].SetActive(true);
         UpdateCharacterDisplay(selectedCharacterIndex);
-        Debug.Log(selectedCharacterIndex);
     }
 
     public void CharTwoNext()
     {
+        // Deactivate current character
         characters[characterTwoIndex].SetActive(false);
-        characterTwoIndex = (characterTwoIndex + 1) % characters.Length;
-        characters[characterTwoIndex].SetActive(true);
-        UpdateCharacterDisplay(characterTwoIndex);
-        Debug.Log(characterTwoIndex);
 
+        // Increment current character index
+        characterTwoIndex = (characterTwoIndex + 1) % characters.Length;
+
+        // Activate new character
+        characters[characterTwoIndex].SetActive(true);
+        PlayerPrefs.SetInt("CharacterTwoIndex", characterTwoIndex);
+        PlayerPrefs.Save();
+        UpdateCharacterDisplay(characterTwoIndex);
     }
 
     public void PreviousCharacter()
@@ -63,16 +67,21 @@ public class CharacterSelect : MonoBehaviour
         // Activate new character
         characters[selectedCharacterIndex].SetActive(true);
         UpdateCharacterDisplay(selectedCharacterIndex);
-        Debug.Log(selectedCharacterIndex);
     }
 
     public void CharTwoPrevious()
     {
+        // Deactivate current character
         characters[characterTwoIndex].SetActive(false);
+
+        // Decrement current character index
         characterTwoIndex = (characterTwoIndex - 1 + characters.Length) % characters.Length;
+
+        // Activate new character
         characters[characterTwoIndex].SetActive(true);
+        PlayerPrefs.SetInt("CharacterTwoIndex", characterTwoIndex);
+        PlayerPrefs.Save();
         UpdateCharacterDisplay(characterTwoIndex);
-        Debug.Log(characterTwoIndex);
     }
 
     private void UpdateCharacterDisplay(int index) // Using an index param so we can use it for both indexes
@@ -97,7 +106,6 @@ public class CharacterSelect : MonoBehaviour
     {
         // Save the selected character indexes
         PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
-        PlayerPrefs.SetInt("CharacterTwoIndex", characterTwoIndex);
         PlayerPrefs.Save();
         // Retrieve index in another scene using PlayerPrefs.GetInt("SelectedCharacterIndex", 0). 0 = default to 0 if not found
 
