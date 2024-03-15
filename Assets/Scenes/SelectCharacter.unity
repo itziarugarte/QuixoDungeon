@@ -750,7 +750,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1775296439}
         m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: NextCharacter
+        m_MethodName: CharTwoNext
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2162,7 +2162,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1775296439}
         m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: PreviousCharacter
+        m_MethodName: CharTwoPrevious
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
