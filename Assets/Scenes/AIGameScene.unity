@@ -1690,6 +1690,7 @@ MonoBehaviour:
   - {fileID: 7807404938195013801, guid: 2902363a489074dbabd2241e00efffe2, type: 3}
   - {fileID: 2669448641926624659, guid: d96cd3d06a6f04e53bce75f8d6bb7f4e, type: 3}
   - {fileID: 375280262939151620, guid: 306d18d84f82549df8d3532570e5f751, type: 3}
+  - {fileID: 6221225130098151602, guid: 01500e7134afd49f38ad2caea592e2ff, type: 3}
   spawnPoint: {fileID: 1081869121}
   spawnPtTwo: {fileID: 0}
 --- !u!4 &359106893
