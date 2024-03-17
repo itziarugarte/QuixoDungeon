@@ -21,14 +21,14 @@ public class AIGameManager : MonoBehaviour
     void Start()
     {
         board = new char[,]
-       {
+        {
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' }
-       };
-        playerTurn = 'O';
+        };
+        playerTurn = 'X';
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
@@ -38,6 +38,11 @@ public class AIGameManager : MonoBehaviour
     private void Awake()
     {
         playAgainButton = GameObject.Find("PlayAgainBtn");
+    }
+
+    public void AIMoveFirst()
+    {
+        gameObject.GetComponent<AIValueIteration>().StartAIMove(board);
     }
 
     public bool PlayAIMove(string firstSelectedPiece, string secondSelectedPiece)
@@ -345,7 +350,8 @@ public class AIGameManager : MonoBehaviour
             }
         }
         GameObject AI = GameObject.Find("Board");
-        AI.GetComponent<AIValueIteration>().StartAIMove(board);
+        if (!isGameFinished)
+            AI.GetComponent<AIValueIteration>().StartAIMove(board);
         return true;
     }
 
