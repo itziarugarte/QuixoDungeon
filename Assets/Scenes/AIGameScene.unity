@@ -4566,9 +4566,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characters:
-  - {fileID: 6877857282064580046, guid: ce497ef7ad20b42bdaaa90e4c88c4665, type: 3}
-  - {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
-  - {fileID: 2628365915539746128, guid: 0d0666bc546da4997be1d52b2cbf4e70, type: 3}
+  - {fileID: 7807404938195013801, guid: 2902363a489074dbabd2241e00efffe2, type: 3}
+  - {fileID: 2669448641926624659, guid: d96cd3d06a6f04e53bce75f8d6bb7f4e, type: 3}
+  - {fileID: 375280262939151620, guid: 306d18d84f82549df8d3532570e5f751, type: 3}
   - {fileID: 6221225130098151602, guid: 01500e7134afd49f38ad2caea592e2ff, type: 3}
   spawnPoint: {fileID: 1966129237}
   spawnPtTwo: {fileID: 0}
@@ -7464,6 +7464,37 @@ Transform:
   - {fileID: 2057212362}
   m_Father: {fileID: 731939989}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1342027535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1342027536}
+  m_Layer: 0
+  m_Name: MonsterObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1342027536
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342027535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 5.77, y: -2, z: -4.86}
+  m_LocalScale: {x: 0.70875, y: 0.76171875, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &1379753982
 GameObject:
   m_ObjectHideFlags: 0
@@ -10807,7 +10838,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -5.7, y: -2, z: -4.86}
-  m_LocalScale: {x: 0.70875, y: 0.76171875, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -11412,6 +11443,55 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2090706429
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2090706431}
+  - component: {fileID: 2090706430}
+  m_Layer: 0
+  m_Name: Monster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2090706430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090706429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baebf3d527b25433baf9d39a255e54ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  monsterPrefabs:
+  - {fileID: 4694312306433325741, guid: 566bd3f377f044f13b7787b2facd606f, type: 3}
+  - {fileID: 7933032057364007878, guid: cfaf4ad8fdc0b4445b3eec637f1813d4, type: 3}
+  - {fileID: 718643659510065270, guid: ca51e21507d7441229c98a2335b98c0a, type: 3}
+  spawnPoint: {fileID: 1342027536}
+--- !u!4 &2090706431
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090706429}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.738071, y: -2.0744817, z: -4.112289}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2093060790
 GameObject:
   m_ObjectHideFlags: 0
@@ -11742,3 +11822,5 @@ SceneRoots:
   - {fileID: 869004973}
   - {fileID: 690121013}
   - {fileID: 1966129237}
+  - {fileID: 1342027536}
+  - {fileID: 2090706431}
