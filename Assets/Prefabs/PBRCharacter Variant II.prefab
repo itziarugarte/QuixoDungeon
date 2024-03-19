@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
       propertyPath: m_Name
-      value: PBRCharacter Variant II Variant
+      value: PBRCharacter Variant II
       objectReference: {fileID: 0}
     - target: {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
       propertyPath: m_IsActive
@@ -67,5 +67,27 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6620007054280595271}
   m_SourcePrefab: {fileID: 100100000, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+--- !u!1 &2669448641926624659 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+  m_PrefabInstance: {fileID: 7484164485519957534}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6620007054280595271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2669448641926624659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Idle_Guard_AR
+  soundToPlay: {fileID: 8300000, guid: cd1638e4b75b3440f82d67471f7cd20e, type: 3}
