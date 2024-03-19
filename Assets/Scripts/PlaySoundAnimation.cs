@@ -6,6 +6,7 @@ public class PlaySoundAnimation : MonoBehaviour
 {
     public string animationName; // Name of the animation to check for
     public AudioClip soundToPlay; // The sound clip to play
+    public float volume = 0.5f; // Volume control, default is set to 0.5
     private Animator animator;
     private AudioSource audioSource;
     private bool soundPlayed = false; // Sound is only played once per animation
@@ -25,7 +26,7 @@ public class PlaySoundAnimation : MonoBehaviour
         // Check if the specified animation is playing and the sound has not been played yet
         if (animator.GetCurrentAnimatorStateInfo(0).IsName(animationName) && !soundPlayed)
         {
-            audioSource.PlayOneShot(soundToPlay);
+            audioSource.PlayOneShot(soundToPlay, volume);
             soundPlayed = true;
         }
         // Reset soundPlayed if the animation is not playing, allowing it to be played again next time
