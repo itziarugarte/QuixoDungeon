@@ -1,0 +1,37 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlaySoundAnimation : MonoBehaviour
+{
+    public string animationName; // Name of the animation to check for
+    public AudioClip soundToPlay; // The sound clip to play
+    private Animator animator;
+    private AudioSource audioSource;
+    private bool soundPlayed = false; // Sound is only played once per animation
+
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) // Ensure there's an AudioSource component
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+    }
+
+    void Update()
+    {
+        // Check if the specified animation is playing and the sound has not been played yet
+        if (animator.GetCurrentAnimatorStateInfo(0).IsName(animationName) && !soundPlayed)
+        {
+            audioSource.PlayOneShot(soundToPlay);
+            soundPlayed = true;
+        }
+        // Reset soundPlayed if the animation is not playing, allowing it to be played again next time
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsName(animationName))
+        {
+            soundPlayed = false;
+        }
+    }
+}
