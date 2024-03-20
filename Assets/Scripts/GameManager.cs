@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     public Sprite nullSprite;
     public Sprite OSprite;
     public Sprite XSprite;
+    public TMP_Text winText;
 
     // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
@@ -35,6 +36,7 @@ public class GameManager : MonoBehaviour
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
+        winText.alpha = 0;
         PrintBoard();
     }
 
@@ -175,12 +177,16 @@ public class GameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "User 1 lost User 2 won";
+                winText.alpha = 1;
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "User 1 won User 2 lost";
+                winText.alpha = 1;
             }
 
         }
@@ -191,12 +197,16 @@ public class GameManager : MonoBehaviour
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "User 1 won User 2 lost";
+                winText.alpha = 1;
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "User 1 lost User 2 won";
+                winText.alpha = 1;
             }
         }
         return true;
