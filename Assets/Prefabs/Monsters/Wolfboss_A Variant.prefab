@@ -63,5 +63,190 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8748612995440231051}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5155354140464178923}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4189152141740303825}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4450214376634895689}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4013979408199960739}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8538338670273115502}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7250141350677090291}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2539900449089956968}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 749299303175547220}
+    - targetCorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4560947963369831754}
   m_SourcePrefab: {fileID: 100100000, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+--- !u!1 &7933032057364007878 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8914286996971816111, guid: 877dc861ccb8af54a82af8e7768fd13c, type: 3}
+  m_PrefabInstance: {fileID: 1558846264829038441}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8748612995440231051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: idle
+  soundToPlay: {fileID: 8300000, guid: 3c9c0bbacf942674583cbbf3431b5c9b, type: 3}
+  volume: 0.5
+--- !u!114 &5155354140464178923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: walk
+  soundToPlay: {fileID: 8300000, guid: aa2f192199e7f634aa879d94fd6e6270, type: 3}
+  volume: 0.5
+--- !u!114 &4189152141740303825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: run
+  soundToPlay: {fileID: 8300000, guid: 39d048fe5ac0fe24489d885125296aa0, type: 3}
+  volume: 0.5
+--- !u!114 &4450214376634895689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: battleidle
+  soundToPlay: {fileID: 8300000, guid: 4286e0f3bc57be8469430eb1eb7e10c4, type: 3}
+  volume: 0.5
+--- !u!114 &-4013979408199960739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: attack1
+  soundToPlay: {fileID: 8300000, guid: 241a629fee9e15c4cab53e2109c8931c, type: 3}
+  volume: 0.5
+--- !u!114 &-8538338670273115502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: attack2
+  soundToPlay: {fileID: 8300000, guid: 39d048fe5ac0fe24489d885125296aa0, type: 3}
+  volume: 0.5
+--- !u!114 &7250141350677090291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: attack3
+  soundToPlay: {fileID: 8300000, guid: 2b603dff6e69b2b47b97ec52356aae06, type: 3}
+  volume: 0.5
+--- !u!114 &-2539900449089956968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: hit
+  soundToPlay: {fileID: 8300000, guid: e0168baac8e1f7b4490197b7575469c6, type: 3}
+  volume: 0.5
+--- !u!114 &749299303175547220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: sturn
+  soundToPlay: {fileID: 8300000, guid: 200cb2aa8e14729409c0a82e7bdae856, type: 3}
+  volume: 0.5
+--- !u!114 &4560947963369831754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933032057364007878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: die
+  soundToPlay: {fileID: 8300000, guid: 339d82cf2a0fdc548b043e142789ec76, type: 3}
+  volume: 0.5
