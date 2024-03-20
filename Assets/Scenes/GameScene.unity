@@ -5915,7 +5915,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1097898174
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8264,6 +8264,7 @@ MonoBehaviour:
   OSprite: {fileID: 21300000, guid: c6e5921cecf4fb7469012ade6c328950, type: 3}
   XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
   winText: {fileID: 1394305829}
+  winPanel: {fileID: 1097898173}
   playerTurn: 55
 --- !u!114 &1751096726
 MonoBehaviour:
