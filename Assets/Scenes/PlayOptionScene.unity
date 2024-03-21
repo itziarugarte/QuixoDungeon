@@ -570,53 +570,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &538601575
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 538601577}
-  - component: {fileID: 538601576}
-  m_Layer: 0
-  m_Name: Footsteps
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &538601576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 538601575}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 508d5f16bae784ed89c8fe89c9aed306, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  footstepSound1: {fileID: 8300000, guid: 33723cbe063127c4ca08b7f627760f1e, type: 3}
-  footstepSound2: {fileID: 8300000, guid: e97a8da4003210f41ab64be2f49d795e, type: 3}
-  footstepInterval: 0.38
---- !u!4 &538601577
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 538601575}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.49518147, y: 0.85293275, z: -3.3959491}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &914808234
 GameObject:
   m_ObjectHideFlags: 0
@@ -1889,5 +1842,4 @@ SceneRoots:
   - {fileID: 2103058602}
   - {fileID: 1645913975}
   - {fileID: 452737973}
-  - {fileID: 538601577}
   - {fileID: 914808236}
