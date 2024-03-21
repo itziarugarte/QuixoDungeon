@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -71,6 +71,51 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2100209582738621204}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4515147992866910407}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -867871336203127078}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4435955416856214064}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1626300840545054099}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5848751301928749771}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3931976937592795073}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9216593682889946213}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3466936435324636812}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4920994946761098695}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6404999948786362216}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -9191270310967733857}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5942742041420392517}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1427279410534442215}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8494928093076558501}
+    - targetCorrespondingSourceObject: {fileID: 2836004475591695743, guid: f432554f564e69242897607d34218939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8040349447707405725}
   m_SourcePrefab: {fileID: 100100000, guid: f432554f564e69242897607d34218939, type: 3}
 --- !u!1 &4816281595401841549 stripped
 GameObject:
@@ -91,3 +136,229 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: Idle_Guard_AR
   soundToPlay: {fileID: 8300000, guid: cd1638e4b75b3440f82d67471f7cd20e, type: 3}
+  volume: 0.5
+--- !u!114 &-4515147992866910407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Idle_gunMiddle_AR
+  soundToPlay: {fileID: 8300000, guid: 66eed853be6ae400c996b6e514d194a3, type: 3}
+  volume: 0.5
+--- !u!114 &-867871336203127078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Idle_Ducking_AR
+  soundToPlay: {fileID: 8300000, guid: f837cd13ea0d840c3950d104a5072697, type: 3}
+  volume: 0.5
+--- !u!114 &4435955416856214064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Idle_Shoot_Ar
+  soundToPlay: {fileID: 8300000, guid: f6d430706b80d43b09954f6c23636980, type: 3}
+  volume: 0.5
+--- !u!114 &1626300840545054099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Shoot_SingleShot_AR
+  soundToPlay: {fileID: 8300000, guid: 5651f251aba5546b29408f24e0aefea8, type: 3}
+  volume: 0.5
+--- !u!114 &5848751301928749771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Shoot_BurstShot_AR
+  soundToPlay: {fileID: 8300000, guid: 319cd6ec894524a3498bb258eb7388a7, type: 3}
+  volume: 0.5
+--- !u!114 &3931976937592795073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Shoot_Autoshot_AR
+  soundToPlay: {fileID: 8300000, guid: ea543e6cc5cce4391ac729913b82686f, type: 3}
+  volume: 0.5
+--- !u!114 &9216593682889946213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Reload
+  soundToPlay: {fileID: 8300000, guid: 14658a3f7029e4f4cbebcd0e25ca646a, type: 3}
+  volume: 0.5
+--- !u!114 &-3466936435324636812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: WalkFront_Shoot_AR
+  soundToPlay: {fileID: 8300000, guid: 6fedad48243dd491ab60187a386489b4, type: 3}
+  volume: 0.5
+--- !u!114 &4920994946761098695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: WalkLeft_Shoot_AR
+  soundToPlay: {fileID: 8300000, guid: 3b604aed9980648a3b48348e03f8b86e, type: 3}
+  volume: 0.5
+--- !u!114 &-6404999948786362216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: WalkRight_Shoot_AR
+  soundToPlay: {fileID: 8300000, guid: fe54d5b62bb934310b134320b1d7532d, type: 3}
+  volume: 0.5
+--- !u!114 &-9191270310967733857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: WalkBack_Shoot_AR
+  soundToPlay: {fileID: 8300000, guid: 14658a3f7029e4f4cbebcd0e25ca646a, type: 3}
+  volume: 0.5
+--- !u!114 &5942742041420392517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Run_gunMiddle_AR
+  soundToPlay: {fileID: 8300000, guid: 4829c65095f4345058229b82a4ccdab1, type: 3}
+  volume: 0.5
+--- !u!114 &1427279410534442215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Run_guard_AR
+  soundToPlay: {fileID: 8300000, guid: ddb023ba0f0874905bda26fa4d68e50c, type: 3}
+  volume: 0.5
+--- !u!114 &8494928093076558501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Jump
+  soundToPlay: {fileID: 8300000, guid: fcd5d098c38604817b2230c81c3464c9, type: 3}
+  volume: 0.5
+--- !u!114 &-8040349447707405725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816281595401841549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Die
+  soundToPlay: {fileID: 8300000, guid: eae5e62b90fde4c9287c9aa24a731059, type: 3}
+  volume: 0.5
