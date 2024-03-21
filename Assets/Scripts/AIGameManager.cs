@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class AIGameManager : MonoBehaviour
@@ -13,6 +14,8 @@ public class AIGameManager : MonoBehaviour
     public Sprite nullSprite;
     public Sprite OSprite;
     public Sprite XSprite;
+    public TMP_Text winText;
+    public GameObject winPanel;
 
     // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
@@ -161,33 +164,41 @@ public class AIGameManager : MonoBehaviour
 
         if (playerTurn == 'X')
         {
-            if (isoWinner)
-            {
-                Debug.Log("O Winner");
-                isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-            }
-            else if (isxWinner)
-            {
-                Debug.Log("X Winner");
-                isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-            }
-
-        }
-        else if (playerTurn == 'O')
-        {
             if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "You won! :)";
+                winPanel.SetActive(true);
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "You lost :(";
+                winPanel.SetActive(true);
+            }
+
+        }
+        else if (playerTurn == 'O')
+        {
+            if (isoWinner)
+            {
+                Debug.Log("O Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = "You lost :(";
+                winPanel.SetActive(true);
+            }
+            else if (isxWinner)
+            {
+                Debug.Log("X Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = "You won! :)";
+                winPanel.SetActive(true);
             }
         }
         return true;
@@ -320,33 +331,41 @@ public class AIGameManager : MonoBehaviour
 
         if (playerTurn == 'X')
         {
-            if (isoWinner)
-            {
-                Debug.Log("O Winner");
-                isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-            }
-            else if (isxWinner)
-            {
-                Debug.Log("X Winner");
-                isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-            }
-
-        }
-        else if (playerTurn == 'O')
-        {
             if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "You won! :)";
+                winPanel.SetActive(true);
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = "You lost :(";
+                winPanel.SetActive(true);
+            }
+
+        }
+        else if (playerTurn == 'O')
+        {
+            if (isoWinner)
+            {
+                Debug.Log("O Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = "You lost :(";
+                winPanel.SetActive(true);
+            }
+            else if (isxWinner)
+            {
+                Debug.Log("X Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = "You won! :)";
+                winPanel.SetActive(true);
             }
         }
         GameObject AI = GameObject.Find("Board");
