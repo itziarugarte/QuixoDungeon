@@ -173,26 +173,6 @@ public class GameManager : MonoBehaviour
 
         if (playerTurn == 'X')
         {
-            if (isoWinner)
-            {
-                Debug.Log("O Winner");
-                isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                winText.text = "User 1 lost User 2 won";
-                winPanel.SetActive(true);
-            }
-            else if (isxWinner)
-            {
-                Debug.Log("X Winner");
-                isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                winText.text = "User 1 won User 2 lost";
-                winPanel.SetActive(true);
-            }
-
-        }
-        else if (playerTurn == 'O')
-        {
             if (isxWinner)
             {
                 Debug.Log("X Winner");
@@ -207,6 +187,26 @@ public class GameManager : MonoBehaviour
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
                 winText.text = "User 1 lost User 2 won";
+                winPanel.SetActive(true);
+            }
+
+        }
+        else if (playerTurn == 'O')
+        {
+            if (isoWinner)
+            {
+                Debug.Log("O Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = "User 1 lost User 2 won";
+                winPanel.SetActive(true);
+            }
+            else if (isxWinner)
+            {
+                Debug.Log("X Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = "User 1 won User 2 lost";
                 winPanel.SetActive(true);
             }
         }
