@@ -8,6 +8,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9191270310967733857, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8040349447707405725, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6404999948786362216, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4515147992866910407, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3466936435324636812, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -867871336203127078, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1427279410534442215, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626300840545054099, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2100209582738621204, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3931976937592795073, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4435955416856214064, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 4816281595401615277, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.897565
@@ -64,6 +108,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5848751301928749771, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5942742041420392517, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494928093076558501, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9216593682889946213, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
+      propertyPath: volume
+      value: 0.3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -91,3 +151,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: Idle_Guard_AR
   soundToPlay: {fileID: 8300000, guid: cd1638e4b75b3440f82d67471f7cd20e, type: 3}
+  volume: 0.3

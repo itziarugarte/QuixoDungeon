@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4414871117303439921, guid: aef9a3e063e740f4d8100584de73ceb4, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4414871117303439923, guid: aef9a3e063e740f4d8100584de73ceb4, type: 3}
       propertyPath: m_LocalScale.x
@@ -139,7 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: attack1
   soundToPlay: {fileID: 8300000, guid: bb2507bd3a86846a0b49afad82c6ad91, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-3821703476849404528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154,7 +154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: attack2
   soundToPlay: {fileID: 8300000, guid: 6070fb1dee9d948129ce865f493ac84b, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &1248823996692583523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,7 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: attack3
   soundToPlay: {fileID: 8300000, guid: 953a4d9138d184cd59d62c74acad418f, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &1393757823442103957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: attack4_kick
   soundToPlay: {fileID: 8300000, guid: d6660f618c95f47c6815c61791f2fb0b, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-1153168572792360785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,7 +199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: attack5_kick
   soundToPlay: {fileID: 8300000, guid: 001db56bc0c5f4f26bc9fff37447cb09, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &7511678421257361908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,7 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: idle
   soundToPlay: {fileID: 8300000, guid: 069ddaf378fdf4db0bd552ec62a4bac5, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-3775294903601559341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,7 +229,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: walk_forward
   soundToPlay: {fileID: 8300000, guid: 292028285f23346f2a2a5ea046fcaafc, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-2583568088202551564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,7 +244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: walk_strafe_left45
   soundToPlay: {fileID: 8300000, guid: 5a0d576e470b84cdbbe586ca4df84302, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-7004667596884099644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,7 +259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: wal_strafe_right45
   soundToPlay: {fileID: 8300000, guid: 0d62dedf75cb14b4eb205ed749566f09, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-7213372271277364727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,7 +274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: walk_forward2
   soundToPlay: {fileID: 8300000, guid: 99999f09eb3c24bce8e1212b04ca440e, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-7622271830146001752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,7 +289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: walk_back
   soundToPlay: {fileID: 8300000, guid: 7dd56802f4fea4eeea92f11f228df208, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-1741057853088659896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,7 +304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: run
   soundToPlay: {fileID: 8300000, guid: 24d8d8cb4a81d44628c5766badcf3995, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-7511906988799454242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,7 +319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: run_strafe_left45
   soundToPlay: {fileID: 8300000, guid: 571721a6d3a544f32a7fdac343d19179, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &2058707639487453249
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334,7 +334,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: run_strafe_right45
   soundToPlay: {fileID: 8300000, guid: 49a2cbe6035a24b85972998a75f1cf25, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &6504835531389773475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,7 +349,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: hit_1
   soundToPlay: {fileID: 8300000, guid: 5a0d576e470b84cdbbe586ca4df84302, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &3586312315878053522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364,7 +364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: hit_2
   soundToPlay: {fileID: 8300000, guid: a514bee77f7be4452ad5f14fc64e9ff6, type: 3}
-  volume: 0.5
+  volume: 0.2
 --- !u!114 &-3908381331972156725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379,4 +379,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationName: death
   soundToPlay: {fileID: 8300000, guid: b3f80212046c44bfe8fecb274b4ae0ba, type: 3}
-  volume: 0.5
+  volume: 0.2
