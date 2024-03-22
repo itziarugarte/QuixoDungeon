@@ -3714,7 +3714,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 370fec769da0e4286b63f60d2fb13cc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stopMusicSceneName: NameOfThirdScene
+  stopMusicScenes:
+  - GameScene
+  - MultiplayerGameScene
+  - AIGameScene
 --- !u!1 &1572992672
 GameObject:
   m_ObjectHideFlags: 0
