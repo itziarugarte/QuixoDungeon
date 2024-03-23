@@ -10,7 +10,7 @@ EditorBuildSettings:
     guid: 5785317b318315440b4427cf31ceba75
   - enabled: 1
     path: Assets/Scenes/MainScene.unity
-    guid: 1820e5411e3c7dd45b86b8445bdb4ba0
+    guid: 31fc8855af7314cf5b8032a81dfa5718
   - enabled: 1
     path: Assets/Scenes/GameScene.unity
     guid: 8a4a2bfb2e9da0146ae4c86c7778d855
@@ -32,7 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TutorialTwoScene.unity
     guid: 7eb8a70b83eb9de4f943c281c69296d0
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SettingScene.unity
     guid: 779749f974137444a8c1b2fd1c3f5f58
   - enabled: 1
