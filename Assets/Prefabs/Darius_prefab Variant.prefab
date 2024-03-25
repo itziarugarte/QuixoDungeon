@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 473304, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
       propertyPath: m_LocalScale.x
@@ -64,8 +64,107 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9588540, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 00ed3218b11149648a03e4d264b9f4f9, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -832854857860427017}
+    - targetCorrespondingSourceObject: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5141396625422820933}
+    - targetCorrespondingSourceObject: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6143297894368747881}
+    - targetCorrespondingSourceObject: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3303047483296811214}
+    - targetCorrespondingSourceObject: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4702257553786836449}
   m_SourcePrefab: {fileID: 100100000, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+--- !u!1 &6877857282064580046 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 141632, guid: eccd7a70301c5ea4687a96dd0b8ca8c3, type: 3}
+  m_PrefabInstance: {fileID: 6877857282064438414}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-832854857860427017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6877857282064580046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Attack_1
+  soundToPlay: {fileID: 8300000, guid: 3679858136d814a47affeab3f4f2ba2b, type: 3}
+  volume: 0.5
+--- !u!114 &5141396625422820933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6877857282064580046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Idle_weapon
+  soundToPlay: {fileID: 8300000, guid: 4b3b21c71ca62514d89cac9d1d21f6d6, type: 3}
+  volume: 0.5
+--- !u!114 &-6143297894368747881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6877857282064580046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Shout
+  soundToPlay: {fileID: 8300000, guid: 1cd77858ca9cb77438fc5b37640137d6, type: 3}
+  volume: 0.5
+--- !u!114 &3303047483296811214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6877857282064580046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Get_hit_weapon
+  soundToPlay: {fileID: 8300000, guid: 04192d132b7aa094a9c327a6cf2e1acf, type: 3}
+  volume: 0.5
+--- !u!114 &-4702257553786836449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6877857282064580046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d5559d2fa174d58894aff387a4cad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationName: Idle
+  soundToPlay: {fileID: 8300000, guid: c9e2ce8514bf19a4c959e661d4baf893, type: 3}
+  volume: 0.5
