@@ -8077,7 +8077,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c891912960ce54d9609b35964e8226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: AIGameScene
+  sceneName: AIGameSceneNovice
 --- !u!4 &1248816351
 Transform:
   m_ObjectHideFlags: 0
