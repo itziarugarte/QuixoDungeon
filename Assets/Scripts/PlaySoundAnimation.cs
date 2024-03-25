@@ -15,9 +15,16 @@ public class PlaySoundAnimation : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
-        if (audioSource == null) // Ensure there's an AudioSource component
+        if (audioSource == null)
         {
             audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        // Register this AudioSource with the SoundEffectsVolumeController
+        SoundEffectsVolumeController volumeController = FindObjectOfType<SoundEffectsVolumeController>();
+        if (volumeController != null)
+        {
+            volumeController.RegisterAudioSource(audioSource);
         }
     }
 

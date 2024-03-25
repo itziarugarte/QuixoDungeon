@@ -1247,8 +1247,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1865603112017772757, guid: 8dcfe46022b769a45b0b2b54898736af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1950329720}
   m_SourcePrefab: {fileID: 100100000, guid: 8dcfe46022b769a45b0b2b54898736af, type: 3}
+--- !u!1 &392000486 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1865603112017772757, guid: 8dcfe46022b769a45b0b2b54898736af, type: 3}
+  m_PrefabInstance: {fileID: 392000485}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &443947428
 GameObject:
   m_ObjectHideFlags: 0
@@ -1512,6 +1520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 519890799}
   - component: {fileID: 519890798}
+  - component: {fileID: 519890800}
   m_Layer: 0
   m_Name: 06 - Skeleton Cave Near The Shore (without steps)
   m_TagString: Untagged
@@ -1630,6 +1639,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519890800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519890797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &533015742
 GameObject:
   m_ObjectHideFlags: 0
@@ -3786,9 +3807,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a64ddd0acffdd49d594405a453e44164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  soundEffectSources:
-  - {fileID: 519890798}
-  - {fileID: 1950329719}
   soundEffectsSlider: {fileID: 35148217}
 --- !u!4 &1525355869
 Transform:
@@ -4547,11 +4565,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1945353733}
   m_CullTransparentMesh: 1
---- !u!82 &1950329719 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 787956866, guid: 8dcfe46022b769a45b0b2b54898736af, type: 3}
-  m_PrefabInstance: {fileID: 392000485}
+--- !u!114 &1950329720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392000486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1981512803
 GameObject:
   m_ObjectHideFlags: 0

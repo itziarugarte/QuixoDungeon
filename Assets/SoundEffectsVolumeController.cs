@@ -5,28 +5,42 @@ using UnityEngine.UI;
 
 public class SoundEffectsVolumeController : MonoBehaviour
 {
-    public AudioSource[] soundEffectSources; 
-    public Slider soundEffectsSlider; 
+    public Slider soundEffectsSlider;
+    private List<AudioSource> registeredSources = new List<AudioSource>();
 
     void Start()
     {
-        // Load the saved volume if it exists, otherwise default to 0.5
         float savedVolume = PlayerPrefs.GetFloat("SoundEffectsVolume", 0.5f);
         soundEffectsSlider.value = savedVolume;
-
-        SetVolume();
+        SetVolume(); // Apply this volume to already registered sources
     }
 
     public void SetVolume()
     {
-        foreach (var source in soundEffectSources)
+        foreach (AudioSource source in registeredSources)
         {
             if (source != null)
             {
                 source.volume = soundEffectsSlider.value;
             }
         }
-        
         PlayerPrefs.SetFloat("SoundEffectsVolume", soundEffectsSlider.value);
+    }
+
+    public void RegisterAudioSource(AudioSource source)
+    {
+        if (source != null && !registeredSources.Contains(source))
+        {
+            registeredSources.Add(source);
+            source.volume = soundEffectsSlider.value; // Apply current volume setting
+        }
+    }
+
+    public void UnregisterAudioSource(AudioSource source)
+    {
+        if (source != null && registeredSources.Contains(source))
+        {
+            registeredSources.Remove(source);
+        }
     }
 }
