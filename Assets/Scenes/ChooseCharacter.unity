@@ -1005,6 +1005,7 @@ GameObject:
   m_Component:
   - component: {fileID: 408012871}
   - component: {fileID: 408012870}
+  - component: {fileID: 408012872}
   m_Layer: 0
   m_Name: Characters
   m_TagString: Untagged
@@ -1045,6 +1046,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &408012872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408012869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &451561914
 GameObject:
   m_ObjectHideFlags: 0
@@ -1657,6 +1670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 912320040}
   - component: {fileID: 912320039}
+  - component: {fileID: 912320041}
   m_Layer: 0
   m_Name: Ambience_AlienPlanet_00
   m_TagString: Untagged
@@ -1775,6 +1789,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &912320041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912320038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1056266321
 GameObject:
   m_ObjectHideFlags: 0
@@ -3211,6 +3237,7 @@ GameObject:
   - component: {fileID: 1553335438}
   - component: {fileID: 1553335437}
   - component: {fileID: 1553335436}
+  - component: {fileID: 1553335439}
   m_Layer: 0
   m_Name: Sounds
   m_TagString: Untagged
@@ -3344,6 +3371,63 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 788.7421, y: 801.8946, z: -2.560659}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1553335439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553335435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &1579555940
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1579555942}
+  - component: {fileID: 1579555941}
+  m_Layer: 0
+  m_Name: Sounds Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1579555941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579555940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a64ddd0acffdd49d594405a453e44164, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundEffectsSlider: {fileID: 2091294844}
+--- !u!4 &1579555942
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579555940}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.678255, y: -0.79568106, z: -9.9618}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4575,12 +4659,24 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1993926766}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 100
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 50
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1579555941}
+        m_TargetAssemblyTypeName: SoundEffectsVolumeController, Assembly-CSharp
+        m_MethodName: SetVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2095527544
 GameObject:
   m_ObjectHideFlags: 0
@@ -4730,3 +4826,4 @@ SceneRoots:
   - {fileID: 912320040}
   - {fileID: 1553335438}
   - {fileID: 386606219}
+  - {fileID: 1579555942}
