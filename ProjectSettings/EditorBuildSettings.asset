@@ -36,7 +36,7 @@ EditorBuildSettings:
     path: Assets/Scenes/SettingScene.unity
     guid: 779749f974137444a8c1b2fd1c3f5f58
   - enabled: 1
-    path: Assets/Scenes/AIGameScene.unity
+    path: Assets/Scenes/AIGameSceneNovice.unity
     guid: c37601ad913a10e4c963cdc724c55d59
   - enabled: 0
     path: Assets/Scenes/JoinGameScene.unity
