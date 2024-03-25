@@ -51,7 +51,7 @@ public class Card : MonoBehaviour
     public IEnumerator LoadGameSceneAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
-        SceneManager.LoadScene("ChooseCharacter"); // Ensure this scene name matches your project
+        SceneManager.LoadScene("ChooseCharacter"); 
     }
 
     public IEnumerator HideButton()

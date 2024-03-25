@@ -638,6 +638,51 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
   m_PrefabInstance: {fileID: 1923666128}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &205071540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 205071542}
+  - component: {fileID: 205071541}
+  m_Layer: 0
+  m_Name: Sound Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &205071541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205071540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a64ddd0acffdd49d594405a453e44164, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundEffectsSlider: {fileID: 1052850473}
+--- !u!4 &205071542
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205071540}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.27140784, y: -4.0752425, z: -7.6616178}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &264911911 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
@@ -739,6 +784,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &264911917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149342244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &312715336
 GameObject:
   m_ObjectHideFlags: 0
@@ -978,9 +1035,9 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1559266350}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 100
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 50
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2599,6 +2656,7 @@ GameObject:
   - component: {fileID: 1024617753}
   - component: {fileID: 1024617756}
   - component: {fileID: 1024617755}
+  - component: {fileID: 1024617757}
   m_Layer: 4
   m_Name: Advanced_Front
   m_TagString: Untagged
@@ -2731,6 +2789,27 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 26.679688, y: 40}
   m_EdgeRadius: 0
+--- !u!95 &1024617757
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024617752}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 544d513e150a84cb3ba8789851ec34ab, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1052850471
 GameObject:
   m_ObjectHideFlags: 0
@@ -2815,12 +2894,24 @@ MonoBehaviour:
   m_HandleRect: {fileID: 838882503}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 100
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 50
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 205071541}
+        m_TargetAssemblyTypeName: SoundEffectsVolumeController, Assembly-CSharp
+        m_MethodName: SetVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1060502398
 GameObject:
   m_ObjectHideFlags: 0
@@ -4108,6 +4199,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1638240868}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1638240871}
   m_SourcePrefab: {fileID: 100100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
 --- !u!4 &1638240865 stripped
 Transform:
@@ -4210,6 +4304,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1638240871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769702095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1668890940
 GameObject:
   m_ObjectHideFlags: 0
@@ -5053,6 +5159,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
       insertIndex: -1
       addedObject: {fileID: 264911914}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 264911917}
   m_SourcePrefab: {fileID: 100100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
 --- !u!1 &1944855522
 GameObject:
@@ -5066,6 +5175,7 @@ GameObject:
   - component: {fileID: 1944855523}
   - component: {fileID: 1944855526}
   - component: {fileID: 1944855525}
+  - component: {fileID: 1944855527}
   m_Layer: 4
   m_Name: Expert_Front
   m_TagString: Untagged
@@ -5198,6 +5308,27 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 26.679688, y: 40}
   m_EdgeRadius: 0
+--- !u!95 &1944855527
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944855522}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4263cbab77ca44aaf929dc4cf3aa4bdf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2040538413
 GameObject:
   m_ObjectHideFlags: 0
@@ -5621,6 +5752,7 @@ GameObject:
   - component: {fileID: 2082706545}
   - component: {fileID: 2082706544}
   - component: {fileID: 2082706546}
+  - component: {fileID: 2082706547}
   m_Layer: 0
   m_Name: CardSound
   m_TagString: Untagged
@@ -5753,6 +5885,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioSource: {fileID: 2082706544}
   delay: 3
+--- !u!114 &2082706547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2082706543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2113050073
 GameObject:
   m_ObjectHideFlags: 0
@@ -5916,6 +6060,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2130171051}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2130171054}
   m_SourcePrefab: {fileID: 100100000, guid: 2aeb421170308b946bd9a970beaf9c64, type: 3}
 --- !u!4 &2130171048 stripped
 Transform:
@@ -6018,6 +6165,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2130171054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93869200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6032,3 +6191,4 @@ SceneRoots:
   - {fileID: 784505870}
   - {fileID: 2082706545}
   - {fileID: 1899927569}
+  - {fileID: 205071542}
