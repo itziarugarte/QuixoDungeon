@@ -159,7 +159,7 @@ public class AIGameManager : MonoBehaviour
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
 
         if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced")
-            Invoke("PrintBoard", 1f);
+            Invoke("PrintBoard", 3f);
         
         pieceSelected = null;
         moveInProgress = false;
@@ -327,7 +327,10 @@ public class AIGameManager : MonoBehaviour
         string move = x.ToString() + y.ToString();
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
-        PrintBoard();
+        //PrintBoard();
+
+        Invoke("PrintBoard", 0.5f);
+
         ResetButtons();
         pieceSelected = null;
         moveInProgress = false;
