@@ -50,7 +50,7 @@ public class CardNovice : MonoBehaviour
     // Coroutine to load the scene after a specified delay
     public IEnumerator LoadGameSceneAfterDelay(float delay)
     {
-        CharacterSelect.navigationType = CharacterSelect.NavigationType.NoviceMode;
+        ChooseCharacter.navigationType = ChooseCharacter.NavigationType.NoviceMode;
         yield return new WaitForSeconds(delay);
         SceneManager.LoadScene("ChooseCharacter"); 
     }

@@ -50,7 +50,7 @@ public class CardExpert : MonoBehaviour
     // Coroutine to load the scene after a specified delay
     public IEnumerator LoadGameSceneAfterDelay(float delay)
     {
-        CharacterSelect.navigationType = CharacterSelect.NavigationType.ExpertMode;
+        ChooseCharacter.navigationType = ChooseCharacter.NavigationType.ExpertMode;
         yield return new WaitForSeconds(delay);
         SceneManager.LoadScene("ChooseCharacter");
     }

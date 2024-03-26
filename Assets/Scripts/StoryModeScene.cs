@@ -7,7 +7,7 @@ public class StoryModeScene : MonoBehaviour
 {
     void Start()
     {
-        CharacterSelect.navigationType = CharacterSelect.NavigationType.StoryMode;
+        ChooseCharacter.navigationType = ChooseCharacter.NavigationType.StoryMode;
     }
 
     public void ChangeScene()
