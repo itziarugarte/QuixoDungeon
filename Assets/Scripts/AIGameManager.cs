@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.SearchService;
 using UnityEngine;
 
 public class AIGameManager : MonoBehaviour
@@ -156,7 +157,10 @@ public class AIGameManager : MonoBehaviour
         string move = x.ToString() + y.ToString();
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
-        PrintBoard();
+
+        if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced")
+            Invoke("PrintBoard", 1f);
+        
         pieceSelected = null;
         moveInProgress = false;
 

@@ -315,6 +315,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &49001005
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1228,6 +1230,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &156355838
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1684,6 +1688,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &253558339
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1874,6 +1880,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &403918466
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2888,6 +2896,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &530739242
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3236,6 +3246,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &557122491
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4538,6 +4550,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &723397398
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5203,6 +5217,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &881670635
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5348,6 +5364,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &899759381
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5496,7 +5514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78c1c61d30b890d47aabe839b1b61d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layersToSearch: 3
+  layersToSearch: 4
 --- !u!4 &919202069
 Transform:
   m_ObjectHideFlags: 0
@@ -5874,6 +5892,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1016874379
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6152,6 +6172,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1034732841
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6510,6 +6532,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1042175691
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8171,6 +8195,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1337196892
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8347,6 +8373,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1368767600
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8709,6 +8737,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1412488696
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9087,6 +9117,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1448214973
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10058,6 +10090,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1642834476
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10400,6 +10434,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1687814087
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10678,6 +10714,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1698705883
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10823,6 +10861,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1719707582
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11105,6 +11145,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1744472373
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11250,6 +11292,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1748408379
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12297,6 +12341,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &1933098273
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13205,6 +13251,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!61 &2107552622
 BoxCollider2D:
   m_ObjectHideFlags: 0
