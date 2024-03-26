@@ -156,6 +156,8 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        CleanupAllSelectionAnimations();
+
 
         char x = positionToMove[0];
         char y = positionToMove[1];
@@ -449,6 +451,15 @@ public class GameManager : MonoBehaviour
         int row = tileName[1] - '1';
         int column = tileName[0] - 'A';
         return board[row, column];
+    }
+
+    public void CleanupAllSelectionAnimations()
+    {
+        SquareSelect[] allTiles = FindObjectsOfType<SquareSelect>();
+        foreach (SquareSelect tile in allTiles)
+        {
+            tile.CleanupSelectionAnimation();
+        }
     }
 }
 
