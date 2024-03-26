@@ -1030,7 +1030,6 @@ MonoBehaviour:
   - {fileID: 4816281595401841549, guid: 53ab30f5771264f5d96823780fcfebe2, type: 3}
   - {fileID: 6221225130098151602, guid: 01500e7134afd49f38ad2caea592e2ff, type: 3}
   spawnPoint: {fileID: 1940520605}
-  sceneName: AIGameScene
 --- !u!4 &408012871
 Transform:
   m_ObjectHideFlags: 0

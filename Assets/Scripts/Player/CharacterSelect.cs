@@ -9,7 +9,14 @@ public class CharacterSelect : MonoBehaviour
     private int selectedCharacterIndex; // Variable to store the index of player 1 character
     private GameObject currentCharacterDisplay; // GameObject to hold the current display
     public Transform spawnPoint;
-    public string sceneName; // Name of scene passed to game object
+    public enum NavigationType
+    {
+        NoviceMode,
+        AdvancedMode,
+        ExpertMode,
+        StoryMode
+    }
+    public static NavigationType navigationType;
 
     // Static variable to hold the index of the selected character across scenes
     public static int SelectedCharacterIndex { get; private set; }
@@ -75,6 +82,21 @@ public class CharacterSelect : MonoBehaviour
         PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene(sceneName);
+        if (navigationType == NavigationType.NoviceMode)
+        {
+            SceneManager.LoadScene("AIGameSceneNovice");
+        }
+        else if (navigationType == NavigationType.AdvancedMode)
+        {
+            SceneManager.LoadScene("AIGameSceneAdvanced");
+        }
+        else if (navigationType == NavigationType.ExpertMode)
+        {
+            SceneManager.LoadScene("AIGameSceneExpert");
+        }
+        else if (navigationType == NavigationType.StoryMode)
+        {
+            SceneManager.LoadScene("StoryModeOne");
+        }
     }
 }

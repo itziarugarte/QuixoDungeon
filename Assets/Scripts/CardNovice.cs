@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class Card : MonoBehaviour
+public class CardNovice : MonoBehaviour
 {
     private Animator animator;
     private bool isFlipped = false;
@@ -50,6 +50,7 @@ public class Card : MonoBehaviour
     // Coroutine to load the scene after a specified delay
     public IEnumerator LoadGameSceneAfterDelay(float delay)
     {
+        CharacterSelect.navigationType = CharacterSelect.NavigationType.NoviceMode;
         yield return new WaitForSeconds(delay);
         SceneManager.LoadScene("ChooseCharacter"); 
     }
