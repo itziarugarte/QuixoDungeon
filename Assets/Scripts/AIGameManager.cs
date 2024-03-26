@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -206,6 +207,9 @@ public class AIGameManager : MonoBehaviour
                 winPanel.SetActive(true);
             }
         }
+
+        GameObject.Find("Board").GetComponent<TrashTalkerScript>().TurnCounter();
+
         return true;
     }
 
@@ -327,9 +331,9 @@ public class AIGameManager : MonoBehaviour
         string move = x.ToString() + y.ToString();
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
-        //PrintBoard();
+        PrintBoard();
 
-        Invoke("PrintBoard", 0.5f);
+        //Invoke("PrintBoard", 0.5f);
 
         ResetButtons();
         pieceSelected = null;
