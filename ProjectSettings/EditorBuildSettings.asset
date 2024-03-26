@@ -53,4 +53,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ChooseCharacter.unity
     guid: 015bf60588c87a349816d8269d3a43b6
+  - enabled: 1
+    path: Assets/Scenes/AIGameSceneAdvanced.unity
+    guid: 8fe174c295879e54b8074122c0562ff4
+  - enabled: 1
+    path: Assets/Scenes/AIGameSceneExpert.unity
+    guid: d3f5c5d59851b834baa89ae7858461db
+  - enabled: 1
+    path: Assets/Scenes/StoryModeOne.unity
+    guid: dee0c50297ce4e24e9cc0efa4bb163b1
+  - enabled: 1
+    path: Assets/Scenes/StoryModeThree.unity
+    guid: faace2830cc037e45a249484721ef0aa
+  - enabled: 1
+    path: Assets/Scenes/StoryModeTwo.unity
+    guid: 4782c2786925ac647a16645593e412b4
   m_configObjects: {}
