@@ -13,6 +13,10 @@ public class SquareSelect : MonoBehaviour
     public bool isAvailableMove;
 
     public GameObject animationPrefab;
+    public GameObject selectAnimation;
+    private GameObject selectAnimationInstance;
+
+
 
     void Start()
     {
@@ -37,6 +41,7 @@ public class SquareSelect : MonoBehaviour
         if (isAvailableMove)
         {
             board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
+            CleanupSelectionAnimation();
             return;
         }
 
@@ -44,11 +49,19 @@ public class SquareSelect : MonoBehaviour
         {
             board.GetComponent<AIGameManager>().UndoPieceSelect();
             isSelected = false;
+
+            // Destroy the selection animation when the tile is deselected
+            CleanupSelectionAnimation();
             return;
         }
 
         if (!board.GetComponent<AIGameManager>().moveInProgress)
         {
+            // Instantiate the selection animation here
+            if (selectAnimation != null && selectAnimationInstance == null)
+            {
+                selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+            }   
             blueSprite.color = Color.blue;
             isSelected = true;
             board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
@@ -56,7 +69,10 @@ public class SquareSelect : MonoBehaviour
         }
         else
         {
+            
             isSelected = false;
+            CleanupSelectionAnimation();
+            
         }
     }
 
@@ -71,18 +87,28 @@ public class SquareSelect : MonoBehaviour
         if (isAvailableMove)
         {
             board.GetComponent<GameManager>().PlayMove(nameOfObject);
+            CleanupSelectionAnimation();
             return;
         }
 
         if (isSelected)
         {
+            
             board.GetComponent<GameManager>().UndoPieceSelect();
             isSelected = false;
+
+            // Destroy the selection animation when the tile is deselected
+            CleanupSelectionAnimation();
             return;
         }
 
         if (!board.GetComponent<GameManager>().moveInProgress)
         {
+            // Instantiate the selection animation here
+            if (selectAnimation != null && selectAnimationInstance == null)
+            {
+                selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+            }
             blueSprite.color = Color.blue;
             isSelected = true;
             board.GetComponent<GameManager>().GetPieceToBeMoved(nameOfObject);
@@ -91,13 +117,13 @@ public class SquareSelect : MonoBehaviour
         else
         {
             isSelected = false;
+            CleanupSelectionAnimation();
         }
     }
 
     private void OnMouseDown()
     {
         GameObject board = GameObject.Find("Board");
-
         if (board.GetComponent<AIGameManager>() != null)
         {
             // If this tile is an available move, play the animation
@@ -108,6 +134,7 @@ public class SquareSelect : MonoBehaviour
                 {
                     Instantiate(animationPrefab, transform.position, Quaternion.identity);
                 }
+                CleanupSelectionAnimation(); // Call cleanup here when moving
             }
             AIScript();
         }
@@ -121,6 +148,7 @@ public class SquareSelect : MonoBehaviour
                 {
                     Instantiate(animationPrefab, transform.position, Quaternion.identity);
                 }
+                CleanupSelectionAnimation(); // Call cleanup here when moving
             }
             OfflineScript();
             Debug.Log("NON-AI");
@@ -162,5 +190,14 @@ public class SquareSelect : MonoBehaviour
         //{
         //    isSelected = false;
         //}
+    }
+
+    public void CleanupSelectionAnimation()
+    {
+        if (selectAnimationInstance != null)
+        {
+            Destroy(selectAnimationInstance);
+            selectAnimationInstance = null;
+        }
     }
 }

@@ -148,6 +148,7 @@ public class AIGameManager : MonoBehaviour
             }
         }
 
+        CleanupAllSelectionAnimations();
 
         char x = secondSelectedPiece[0];
         char y = secondSelectedPiece[1];
@@ -314,6 +315,7 @@ public class AIGameManager : MonoBehaviour
             }
         }
 
+        CleanupAllSelectionAnimations();
 
         char x = positionToMove[0];
         char y = positionToMove[1];
@@ -604,4 +606,14 @@ public class AIGameManager : MonoBehaviour
             }
         }
     }
+
+    public void CleanupAllSelectionAnimations()
+    {
+        SquareSelect[] allTiles = FindObjectsOfType<SquareSelect>();
+        foreach (SquareSelect tile in allTiles)
+        {
+            tile.CleanupSelectionAnimation();
+        }
+    }
+
 }
