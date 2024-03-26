@@ -558,7 +558,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &63971628
 BoxCollider2D:
@@ -645,7 +645,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1060,8 +1060,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &122775362
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1147,7 +1147,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1647,7 +1647,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &318508304
 BoxCollider2D:
@@ -1734,7 +1734,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1930,8 +1930,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &336013997
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2017,7 +2017,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2296,7 +2296,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &372695376
 BoxCollider2D:
@@ -2383,7 +2383,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2754,8 +2754,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &437561386
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2841,7 +2841,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -3369,8 +3369,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &615356925
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3456,7 +3456,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -3633,7 +3633,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 3b490e40ce0db4b3f865a0579c84e039, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -4228,8 +4228,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &712468818
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4315,7 +4315,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -4508,8 +4508,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &727924863
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4595,7 +4595,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -4815,7 +4815,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 41f67af739b8242ebb87ce82e98c6d72, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -5778,7 +5778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &970111379
 BoxCollider2D:
@@ -5865,7 +5865,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6000,8 +6000,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &998837924
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6087,7 +6087,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6413,8 +6413,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &1069006961
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6500,7 +6500,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6678,7 +6678,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6783,7 +6783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &1119895712
 BoxCollider2D:
@@ -6870,7 +6870,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -7253,8 +7253,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &1231918635
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7340,7 +7340,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -7468,7 +7468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &1270112197
 BoxCollider2D:
@@ -7555,7 +7555,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -7690,7 +7690,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &1323461296
 BoxCollider2D:
@@ -7777,7 +7777,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -8313,8 +8313,8 @@ MonoBehaviour:
   nullSprite: {fileID: 21300000, guid: 90d2aafbd431d4271820e68ef69b56dc, type: 3}
   OSprite: {fileID: 21300000, guid: c6e5921cecf4fb7469012ade6c328950, type: 3}
   XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
-  winText: {fileID: 327862355}
   winPanel: {fileID: 1452672603}
+  losePanel: {fileID: 0}
   playerTurn: 55
 --- !u!114 &1422536831
 MonoBehaviour:
@@ -8752,7 +8752,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 555c94914edcd4f3ebfd49b05efbf8da, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -9088,7 +9088,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 3b490e40ce0db4b3f865a0579c84e039, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -9758,8 +9758,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &1658673077
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9845,7 +9845,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -10564,8 +10564,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &1757391254
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10651,7 +10651,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -11462,8 +11462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &1844653444
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11549,7 +11549,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -12138,7 +12138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
   selectAnimation: {fileID: 0}
 --- !u!61 &1960743686
 BoxCollider2D:
@@ -12225,7 +12225,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -12419,8 +12419,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &1984679263
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12506,7 +12506,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -12566,8 +12566,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &2000074655
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12653,7 +12653,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -12737,7 +12737,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 3b490e40ce0db4b3f865a0579c84e039, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -12797,8 +12797,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &2004801358
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12884,7 +12884,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -13387,8 +13387,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isSelected: 0
   isAvailableMove: 0
-  animationPrefab: {fileID: 0}
-  selectAnimation: {fileID: 0}
+  animationPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+  selectAnimation: {fileID: 8829451551789304542, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
 --- !u!61 &2142483376
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13474,7 +13474,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
