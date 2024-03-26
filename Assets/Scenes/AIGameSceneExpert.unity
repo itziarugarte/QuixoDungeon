@@ -4437,8 +4437,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 690121013}
-  - component: {fileID: 690121014}
   - component: {fileID: 690121015}
+  - component: {fileID: 690121016}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -4461,24 +4461,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &690121014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 690121012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d3d56139e2bc49ab933d00bea35efa2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  characters:
-  - {fileID: 7807404938195013801, guid: 2902363a489074dbabd2241e00efffe2, type: 3}
-  - {fileID: 2669448641926624659, guid: d96cd3d06a6f04e53bce75f8d6bb7f4e, type: 3}
-  - {fileID: 6221225130098151602, guid: 01500e7134afd49f38ad2caea592e2ff, type: 3}
-  spawnPoint: {fileID: 1966129237}
-  spawnPtTwo: {fileID: 0}
 --- !u!114 &690121015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4491,6 +4473,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &690121016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 690121012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf380e5c56e9d2468edb763af6e9ba4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characters:
+  - {fileID: 7807404938195013801, guid: 2902363a489074dbabd2241e00efffe2, type: 3}
+  - {fileID: 2669448641926624659, guid: d96cd3d06a6f04e53bce75f8d6bb7f4e, type: 3}
+  - {fileID: 6221225130098151602, guid: 01500e7134afd49f38ad2caea592e2ff, type: 3}
+  spawnPoint: {fileID: 1966129237}
 --- !u!1 &723397395
 GameObject:
   m_ObjectHideFlags: 0
