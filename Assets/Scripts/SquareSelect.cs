@@ -57,14 +57,26 @@ public class SquareSelect : MonoBehaviour
 
         if (!board.GetComponent<AIGameManager>().moveInProgress)
         {
-            // Instantiate the selection animation here
-            if (selectAnimation != null && selectAnimationInstance == null)
+            char tileState = board.GetComponent<AIGameManager>().GetTileState(nameOfObject);
+
+            // Check if the tile is occupied by the current player or is empty
+            if ((board.GetComponent<AIGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                (board.GetComponent<AIGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
             {
-                selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
-            }   
-            blueSprite.color = Color.blue;
-            isSelected = true;
-            board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+                // Instantiate the selection animation here
+                if (selectAnimation != null && selectAnimationInstance == null)
+                {
+                    selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                }   
+                blueSprite.color = Color.red;
+                isSelected = true;
+                board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+            }
+            else
+            {
+                isSelected = false;
+                CleanupSelectionAnimation();
+            }
 
         }
         else
@@ -104,14 +116,26 @@ public class SquareSelect : MonoBehaviour
 
         if (!board.GetComponent<GameManager>().moveInProgress)
         {
-            // Instantiate the selection animation here
-            if (selectAnimation != null && selectAnimationInstance == null)
+            char tileState = board.GetComponent<AIGameManager>().GetTileState(nameOfObject);
+
+            // Check if the tile is occupied by the current player or is empty
+            if ((board.GetComponent<AIGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                (board.GetComponent<AIGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
             {
-                selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                // Instantiate the selection animation here
+                if (selectAnimation != null && selectAnimationInstance == null)
+                {
+                    selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                }   
+                blueSprite.color = Color.red;
+                isSelected = true;
+                board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
             }
-            blueSprite.color = Color.blue;
-            isSelected = true;
-            board.GetComponent<GameManager>().GetPieceToBeMoved(nameOfObject);
+            else
+            {
+                isSelected = false;
+                CleanupSelectionAnimation();
+            }
 
         }
         else
@@ -199,5 +223,5 @@ public class SquareSelect : MonoBehaviour
             Destroy(selectAnimationInstance);
             selectAnimationInstance = null;
         }
-    }
+    } 
 }
