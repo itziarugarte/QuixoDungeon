@@ -12,6 +12,8 @@ public class SquareSelect : MonoBehaviour
     public bool isSelected;
     public bool isAvailableMove;
 
+    public GameObject animationPrefab;
+
     void Start()
     {
         blueSprite = GetComponent<SpriteRenderer>();
@@ -98,10 +100,28 @@ public class SquareSelect : MonoBehaviour
 
         if (board.GetComponent<AIGameManager>() != null)
         {
+            // If this tile is an available move, play the animation
+            if (isAvailableMove)
+            {
+                // Instantiate the animation at this tile's position
+                if (animationPrefab != null)
+                {
+                    Instantiate(animationPrefab, transform.position, Quaternion.identity);
+                }
+            }
             AIScript();
         }
         else
         {
+            // If this tile is an available move, play the animation
+            if (isAvailableMove)
+            {
+                // Instantiate the animation at this tile's position
+                if (animationPrefab != null)
+                {
+                    Instantiate(animationPrefab, transform.position, Quaternion.identity);
+                }
+            }
             OfflineScript();
             Debug.Log("NON-AI");
         }
