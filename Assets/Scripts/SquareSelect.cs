@@ -91,7 +91,19 @@ public class SquareSelect : MonoBehaviour
     void OfflineScript()
     {
         GameObject board = GameObject.Find("Board");
+        if (board == null)
+        {
+            Debug.LogError("Board object not found in scene."); // Add this for debugging
+            return;
+        }
+        GameManager gameManager = board.GetComponent<GameManager>();
+        if (gameManager == null)
+        {
+            Debug.LogError("GameManager component not found on Board object.");
+            return; // Exit if the GameManager component is not attached.
+        }
         bool gameOver = board.GetComponent<GameManager>().isGameFinished;
+        
         if (gameOver)
         {
             return;
@@ -116,11 +128,11 @@ public class SquareSelect : MonoBehaviour
 
         if (!board.GetComponent<GameManager>().moveInProgress)
         {
-            char tileState = board.GetComponent<AIGameManager>().GetTileState(nameOfObject);
+            char tileState = board.GetComponent<GameManager>().GetTileState(nameOfObject);
 
             // Check if the tile is occupied by the current player or is empty
-            if ((board.GetComponent<AIGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
-                (board.GetComponent<AIGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
+            if ((board.GetComponent<GameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                (board.GetComponent<GameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
             {
                 // Instantiate the selection animation here
                 if (selectAnimation != null && selectAnimationInstance == null)
@@ -129,7 +141,7 @@ public class SquareSelect : MonoBehaviour
                 }   
                 blueSprite.color = Color.red;
                 isSelected = true;
-                board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+                board.GetComponent<GameManager>().GetPieceToBeMoved(nameOfObject);
             }
             else
             {
