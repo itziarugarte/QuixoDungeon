@@ -3763,7 +3763,9 @@ MonoBehaviour:
   stopMusicScenes:
   - GameScene
   - MultiplayerGameScene
-  - AIGameScene
+  - AIGameSceneAdvanced
+  - AIGameSceneExpert
+  - AIGameSceneNovice
 --- !u!114 &1521326893
 MonoBehaviour:
   m_ObjectHideFlags: 0
