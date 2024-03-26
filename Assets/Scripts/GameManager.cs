@@ -443,5 +443,12 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    public char GetTileState(string tileName)
+    {
+        int row = tileName[1] - '1';
+        int column = tileName[0] - 'A';
+        return board[row, column];
+    }
 }
 
