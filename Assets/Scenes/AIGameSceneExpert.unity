@@ -3671,13 +3671,13 @@ RectTransform:
   m_Children:
   - {fileID: 1023985535}
   - {fileID: 445323494}
-  - {fileID: 749379226}
-  - {fileID: 667445242}
-  - {fileID: 665485051}
   - {fileID: 1034753288}
   - {fileID: 1698297665}
   - {fileID: 454551687}
   - {fileID: 1408899913}
+  - {fileID: 749379226}
+  - {fileID: 667445242}
+  - {fileID: 665485051}
   - {fileID: 1942362540}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
