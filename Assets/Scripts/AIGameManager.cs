@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEditor.SearchService;
 using UnityEngine;
 
@@ -15,8 +14,8 @@ public class AIGameManager : MonoBehaviour
     public Sprite nullSprite;
     public Sprite OSprite;
     public Sprite XSprite;
-    public TMP_Text winText;
     public GameObject winPanel;
+    public GameObject losePanel;
 
     // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
@@ -174,7 +173,6 @@ public class AIGameManager : MonoBehaviour
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You won! :)";
                 winPanel.SetActive(true);
             }
             else if (isoWinner)
@@ -182,8 +180,7 @@ public class AIGameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You lost :(";
-                winPanel.SetActive(true);
+                losePanel.SetActive(true);
             }
 
         }
@@ -194,15 +191,13 @@ public class AIGameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You lost :(";
-                winPanel.SetActive(true);
+                losePanel.SetActive(true);
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You won! :)";
                 winPanel.SetActive(true);
             }
         }
@@ -345,7 +340,6 @@ public class AIGameManager : MonoBehaviour
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You won! :)";
                 winPanel.SetActive(true);
             }
             else if (isoWinner)
@@ -353,8 +347,7 @@ public class AIGameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You lost :(";
-                winPanel.SetActive(true);
+                losePanel.SetActive(true);
             }
 
         }
@@ -365,15 +358,13 @@ public class AIGameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You lost :(";
-                winPanel.SetActive(true);
+                losePanel.SetActive(true);
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 playAgainButton.gameObject.SetActive(true);
-                winText.text = "You won! :)";
                 winPanel.SetActive(true);
             }
         }
