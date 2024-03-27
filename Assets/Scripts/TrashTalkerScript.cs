@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TrashTalkerScript : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class TrashTalkerScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        GameObject.Find("DialogBox").GetComponent<Image>().enabled = false;
         GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().enabled = false;
         GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().text = "";
     }
@@ -30,6 +32,7 @@ public class TrashTalkerScript : MonoBehaviour
 
     private void ClearInsult()
     {
+        GameObject.Find("DialogBox").GetComponent<Image>().enabled = false;
         GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().enabled = false;
         GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().text = "";
         isInsulted = false;
@@ -54,6 +57,7 @@ public class TrashTalkerScript : MonoBehaviour
             {
                 insult = LateGameTrashTalk();
             }
+            GameObject.Find("DialogBox").GetComponent<Image>().enabled = true;
             GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().enabled = true;
             GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().text = insult;
             isInsulted = true;
