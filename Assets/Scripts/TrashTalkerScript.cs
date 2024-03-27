@@ -1,21 +1,38 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class TrashTalkerScript : MonoBehaviour
 {
+    private int timeOfInsult = 0;
     private int turnCounter = 0;
+    private short timeInsulted = 3000;
+    private bool isInsulted = false;
 
     // Start is called before the first frame update
     void Start()
     {
-
+        GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().enabled = false;
+        GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().text = "";
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (isInsulted)
+        {
+            timeOfInsult++;
+            if(timeOfInsult >= timeInsulted)
+                ClearInsult();
+        }
+    }
+
+    private void ClearInsult()
+    {
+        GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().enabled = false;
+        GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().text = "";
+        isInsulted = false;
     }
 
     public void TurnCounter()
@@ -24,7 +41,7 @@ public class TrashTalkerScript : MonoBehaviour
 
         if(turnCounter % 2 == 0)
         {
-            string insult = new string("");
+            string insult;
             if(turnCounter < 11)
             {
                 insult = EarlyGameTrashTalk();
@@ -37,7 +54,10 @@ public class TrashTalkerScript : MonoBehaviour
             {
                 insult = LateGameTrashTalk();
             }
-            Debug.Log(insult);
+            GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().enabled = true;
+            GameObject.Find("TrashTalk(TMP)").GetComponent<TextMeshProUGUI>().text = insult;
+            isInsulted = true;
+            timeOfInsult = 0;
         }
     }
 

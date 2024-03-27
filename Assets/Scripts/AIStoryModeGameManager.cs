@@ -161,7 +161,7 @@ public class AIStoryModeGameManager : MonoBehaviour
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
 
-        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced")
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StoryModeOne" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StoryModeTwo")
             Invoke("PrintBoard", 3f);
         else
             Invoke("PrintBoard", 1f);
@@ -207,6 +207,9 @@ public class AIStoryModeGameManager : MonoBehaviour
                 winPanel.SetActive(true);
             }
         }
+
+        GameObject.Find("Board").GetComponent<TrashTalkerScript>().TurnCounter();
+
         return true;
     }
 
@@ -328,9 +331,7 @@ public class AIStoryModeGameManager : MonoBehaviour
         string move = x.ToString() + y.ToString();
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
-        //PrintBoard();
-
-        Invoke("PrintBoard", 0.5f);
+        PrintBoard();
 
         ResetButtons();
         pieceSelected = null;
