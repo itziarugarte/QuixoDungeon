@@ -7,6 +7,7 @@ using UnityEngine;
 public class AIGameManager : MonoBehaviour
 {
     GameObject playAgainButton;
+    GameObject drawButton;
     private char[,] board;
     public string pieceSelected;
     public bool moveInProgress;
@@ -17,6 +18,8 @@ public class AIGameManager : MonoBehaviour
     public Sprite XSprite;
     public GameObject winPanel;
     public GameObject losePanel;
+
+    int moveCounter;
 
     // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
@@ -36,12 +39,15 @@ public class AIGameManager : MonoBehaviour
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
+        drawButton.gameObject.SetActive(false);
+        moveCounter = 0;
         PrintBoard();
     }
 
     private void Awake()
     {
         playAgainButton = GameObject.Find("PlayAgainBtn");
+        drawButton = GameObject.Find("DrawBtn");
     }
 
     public void AIMoveFirst()
@@ -374,9 +380,20 @@ public class AIGameManager : MonoBehaviour
                 winPanel.SetActive(true);
             }
         }
+        
+        moveCounter++;
         GameObject AI = GameObject.Find("Board");
         if (!isGameFinished)
+        {
             AI.GetComponent<AIValueIteration>().StartAIMove(board);
+            moveCounter++;
+        }
+        Debug.Log(moveCounter);
+        if (moveCounter > 30)
+        {
+            drawButton.gameObject.SetActive(true);
+        }
+          
         return true;
     }
 
