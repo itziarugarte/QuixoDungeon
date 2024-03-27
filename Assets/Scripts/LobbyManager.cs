@@ -57,20 +57,21 @@ public class LobbyManager : MonoBehaviourPunCallbacks
     }
 
     void UpdateRoomList(List<RoomInfo> list)
+{
+    foreach (RoomItem item in roomItemsList)
     {
-        foreach (RoomItem item in roomItemsList)
-        {
-            Destroy(item.gameObject);
-        }
-        roomItemsList.Clear();
-
-        foreach (RoomInfo room in list)
-        {
-            RoomItem newRoom = Instantiate(roomItemPrefab, contentObject);
-            newRoom.SetRoomName(room.Name);
-            roomItemsList.Add(newRoom);
-        }
+        Destroy(item.gameObject);
     }
+    roomItemsList.Clear();
+
+    foreach (RoomInfo room in list)
+    {
+        RoomItem newRoom = Instantiate(roomItemPrefab, contentObject);
+        newRoom.Initialize(this); // Pass LobbyManager reference
+        newRoom.SetRoomName(room.Name);
+        roomItemsList.Add(newRoom);
+    }
+}
 
     public void JoinRoom(string roomName)
     {

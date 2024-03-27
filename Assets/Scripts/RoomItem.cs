@@ -8,9 +8,9 @@ public class RoomItem : MonoBehaviour
     public Text roomName;
     LobbyManager manager;
 
-    private void Start()
+    public void Initialize(LobbyManager lobbyManager)
     {
-        manager = FindObjectOfType<LobbyManager>();
+        manager = lobbyManager;
     }
 
     public void SetRoomName(string _roomName)
@@ -20,6 +20,13 @@ public class RoomItem : MonoBehaviour
 
     public void OnClickItem()
     {
-        manager.JoinRoom(roomName.text);
+        if (manager != null)
+        {
+            manager.JoinRoom(roomName.text);
+        }
+        else
+        {
+            Debug.LogError("LobbyManager reference is null!");
+        }
     }
 }
