@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Photon.Pun;
 using UnityEngine.SceneManagement;
 
 public class ScreenManager : MonoBehaviour
@@ -21,5 +22,14 @@ public class ScreenManager : MonoBehaviour
     public void ChangeScene()
     {
         SceneManager.LoadScene(sceneName);
+        if (!PhotonNetwork.IsConnected)
+            {
+                PhotonNetwork.ConnectUsingSettings();
+            }
+            else
+            {
+                // Remember you do not need to disconnect and connect again, you can join lobbies and create rooms
+                PhotonNetwork.Disconnect();
+            }
     }
 }
