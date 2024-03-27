@@ -26,8 +26,6 @@ public class AIValueIteration : MonoBehaviour
     private bool isAIMove;
     private GameObject console;
     private short layersDeep = 0;
-    int alpha = int.MinValue;
-    int beta = int.MinValue;
 
     // rewards for the reward system function for the AI
     private const short win_reward = short.MaxValue;
@@ -40,11 +38,6 @@ public class AIValueIteration : MonoBehaviour
     void Start()
     {
         console = GameObject.Find("Board");
-    }
-
-    void Update()
-    {
-
     }
 
     // defining the action space, aka all possible actions on the board
@@ -340,16 +333,6 @@ public class AIValueIteration : MonoBehaviour
         return bestMoveBranch;
     }
 
-    private int FindAverageReward(List<MoveList> moveSet)
-    {
-        int sum = 0;
-        foreach (var move in moveSet)
-        {
-            sum += move.rewardWorth;
-        }
-        return sum / moveSet.Count;
-    }
-
     private int ABPrune(char[,] board, int layers, int alpha, int beta, bool isAITurn, short originalBranch = 0)
     {
         if (layers >= layersToSearch || CheckSimWin(opponentChar, board) || CheckSimWin(AIChar, board))
@@ -391,22 +374,6 @@ public class AIValueIteration : MonoBehaviour
             }
             return value;
         }
-    }
-
-        //General structure from stack overflow at https://stackoverflow.com/questions/3464934/get-max-value-from-listmytype
-    private int FindMaxReward(List<MoveList> list)
-    {
-        int maxReward = int.MinValue;
-        int maxRewardBranch = 0;
-        foreach (var move in list)
-        {
-            if (move.rewardWorth > maxReward)
-            {
-                maxReward = move.rewardWorth;
-                maxRewardBranch = move.branch;
-            }
-        }
-        return maxRewardBranch;
     }
 
     // Helper function to shift board pieces when making down move
