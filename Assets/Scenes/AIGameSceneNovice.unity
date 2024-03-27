@@ -362,7 +362,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &56375329
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4178,11 +4178,11 @@ RectTransform:
   m_Children:
   - {fileID: 1023985535}
   - {fileID: 445323494}
+  - {fileID: 870743325}
   - {fileID: 56375329}
   - {fileID: 1339502396}
   - {fileID: 454551687}
   - {fileID: 1408899913}
-  - {fileID: 870743325}
   - {fileID: 749379226}
   - {fileID: 667445242}
   - {fileID: 665485051}
