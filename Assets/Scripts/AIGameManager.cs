@@ -158,9 +158,11 @@ public class AIGameManager : MonoBehaviour
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
 
-        if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced")
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced")
             Invoke("PrintBoard", 3f);
-        
+        else
+            PrintBoard();
+
         pieceSelected = null;
         moveInProgress = false;
 

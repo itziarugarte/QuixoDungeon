@@ -29,62 +29,129 @@ public class SquareSelect : MonoBehaviour
     void AIScript()
     {
         GameObject board = GameObject.Find("Board");
-        if (board.GetComponent<AIGameManager>() == null)
+        bool gameOver = true;
+
+        if (board.GetComponent<AIGameManager>() == null && board.GetComponent<AIStoryModeGameManager>() == null)
         {
             Debug.Log("NON-AI");
         }
-        bool gameOver = board.GetComponent<AIGameManager>().isGameFinished;
-        if (gameOver)
+        else
         {
-            return;
-        }
-        if (isAvailableMove)
-        {
-            board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
-            CleanupSelectionAnimation();
-            return;
+            if (board.GetComponent<AIStoryModeGameManager>() != null)
+                gameOver = board.GetComponent<AIStoryModeGameManager>().isGameFinished;
+            else
+                gameOver = board.GetComponent<AIGameManager>().isGameFinished;
         }
 
-        if (isSelected)
+        if (board.GetComponent<AIStoryModeGameManager>() != null)
         {
-            board.GetComponent<AIGameManager>().UndoPieceSelect();
-            isSelected = false;
-
-            // Destroy the selection animation when the tile is deselected
-            CleanupSelectionAnimation();
-            return;
-        }
-
-        if (!board.GetComponent<AIGameManager>().moveInProgress)
-        {
-            char tileState = board.GetComponent<AIGameManager>().GetTileState(nameOfObject);
-
-            // Check if the tile is occupied by the current player or is empty
-            if ((board.GetComponent<AIGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
-                (board.GetComponent<AIGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
+            if (gameOver)
             {
-                // Instantiate the selection animation here
-                if (selectAnimation != null && selectAnimationInstance == null)
+                return;
+            }
+            if (isAvailableMove)
+            {
+                board.GetComponent<AIStoryModeGameManager>().PlayMove(nameOfObject);
+                CleanupSelectionAnimation();
+                return;
+            }
+
+            if (isSelected)
+            {
+                board.GetComponent<AIStoryModeGameManager>().UndoPieceSelect();
+                isSelected = false;
+
+                // Destroy the selection animation when the tile is deselected
+                CleanupSelectionAnimation();
+                return;
+            }
+
+            if (!board.GetComponent<AIStoryModeGameManager>().moveInProgress)
+            {
+                char tileState = board.GetComponent<AIStoryModeGameManager>().GetTileState(nameOfObject);
+
+                // Check if the tile is occupied by the current player or is empty
+                if ((board.GetComponent<AIStoryModeGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                    (board.GetComponent<AIStoryModeGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
                 {
-                    selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
-                }   
-                blueSprite.color = Color.red;
-                isSelected = true;
-                board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+                    // Instantiate the selection animation here
+                    if (selectAnimation != null && selectAnimationInstance == null)
+                    {
+                        selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                    }
+                    blueSprite.color = Color.red;
+                    isSelected = true;
+                    board.GetComponent<AIStoryModeGameManager>().GetPieceToBeMoved(nameOfObject);
+                }
+                else
+                {
+                    isSelected = false;
+                    CleanupSelectionAnimation();
+                }
+
             }
             else
             {
+
                 isSelected = false;
                 CleanupSelectionAnimation();
-            }
 
+            }
         }
         else
         {
-            
-            isSelected = false;
-            CleanupSelectionAnimation();
-            
+            if (gameOver)
+            {
+                return;
+            }
+            if (isAvailableMove)
+            {
+                board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
+                CleanupSelectionAnimation();
+                return;
+            }
+
+            if (isSelected)
+            {
+                board.GetComponent<AIGameManager>().UndoPieceSelect();
+                isSelected = false;
+
+                // Destroy the selection animation when the tile is deselected
+                CleanupSelectionAnimation();
+                return;
+            }
+
+            if (!board.GetComponent<AIGameManager>().moveInProgress)
+            {
+                char tileState = board.GetComponent<AIGameManager>().GetTileState(nameOfObject);
+
+                // Check if the tile is occupied by the current player or is empty
+                if ((board.GetComponent<AIGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                    (board.GetComponent<AIGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
+                {
+                    // Instantiate the selection animation here
+                    if (selectAnimation != null && selectAnimationInstance == null)
+                    {
+                        selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                    }
+                    blueSprite.color = Color.red;
+                    isSelected = true;
+                    board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
+                }
+                else
+                {
+                    isSelected = false;
+                    CleanupSelectionAnimation();
+                }
+
+            }
+            else
+            {
+
+                isSelected = false;
+                CleanupSelectionAnimation();
+
+            }
         }
     }
 
@@ -160,7 +227,7 @@ public class SquareSelect : MonoBehaviour
     private void OnMouseDown()
     {
         GameObject board = GameObject.Find("Board");
-        if (board.GetComponent<AIGameManager>() != null)
+        if (board.GetComponent<AIGameManager>() != null || board.GetComponent<AIStoryModeGameManager>() != null)
         {
             // If this tile is an available move, play the animation
             if (isAvailableMove)

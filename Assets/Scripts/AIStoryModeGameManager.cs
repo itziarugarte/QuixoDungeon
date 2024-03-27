@@ -163,6 +163,8 @@ public class AIStoryModeGameManager : MonoBehaviour
 
         if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced")
             Invoke("PrintBoard", 3f);
+        else
+            Invoke("PrintBoard", 1f);
 
         pieceSelected = null;
         moveInProgress = false;

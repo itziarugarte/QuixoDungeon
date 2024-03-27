@@ -273,10 +273,21 @@ public class AIValueIteration : MonoBehaviour
         isAIMove = true;
         bool isOMove;
 
-        if(console.GetComponent<AIGameManager>().playerTurn == 'O')
-             isOMove = true;
+        if(console.GetComponent<AIGameManager>() != null)
+        {
+            if(console.GetComponent<AIGameManager>().playerTurn == 'O')
+                 isOMove = true;
+            else
+                isOMove = false;
+        }
         else
-            isOMove = false;
+        {
+            if (console.GetComponent<AIStoryModeGameManager>().playerTurn == 'O')
+                isOMove = true;
+            else
+                isOMove = false;
+        }
+        
 
         if (isOMove)
         {
@@ -302,7 +313,10 @@ public class AIValueIteration : MonoBehaviour
         string firstSelectedPiece = Convert.ToString(listOfMoves[optimalMove].moveToMake[0]) + Convert.ToString(listOfMoves[optimalMove].moveToMake[1]);
         string secondSelectedPiece = Convert.ToString(listOfMoves[optimalMove].moveToMake[3]) + Convert.ToString(listOfMoves[optimalMove].moveToMake[4]);
 
-        console.GetComponent<AIGameManager>().PlayAIMove(firstSelectedPiece, secondSelectedPiece);
+        if (console.GetComponent<AIGameManager>() != null)
+            console.GetComponent<AIGameManager>().PlayAIMove(firstSelectedPiece, secondSelectedPiece);
+        else
+            console.GetComponent<AIStoryModeGameManager>().PlayAIMove(firstSelectedPiece,secondSelectedPiece);
     }
 
     private int IterateBoards(char[,] board, int layers, List<MoveList> moveSet, bool isAITurn, bool pruned = false, short originalBranch = 0)

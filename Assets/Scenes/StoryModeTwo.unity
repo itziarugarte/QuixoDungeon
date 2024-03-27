@@ -8215,6 +8215,7 @@ GameObject:
   - component: {fileID: 1437726759}
   - component: {fileID: 1437726761}
   - component: {fileID: 1437726762}
+  - component: {fileID: 1437726763}
   m_Layer: 0
   m_Name: Board
   m_TagString: Untagged
@@ -8274,7 +8275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78c1c61d30b890d47aabe839b1b61d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layersToSearch: 3
+  layersToSearch: 2
 --- !u!114 &1437726762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8296,6 +8297,18 @@ MonoBehaviour:
   winPanel: {fileID: 1438939856}
   losePanel: {fileID: 534677928}
   playerTurn: 55
+--- !u!114 &1437726763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437726758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2672ffc3f701691428d752c6fc40f4d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1438939856
 GameObject:
   m_ObjectHideFlags: 0
