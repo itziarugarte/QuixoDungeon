@@ -21,7 +21,7 @@ public class ScreenManager : MonoBehaviour
 
     public void ChangeScene()
     {
-        SceneManager.LoadScene(sceneName);
+        StartCoroutine(LoadScene());
         if (!PhotonNetwork.IsConnected)
             {
                 PhotonNetwork.ConnectUsingSettings();
@@ -31,5 +31,11 @@ public class ScreenManager : MonoBehaviour
                 // Remember you do not need to disconnect and connect again, you can join lobbies and create rooms
                 PhotonNetwork.Disconnect();
             }
+    }
+
+    public IEnumerator LoadScene()
+    {
+        yield return new WaitForSeconds(1);
+        SceneManager.LoadScene(sceneName);
     }
 }

@@ -12,6 +12,12 @@ public class StoryModeScene : MonoBehaviour
 
     public void ChangeScene()
     {
+        StartCoroutine(LoadScene());
+    }
+
+    public IEnumerator LoadScene()
+    {
+        yield return new WaitForSeconds(1);
         SceneManager.LoadScene("ChooseCharacter");
     }
 }
