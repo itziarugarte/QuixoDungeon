@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Photon.Pun;
 
 public class SquareSelect : MonoBehaviour
 {
+    private PhotonView photonView;
     private string nameOfObject;
 
     private SpriteRenderer blueSprite;
@@ -20,6 +22,7 @@ public class SquareSelect : MonoBehaviour
 
     void Start()
     {
+        photonView = GetComponent<PhotonView>();
         blueSprite = GetComponent<SpriteRenderer>();
         original = GetComponent<SpriteRenderer>();
         nameOfObject = transform.name;
@@ -164,6 +167,7 @@ public class SquareSelect : MonoBehaviour
             return;
         }
         GameManager gameManager = board.GetComponent<GameManager>();
+    
         if (gameManager == null)
         {
             Debug.LogError("GameManager component not found on Board object.");
@@ -224,6 +228,7 @@ public class SquareSelect : MonoBehaviour
         }
     }
 
+    
     private void OnMouseDown()
     {
         GameObject board = GameObject.Find("Board");
@@ -256,6 +261,8 @@ public class SquareSelect : MonoBehaviour
             OfflineScript();
             Debug.Log("NON-AI");
         }
+
+        
 
 
 
@@ -293,6 +300,14 @@ public class SquareSelect : MonoBehaviour
         //{
         //    isSelected = false;
         //}
+    }
+
+    // RPC method to select the piece and synchronize it across the network
+    [PunRPC]
+    private void RpcSelectPiece(string selectedPiece)
+    {
+        // Call the GameManager's method to handle piece selection
+        GameManager.instance.GetPieceToBeMoved(selectedPiece);
     }
 
     public void CleanupSelectionAnimation()
