@@ -139,6 +139,12 @@ public class LobbyManager : MonoBehaviourPunCallbacks
 
     public void OnClickPlayButton()
     {
+        StartCoroutine(LoadLevel());
+    }
+
+    public IEnumerator LoadLevel()
+    {
+        yield return new WaitForSeconds((float)0.7);
         PhotonNetwork.LoadLevel("MultiplayerGameScene");
     }
 }
