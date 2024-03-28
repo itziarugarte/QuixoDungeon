@@ -4673,6 +4673,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f1cab4f42a55794fb043b5bc10e54ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pieceSelected: 
+  moveInProgress: 0
+  isGameFinished: 0
+  nullSprite: {fileID: 21300000, guid: 90d2aafbd431d4271820e68ef69b56dc, type: 3}
+  OSprite: {fileID: 21300000, guid: c6e5921cecf4fb7469012ade6c328950, type: 3}
+  XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
+  winText: {fileID: 0}
+  winPanel: {fileID: 0}
+  playerTurn: 0
 --- !u!1 &686515121
 GameObject:
   m_ObjectHideFlags: 0
