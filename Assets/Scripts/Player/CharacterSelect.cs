@@ -74,6 +74,12 @@ public class CharacterSelect : MonoBehaviour
         PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
         PlayerPrefs.Save();
 
+        StartCoroutine(LoadScene());
+    }
+
+    public IEnumerator LoadScene()
+    {
+        yield return new WaitForSeconds(1);
         SceneManager.LoadScene("GameScene");
     }
 }
