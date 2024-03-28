@@ -82,6 +82,12 @@ public class ChooseCharacter : MonoBehaviour
         PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
         PlayerPrefs.Save();
 
+        StartCoroutine(LoadScene());
+    }
+
+    public IEnumerator LoadScene()
+    {
+        yield return new WaitForSeconds(1);
         if (navigationType == NavigationType.NoviceMode)
         {
             SceneManager.LoadScene("AIGameSceneNovice");
