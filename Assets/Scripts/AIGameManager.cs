@@ -38,7 +38,10 @@ public class AIGameManager : MonoBehaviour
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
-        drawButton.gameObject.SetActive(false);
+        if (drawButton != null)
+        {
+            drawButton.gameObject.SetActive(false);
+        }
         moveCounter = 0;
         PrintBoard();
     }

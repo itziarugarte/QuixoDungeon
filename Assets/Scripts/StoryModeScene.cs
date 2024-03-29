@@ -17,7 +17,7 @@ public class StoryModeScene : MonoBehaviour
 
     public IEnumerator LoadScene()
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds((float)0.7);
         SceneManager.LoadScene("ChooseCharacter");
     }
 }
