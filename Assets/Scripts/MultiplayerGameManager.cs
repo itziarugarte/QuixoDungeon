@@ -1,15 +1,16 @@
-using Photon.Pun;
-using UnityEngine;
-using UnityEngine.UI;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using UnityEngine;
+using Photon.Pun;
+using Unity.VisualScripting;
 
-public class MultiplayerGameManager : MonoBehaviourPunCallbacks
+public class MultiplayerGameManager : MonoBehaviour
 {
-    // Add PhotonView component to the GameManager GameObject
     private PhotonView photonView;
-    // Add this GameManager instance to be accessed from other scripts
-    public static MultiplayerGameManager instance;
 
+    public static MultiplayerGameManager instance;
     GameObject playAgainButton;
     private char[,] board;
     public string pieceSelected;
@@ -28,20 +29,26 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     // Start is called before the first frame update
     void Start()
     {
-        // Get the PhotonView component
         photonView = GetComponent<PhotonView>();
-
-        // Set this GameManager instance as the active instance
+        photonView = GetComponent<PhotonView>();
+        if (photonView == null)
+        {
+            Debug.LogError("PhotonView is not initialized properly!");
+        }
+        else
+        {
+            Debug.Log("PhotonView initialized successfully!");
+        }
         instance = this;
 
         board = new char[,]
-        {
+       {
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' }
-        };
+       };
         playerTurn = 'X';
         isGameFinished = false;
         moveInProgress = false;
@@ -77,6 +84,12 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 
     public bool PlayMove(string positionToMove)
     {
+
+        if (photonView.IsMine)
+        {
+            // Call the RPC to play the move
+            photonView.RPC("RpcPlayMove", RpcTarget.All, positionToMove);
+        }
         GameObject piece = GameObject.Find(pieceSelected);
         int column = (int)pieceSelected[0] - 'A';
         int row = (int)pieceSelected[1] - '1';
@@ -165,6 +178,8 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             }
         }
 
+        CleanupAllSelectionAnimations();
+
 
         char x = positionToMove[0];
         char y = positionToMove[1];
@@ -186,7 +201,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
+                //playAgainButton.gameObject.SetActive(true);
                 winText.text = "User 1 won User 2 lost";
                 winPanel.SetActive(true);
             }
@@ -194,7 +209,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
+                //playAgainButton.gameObject.SetActive(true);
                 winText.text = "User 1 lost User 2 won";
                 winPanel.SetActive(true);
             }
@@ -206,7 +221,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
+                //playAgainButton.gameObject.SetActive(true);
                 winText.text = "User 1 lost User 2 won";
                 winPanel.SetActive(true);
             }
@@ -214,13 +229,14 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
+                //playAgainButton.gameObject.SetActive(true);
                 winText.text = "User 1 won User 2 lost";
                 winPanel.SetActive(true);
             }
         }
         return true;
     }
+
 
     // Checks to See if Piece Selected is on the Edge of the board 
     private bool CheckPieceOnEdge(char row, char column, GameObject piece)
@@ -418,18 +434,14 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 
     void PrintBoard()
     {
-        string boardPiece = new string("");
         for (int i = 0; i < 5; i++)
         {
             for (int j = 0; j < 5; j++)
             {
                 char colChar = (char)('A' + j);
-                string col = new string(colChar.ToString());
                 char rowChar = (char)('1' + i);
-                string row = new string(rowChar.ToString());
-
-                boardPiece = (col + row);
-                GameObject gameObject = GameObject.Find(boardPiece);
+                string tileName = colChar.ToString() + rowChar.ToString();
+                GameObject gameObject = GameObject.Find(tileName);
                 SpriteRenderer spritePicker = gameObject.GetComponent<SpriteRenderer>();
 
                 if (board[i, j] == 'O')
@@ -447,8 +459,23 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     spritePicker.sprite = nullSprite;
                     spritePicker.color = Color.white;
                 }
-
             }
+        }
+    }
+
+    public char GetTileState(string tileName)
+    {
+        int row = tileName[1] - '1';
+        int column = tileName[0] - 'A';
+        return board[row, column];
+    }
+
+    public void CleanupAllSelectionAnimations()
+    {
+        SquareSelect[] allTiles = FindObjectsOfType<SquareSelect>();
+        foreach (SquareSelect tile in allTiles)
+        {
+            tile.CleanupSelectionAnimation();
         }
     }
 
@@ -475,3 +502,4 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         UndoPieceSelect();
     }
 }
+

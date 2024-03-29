@@ -2,10 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
+//using Unity.VisualScripting.Dependencies.Sqlite;
 
 public class SquareSelect : MonoBehaviour
 {
-    private PhotonView photonView;
     private string nameOfObject;
 
     private SpriteRenderer blueSprite;
@@ -22,7 +22,6 @@ public class SquareSelect : MonoBehaviour
 
     void Start()
     {
-        photonView = GetComponent<PhotonView>();
         blueSprite = GetComponent<SpriteRenderer>();
         original = GetComponent<SpriteRenderer>();
         nameOfObject = transform.name;
@@ -228,9 +227,78 @@ public class SquareSelect : MonoBehaviour
         }
     }
 
+    void MultiplayerScript() {
+        GameObject board = GameObject.Find("Board");
+        if (board == null)
+        {
+            Debug.LogError("Board object not found in scene."); // Add this for debugging
+            return;
+        }
+        MultiplayerGameManager multiplayerGameManager = board.GetComponent<MultiplayerGameManager>();
+    
+        if (multiplayerGameManager == null)
+        {
+            Debug.LogError("multiplayerGameManager component not found on Board object.");
+            return; // Exit if the multiplayerGameManager component is not attached.
+        }
+        bool gameOver = board.GetComponent<MultiplayerGameManager>().isGameFinished;
+        
+        if (gameOver)
+        {
+            return;
+        }
+        if (isAvailableMove)
+        {
+            board.GetComponent<MultiplayerGameManager>().PlayMove(nameOfObject);
+            CleanupSelectionAnimation();
+            return;
+        }
+
+        if (isSelected)
+        {
+            
+            board.GetComponent<MultiplayerGameManager>().UndoPieceSelect();
+            isSelected = false;
+
+            // Destroy the selection animation when the tile is deselected
+            CleanupSelectionAnimation();
+            return;
+        }
+
+        if (!board.GetComponent<MultiplayerGameManager>().moveInProgress)
+        {
+            char tileState = board.GetComponent<MultiplayerGameManager>().GetTileState(nameOfObject);
+
+            // Check if the tile is occupied by the current player or is empty
+            if ((board.GetComponent<MultiplayerGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                (board.GetComponent<MultiplayerGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
+            {
+                // Instantiate the selection animation here
+                if (selectAnimation != null && selectAnimationInstance == null)
+                {
+                    selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                }   
+                blueSprite.color = Color.red;
+                isSelected = true;
+                board.GetComponent<MultiplayerGameManager>().GetPieceToBeMoved(nameOfObject);
+            }
+            else
+            {
+                isSelected = false;
+                CleanupSelectionAnimation();
+            }
+
+        }
+        else
+        {
+            isSelected = false;
+            CleanupSelectionAnimation();
+        }   
+    }
+
     
     private void OnMouseDown()
-    {
+    { 
         GameObject board = GameObject.Find("Board");
         if (board.GetComponent<AIGameManager>() != null || board.GetComponent<AIStoryModeGameManager>() != null)
         {
@@ -245,6 +313,21 @@ public class SquareSelect : MonoBehaviour
                 CleanupSelectionAnimation(); // Call cleanup here when moving
             }
             AIScript();
+        }
+        else if (board.GetComponent<MultiplayerGameManager>() != null) 
+        {
+            // If this tile is an available move, play the animation
+            if (isAvailableMove)
+            {
+                // Instantiate the animation at this tile's position
+                if (animationPrefab != null)
+                {
+                    Instantiate(animationPrefab, transform.position, Quaternion.identity);
+                }
+                CleanupSelectionAnimation(); // Call cleanup here when moving
+            }
+            MultiplayerScript();
+            Debug.Log("Multiplayer");
         }
         else
         {
@@ -300,14 +383,6 @@ public class SquareSelect : MonoBehaviour
         //{
         //    isSelected = false;
         //}
-    }
-
-    // RPC method to select the piece and synchronize it across the network
-    [PunRPC]
-    private void RpcSelectPiece(string selectedPiece)
-    {
-        // Call the GameManager's method to handle piece selection
-        GameManager.instance.GetPieceToBeMoved(selectedPiece);
     }
 
     public void CleanupSelectionAnimation()

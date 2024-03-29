@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using Photon.Pun;
 using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
-    private PhotonView photonView;
 
     public static GameManager instance;
     GameObject playAgainButton;
@@ -29,8 +27,6 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        photonView = GetComponent<PhotonView>();
-        instance = this;
 
         board = new char[,]
        {
@@ -75,7 +71,6 @@ public class GameManager : MonoBehaviour
 
     public bool PlayMove(string positionToMove)
     {
-
         GameObject piece = GameObject.Find(pieceSelected);
         int column = (int)pieceSelected[0] - 'A';
         int row = (int)pieceSelected[1] - '1';
@@ -469,28 +464,6 @@ public class GameManager : MonoBehaviour
             tile.CleanupSelectionAnimation();
         }
     }
-
-    // RPCs for Pun2 integration
-
-    // RPC to send the piece selection to other players
-    [PunRPC]
-    void RpcSelectPiece(string selectedPiece)
-    {
-        GetPieceToBeMoved(selectedPiece);
-    }
-
-    // RPC to send the move to other players
-    [PunRPC]
-    void RpcPlayMove(string positionToMove)
-    {
-        PlayMove(positionToMove);
-    }
-
-    // RPC to send the deselect piece action to other players
-    [PunRPC]
-    void RpcUndoPieceSelect()
-    {
-        UndoPieceSelect();
-    }
+    
 }
 
