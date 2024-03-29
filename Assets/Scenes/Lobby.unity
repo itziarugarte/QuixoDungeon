@@ -706,8 +706,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1884031954}
-        m_TargetAssemblyTypeName: ScreenManager, Assembly-CSharp
+      - m_Target: {fileID: 1884031956}
+        m_TargetAssemblyTypeName: LobbyBackManager, Assembly-CSharp
         m_MethodName: ChangeScene
         m_Mode: 1
         m_Arguments:
@@ -5251,7 +5251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1884031955}
-  - component: {fileID: 1884031954}
+  - component: {fileID: 1884031956}
   m_Layer: 0
   m_Name: BackSceneManager
   m_TagString: Untagged
@@ -5259,19 +5259,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1884031954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1884031953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3c891912960ce54d9609b35964e8226, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneName: HostGameScene
 --- !u!4 &1884031955
 Transform:
   m_ObjectHideFlags: 0
@@ -5287,6 +5274,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1884031956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884031953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f570826ef4219141bd9cbf1f1c3c94f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneName: HostGameScene
 --- !u!1 &1915569731
 GameObject:
   m_ObjectHideFlags: 0
