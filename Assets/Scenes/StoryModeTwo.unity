@@ -1408,7 +1408,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1935376246}
         m_TargetAssemblyTypeName: SoundEffectsVolumeController, Assembly-CSharp
         m_MethodName: SetVolume
         m_Mode: 1
@@ -13993,7 +13993,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 443637608}
         m_TargetAssemblyTypeName: VolumeController, Assembly-CSharp
         m_MethodName: SetVolume
         m_Mode: 1
