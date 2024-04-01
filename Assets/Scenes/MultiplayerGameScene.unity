@@ -4877,6 +4877,7 @@ GameObject:
   - component: {fileID: 684463717}
   - component: {fileID: 684463718}
   - component: {fileID: 684463719}
+  - component: {fileID: 684463720}
   m_Layer: 0
   m_Name: Board
   m_TagString: Untagged
@@ -4945,6 +4946,8 @@ MonoBehaviour:
   winText: {fileID: 766866884}
   winPanel: {fileID: 950423102}
   playerTurn: 256
+  playerTurnName: 
+  host: 
 --- !u!114 &684463719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4967,6 +4970,22 @@ MonoBehaviour:
   sceneViewId: 26
   InstantiationId: 0
   isRuntimeInstantiated: 0
+--- !u!114 &684463720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 684463715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3a0cd5f5438c640bbcc1f22caabcd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isSelected: 0
+  isAvailableMove: 0
+  animationPrefab: {fileID: 0}
+  selectAnimation: {fileID: 0}
 --- !u!1 &686515121
 GameObject:
   m_ObjectHideFlags: 0
@@ -7049,9 +7068,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1180256400}
-        m_TargetAssemblyTypeName: ScreenManager, Assembly-CSharp
-        m_MethodName: ChangeScene
+      - m_Target: {fileID: 2110038416}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7061,9 +7080,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2110038416}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
-        m_MethodName: Play
+      - m_Target: {fileID: 1180256402}
+        m_TargetAssemblyTypeName: MultiplayerQuitScene, Assembly-CSharp
+        m_MethodName: OnClickLeaveRoom
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1180256402}
+        m_TargetAssemblyTypeName: MultiplayerQuitScene, Assembly-CSharp
+        m_MethodName: ChangeScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9039,7 +9070,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1180256401}
-  - component: {fileID: 1180256400}
+  - component: {fileID: 1180256402}
   m_Layer: 0
   m_Name: QuitSceneManager
   m_TagString: Untagged
@@ -9047,19 +9078,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1180256400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1180256399}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3c891912960ce54d9609b35964e8226, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneName: MainScene
 --- !u!4 &1180256401
 Transform:
   m_ObjectHideFlags: 0
@@ -9075,6 +9093,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1180256402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180256399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 475f2a37affeb4330869ced3e65a0667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneName: Lobby
 --- !u!1 &1185267071
 GameObject:
   m_ObjectHideFlags: 0

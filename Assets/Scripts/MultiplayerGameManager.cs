@@ -5,13 +5,12 @@ using TMPro;
 using UnityEngine;
 using Photon.Pun;
 using Unity.VisualScripting;
+using Photon.Realtime;
+using System;
 
-public class MultiplayerGameManager : MonoBehaviour
+public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 {
-    private PhotonView photonView;
-
-    public static MultiplayerGameManager instance;
-    GameObject playAgainButton;
+    private new PhotonView photonView;
     private char[,] board;
     public string pieceSelected;
     public bool moveInProgress;
@@ -22,25 +21,13 @@ public class MultiplayerGameManager : MonoBehaviour
     public Sprite XSprite;
     public TMP_Text winText;
     public GameObject winPanel;
-
-    // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
+    public string playerTurnName;
+    public string host;
 
-    // Start is called before the first frame update
     void Start()
     {
         photonView = GetComponent<PhotonView>();
-        photonView = GetComponent<PhotonView>();
-        if (photonView == null)
-        {
-            Debug.LogError("PhotonView is not initialized properly!");
-        }
-        else
-        {
-            Debug.Log("PhotonView initialized successfully!");
-        }
-        instance = this;
-
         board = new char[,]
        {
             { '-', '-', '-', '-', '-' },
@@ -49,232 +36,181 @@ public class MultiplayerGameManager : MonoBehaviour
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' }
        };
+        playerTurnName = PhotonNetwork.MasterClient.NickName;
+        host = PhotonNetwork.MasterClient.NickName;
         playerTurn = 'X';
         isGameFinished = false;
         moveInProgress = false;
-        playAgainButton.gameObject.SetActive(false);
+        //playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
         PrintBoard();
     }
 
-    private void Awake()
+    private bool IsMyTurn()
     {
-        playAgainButton = GameObject.Find("PlayAgainBtn");
+        if (PhotonNetwork.IsMasterClient && playerTurn == 'X')
+        {
+            return true;
+        }
+        else if (!PhotonNetwork.IsMasterClient && playerTurn == 'O')
+        {
+            return true;
+        }
+        return false;
     }
 
-    // Function that takes in potential piece to be moved and returns if move is valid
-    // Sets pieceSelected if move is valid
-    public bool GetPieceToBeMoved(string selectedPiece)
-    {
-        GameObject piece = GameObject.Find(selectedPiece);
-        char pieceState = board[selectedPiece[1] - '1', selectedPiece[0] - 'A'];
-        char column = selectedPiece[0];
-        char row = selectedPiece[1];
+    public bool PlayMove(string positionToMove, string pieceSelected) {
 
-        // Move Validation
-        if (!CheckPieceOnEdge(row, column, piece)) return false;
-        if (!CheckPieceBlankorYours(pieceState, playerTurn, piece)) return false;
-
-        moveInProgress = true;
-        pieceSelected = selectedPiece;
-        string[] possibleMoves = GetMoves(pieceSelected);
-        ActivatePossibleMoves(possibleMoves, true);
-        return true;
-    }
-
-    public bool PlayMove(string positionToMove)
-    {
-
-        if (photonView.IsMine)
-        {
-            // Call the RPC to play the move
-            photonView.RPC("RpcPlayMove", RpcTarget.All, positionToMove);
-        }
-        GameObject piece = GameObject.Find(pieceSelected);
-        int column = (int)pieceSelected[0] - 'A';
-        int row = (int)pieceSelected[1] - '1';
-
-        if (playerTurn == 'O')
-        {
-            board[row, column] = 'O';
-            playerTurn = 'X';
-        }
-        else
-        {
-            board[row, column] = 'X';
-            playerTurn = 'O';
-        }
-
-        char temp = board[row, column];
-
-        //Top Left
-        if (pieceSelected == "A1")
-        {
-            if (positionToMove != "A5" && positionToMove != "E1") return false;
-            if (positionToMove == "A5") DownMove(row, column);
-            if (positionToMove == "E1") RightMove(row, column);
-        }
-        // Bottom Left
-        else if (pieceSelected == "A5")
-        {
-            if (positionToMove != "A1" && positionToMove != "E5") return false;
-            if (positionToMove == "A1") UpMove(row, column);
-            if (positionToMove == "E5") RightMove(row, column);
-        }
-        // Top Right
-        else if (pieceSelected == "E1")
-        {
-            if (positionToMove != "A1" && positionToMove != "E5") return false;
-            if (positionToMove == "A1") LeftMove(row, column);
-            if (positionToMove == "E5") DownMove(row, column);
-        }
-        // Bottom Right
-        else if (pieceSelected == "E5")
-        {
-            if (positionToMove != "A5" && positionToMove != "E1") return false;
-            if (positionToMove == "A5") LeftMove(row, column);
-            if (positionToMove == "E1") UpMove(row, column);
-        }
-
-        else
-        {
-            // Top Row
-            if (pieceSelected[1] == '1')
-            {
-                string potentialPosition = pieceSelected[0] + "5";
-                if (positionToMove != "A1" && positionToMove != "E1" && positionToMove != potentialPosition) return false;
-                if (positionToMove == "A1") LeftMove(row, column);
-                else if (positionToMove == "E1") RightMove(row, column);
-                else DownMove(row, column);
-            }
-            // Bottom Row
-            else if (pieceSelected[1] == '5')
-            {
-                string potentialPosition = pieceSelected[0] + "1";
-                if (positionToMove != "A5" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
-                if (positionToMove == "A5") LeftMove(row, column);
-                else if (positionToMove == "E5") RightMove(row, column);
-                else UpMove(row, column);
+            if (pieceSelected == null) {
+                Debug.Log("pieceSelect was null ... ");
             }
 
-            // Left column
-            else if (pieceSelected[0] == 'A')
+            int column = (int)pieceSelected[0] - 'A';
+            int row = (int)pieceSelected[1] - '1';
+
+
+            if (playerTurn == 'O')
             {
-                string potentialPosition = "E" + pieceSelected[1];
-                if (positionToMove != "A1" && positionToMove != "A5" && positionToMove != potentialPosition) return false;
+                board[row, column] = 'O';
+            }
+            else
+            {
+                board[row, column] = 'X';
+            }
+
+            char temp = board[row, column];
+
+                //Top Left
+            if (pieceSelected == "A1")
+            {
+                if (positionToMove != "A5" && positionToMove != "E1") return false;
+                if (positionToMove == "A5") DownMove(row, column);
+                if (positionToMove == "E1") RightMove(row, column);
+            }
+            // Bottom Left
+            else if (pieceSelected == "A5")
+            {
+                if (positionToMove != "A1" && positionToMove != "E5") return false;
                 if (positionToMove == "A1") UpMove(row, column);
-                else if (positionToMove == "A5") DownMove(row, column);
-                else RightMove(row, column);
-
+                if (positionToMove == "E5") RightMove(row, column);
             }
-            // Right column
-            else if ((pieceSelected[0] == 'E'))
+            // Top Right
+            else if (pieceSelected == "E1")
             {
-                string potentialPosition = "A" + pieceSelected[1];
-                if (positionToMove != "E1" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
+                if (positionToMove != "A1" && positionToMove != "E5") return false;
+                if (positionToMove == "A1") LeftMove(row, column);
+                if (positionToMove == "E5") DownMove(row, column);
+            }
+            // Bottom Right
+            else if (pieceSelected == "E5")
+            {
+                if (positionToMove != "A5" && positionToMove != "E1") return false;
+                if (positionToMove == "A5") LeftMove(row, column);
                 if (positionToMove == "E1") UpMove(row, column);
-                else if (positionToMove == "E5") DownMove(row, column);
-                else LeftMove(row, column);
             }
-        }
 
-        CleanupAllSelectionAnimations();
-
-
-        char x = positionToMove[0];
-        char y = positionToMove[1];
-
-        string move = x.ToString() + y.ToString();
-
-        board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
-        PrintBoard();
-        ResetButtons();
-        pieceSelected = null;
-        moveInProgress = false;
-
-        bool isxWinner = CheckWin('X');
-        bool isoWinner = CheckWin('O');
-
-        if (playerTurn == 'X')
-        {
-            if (isxWinner)
+            else
             {
-                Debug.Log("X Winner");
-                isGameFinished = true;
-                //playAgainButton.gameObject.SetActive(true);
-                winText.text = "User 1 won User 2 lost";
-                winPanel.SetActive(true);
-            }
-            else if (isoWinner)
-            {
-                Debug.Log("O Winner");
-                isGameFinished = true;
-                //playAgainButton.gameObject.SetActive(true);
-                winText.text = "User 1 lost User 2 won";
-                winPanel.SetActive(true);
+                // Top Row
+                if (pieceSelected[1] == '1')
+                {
+                    string potentialPosition = pieceSelected[0] + "5";
+                    if (positionToMove != "A1" && positionToMove != "E1" && positionToMove != potentialPosition) return false;
+                    if (positionToMove == "A1") LeftMove(row, column);
+                    else if (positionToMove == "E1") RightMove(row, column);
+                    else DownMove(row, column);
+                }
+                // Bottom Row
+                else if (pieceSelected[1] == '5')
+                {
+                    string potentialPosition = pieceSelected[0] + "1";
+                    if (positionToMove != "A5" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
+                    if (positionToMove == "A5") LeftMove(row, column);
+                    else if (positionToMove == "E5") RightMove(row, column);
+                    else UpMove(row, column);
+                }
+
+                // Left column
+                else if (pieceSelected[0] == 'A')
+                {
+                    string potentialPosition = "E" + pieceSelected[1];
+                    if (positionToMove != "A1" && positionToMove != "A5" && positionToMove != potentialPosition) return false;
+                    if (positionToMove == "A1") UpMove(row, column);
+                    else if (positionToMove == "A5") DownMove(row, column);
+                    else RightMove(row, column);
+
+                }
+                // Right column
+                else if (pieceSelected[0] == 'E')
+                {
+                    string potentialPosition = "A" + pieceSelected[1];
+                    if (positionToMove != "E1" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
+                    if (positionToMove == "E1") UpMove(row, column);
+                    else if (positionToMove == "E5") DownMove(row, column);
+                    else LeftMove(row, column);
+                }
             }
 
-        }
-        else if (playerTurn == 'O')
-        {
-            if (isoWinner)
-            {
-                Debug.Log("O Winner");
-                isGameFinished = true;
-                //playAgainButton.gameObject.SetActive(true);
-                winText.text = "User 1 lost User 2 won";
-                winPanel.SetActive(true);
-            }
-            else if (isxWinner)
-            {
-                Debug.Log("X Winner");
-                isGameFinished = true;
-                //playAgainButton.gameObject.SetActive(true);
-                winText.text = "User 1 won User 2 lost";
-                winPanel.SetActive(true);
-            }
-        }
-        return true;
-    }
+            CleanupAllSelectionAnimations();
+            
 
+            char x = positionToMove[0];
+            char y = positionToMove[1];
 
-    // Checks to See if Piece Selected is on the Edge of the board 
-    private bool CheckPieceOnEdge(char row, char column, GameObject piece)
-    {
-        if (column != 'A' && column != 'E' && row != '1' && row != '5')
-        {
+            string move = x.ToString() + y.ToString();
+
+            board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
             PrintBoard();
-            moveInProgress = false;
+            ResetButtons();
             pieceSelected = null;
-            piece.GetComponent<SquareSelect>().isSelected = false;
-            return false;
-        }
+            moveInProgress = false;
+
+            bool isxWinner = CheckWin('X');
+            bool isoWinner = CheckWin('O');
+
+            if (playerTurn == 'X')
+            {
+                if (isxWinner)
+                {
+                    Debug.Log("X Winner");
+                    isGameFinished = true;
+                    //playAgainButton.gameObject.SetActive(true);
+                    winText.text = "User 1 won User 2 lost";
+                    winPanel.SetActive(true);
+                }
+                else if (isoWinner)
+                {
+                    Debug.Log("O Winner");
+                    isGameFinished = true;
+                    //playAgainButton.gameObject.SetActive(true);
+                    winText.text = "User 1 lost User 2 won";
+                    winPanel.SetActive(true);
+                }
+
+            }
+            else if (playerTurn == 'O')
+            {
+                if (isoWinner)
+                {
+                    Debug.Log("O Winner");
+                    isGameFinished = true;
+                    //playAgainButton.gameObject.SetActive(true);
+                    winText.text = "User 1 lost User 2 won";
+                    winPanel.SetActive(true);
+                }
+                else if (isxWinner)
+                {
+                    Debug.Log("X Winner");
+                    isGameFinished = true;
+                    //playAgainButton.gameObject.SetActive(true);
+                    winText.text = "User 1 won User 2 lost";
+                    winPanel.SetActive(true);
+                }
+            }
+
         return true;
     }
 
-    private bool CheckPieceBlankorYours(char pieceState, char playerTurn, GameObject piece)
-    {
-        if (pieceState != playerTurn && pieceState != '-')
-        {
-            PrintBoard();
-            moveInProgress = false;
-            pieceSelected = null;
-            piece.GetComponent<SquareSelect>().isSelected = false;
-            return false;
-        }
-        return true;
-    }
-
-    //Reset Buttons for Potential Moves after making move
-    void ResetButtons()
-    {
-        GameObject piece = GameObject.Find(pieceSelected);
-        string[] possibleMoves = GetMoves(pieceSelected);
-        ActivatePossibleMoves(possibleMoves, false);
-        piece.GetComponent<SquareSelect>().isSelected = false;
-    }
-
-    //Determines (Given letter) wheter there was a winner
     public bool CheckWin(char letter)
     {
         // Check Columns for Winner
@@ -298,8 +234,6 @@ public class MultiplayerGameManager : MonoBehaviour
         return false;
     }
 
-
-    // Helper function to shift board pieces when making moves
     private void LeftMove(int row, int column)
     {
         for (int i = column; i > 0; i--)
@@ -331,7 +265,51 @@ public class MultiplayerGameManager : MonoBehaviour
         }
     }
 
-    //Gets all potential Moves based on piece chosen by player
+
+    public bool GetPieceToBeMoved(string selectedPiece)
+    {
+        GameObject piece = GameObject.Find(selectedPiece);
+        char pieceState = board[selectedPiece[1] - '1', selectedPiece[0] - 'A'];
+        char column = selectedPiece[0];
+        char row = selectedPiece[1];
+
+        // Move Validation
+        if (!CheckPieceOnEdge(row, column, piece)) return false;
+        if (!CheckPieceBlankorYours(pieceState, playerTurn, piece)) return false;
+
+        moveInProgress = true;
+        pieceSelected = selectedPiece;
+        string[] possibleMoves = GetMoves(pieceSelected);
+        ActivatePossibleMoves(possibleMoves, true);
+        return true;
+    }
+
+    private bool CheckPieceOnEdge(char row, char column, GameObject piece)
+    {
+        if (column != 'A' && column != 'E' && row != '1' && row != '5')
+        {
+            PrintBoard();
+            moveInProgress = false;
+            pieceSelected = null;
+            piece.GetComponent<SquareSelect>().isSelected = false;
+            return false;
+        }
+        return true;
+    }
+
+    private bool CheckPieceBlankorYours(char pieceState, char playerTurn, GameObject piece)
+    {
+        if (pieceState != playerTurn && pieceState != '-')
+        {
+            PrintBoard();
+            moveInProgress = false;
+            pieceSelected = null;
+            piece.GetComponent<SquareSelect>().isSelected = false;
+            return false;
+        }
+        return true;
+    }
+
     string[] GetMoves(string selectedPiece)
     {
         string[] possibleMoves = new string[3];
@@ -399,7 +377,6 @@ public class MultiplayerGameManager : MonoBehaviour
         return possibleMoves;
     }
 
-    // Activates the Pieces for player to Make Move
     void ActivatePossibleMoves(string[] possibleMoves, bool activate)
     {
         GameObject piece;
@@ -422,7 +399,14 @@ public class MultiplayerGameManager : MonoBehaviour
         }
     }
 
-    // Allows Player to Deselect Piece 
+    void ResetButtons()
+    {
+        GameObject piece = GameObject.Find(pieceSelected);
+        string[] possibleMoves = GetMoves(pieceSelected);
+        ActivatePossibleMoves(possibleMoves, false);
+        piece.GetComponent<SquareSelect>().isSelected = false;
+    }
+
     public void UndoPieceSelect()
     {
         PrintBoard();
@@ -434,14 +418,18 @@ public class MultiplayerGameManager : MonoBehaviour
 
     void PrintBoard()
     {
+        string boardPiece = new string("");
         for (int i = 0; i < 5; i++)
         {
             for (int j = 0; j < 5; j++)
             {
                 char colChar = (char)('A' + j);
+                string col = new string(colChar.ToString());
                 char rowChar = (char)('1' + i);
-                string tileName = colChar.ToString() + rowChar.ToString();
-                GameObject gameObject = GameObject.Find(tileName);
+                string row = new string(rowChar.ToString());
+
+                boardPiece = (col + row);
+                GameObject gameObject = GameObject.Find(boardPiece);
                 SpriteRenderer spritePicker = gameObject.GetComponent<SpriteRenderer>();
 
                 if (board[i, j] == 'O')
@@ -459,6 +447,7 @@ public class MultiplayerGameManager : MonoBehaviour
                     spritePicker.sprite = nullSprite;
                     spritePicker.color = Color.white;
                 }
+
             }
         }
     }
@@ -479,27 +468,39 @@ public class MultiplayerGameManager : MonoBehaviour
         }
     }
 
-    // RPCs for Pun2 integration
-
-    // RPC to send the piece selection to other players
     [PunRPC]
-    void RpcSelectPiece(string selectedPiece)
-    {
-        GetPieceToBeMoved(selectedPiece);
+    void RPC_PlayMove(string move, string pieceSelected) {
+        Debug.Log("**RPC function called || Move sent: " + move);
+        PlayMove(move, pieceSelected);
     }
 
-    // RPC to send the move to other players
     [PunRPC]
-    void RpcPlayMove(string positionToMove)
-    {
-        PlayMove(positionToMove);
+    void SwitchTurn() {
+        Debug.Log("SWITCHING TURNS RPC");
+        if(playerTurn == 'X') {
+            Debug.Log("Changing to player O's turn");
+            playerTurn = 'O';
+        }
+        else if(playerTurn == 'O') {
+            Debug.Log("Changing to player X's turn");
+            playerTurn = 'X';
+        }
     }
 
-    // RPC to send the deselect piece action to other players
-    [PunRPC]
-    void RpcUndoPieceSelect()
-    {
-        UndoPieceSelect();
+
+    public void Gamelogic(string move) {
+        Debug.Log("Move sent from select square" + move);
+        string piece = GameObject.Find(pieceSelected).ToString();
+        Debug.Log("Piece from GameLogic" + piece);
+        if(!IsMyTurn()) {
+            Debug.Log("Not My turn");
+        }
+        else {
+            //PlayMove(move, piece);
+            photonView.RPC("RPC_PlayMove", RpcTarget.All, move, piece);
+            photonView.RPC("SwitchTurn", RpcTarget.AllBuffered);
+        }
     }
+
 }
 
