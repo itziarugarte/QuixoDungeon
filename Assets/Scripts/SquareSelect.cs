@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Photon.Pun;
+//using Unity.VisualScripting.Dependencies.Sqlite;
 
-public class SquareSelect : MonoBehaviour
+public class SquareSelect : MonoBehaviourPunCallbacks
 {
+    private new PhotonView photonView;
     private string nameOfObject;
 
     private SpriteRenderer blueSprite;
@@ -15,8 +18,7 @@ public class SquareSelect : MonoBehaviour
     public GameObject animationPrefab;
     public GameObject selectAnimation;
     private GameObject selectAnimationInstance;
-
-
+    private GameObject pieceSelected;
 
     void Start()
     {
@@ -25,6 +27,7 @@ public class SquareSelect : MonoBehaviour
         nameOfObject = transform.name;
         isSelected = false;
     }
+
 
     void AIScript()
     {
@@ -164,6 +167,7 @@ public class SquareSelect : MonoBehaviour
             return;
         }
         GameManager gameManager = board.GetComponent<GameManager>();
+    
         if (gameManager == null)
         {
             Debug.LogError("GameManager component not found on Board object.");
@@ -224,10 +228,82 @@ public class SquareSelect : MonoBehaviour
         }
     }
 
+    void MultiplayerScript() {
+        GameObject board = GameObject.Find("Board");
+        if (board == null)
+        {
+            Debug.LogError("Board object not found in scene."); // Add this for debugging
+            return;
+        }
+
+        MultiplayerGameManager multiplayergameManager = board.GetComponent<MultiplayerGameManager>();
+        if (multiplayergameManager == null)
+        {
+            Debug.LogError("GameManager component not found on Board object.");
+            return; // Exit if the GameManager component is not attached.
+        }
+
+        bool gameOver = board.GetComponent<MultiplayerGameManager>().isGameFinished;
+
+        if (gameOver)
+        {
+            return;
+        }
+        if (isAvailableMove)
+        {
+            board.GetComponent<MultiplayerGameManager>().Gamelogic(nameOfObject);
+            CleanupSelectionAnimation();
+            return;
+        }
+
+        if (isSelected)
+        {
+            
+            board.GetComponent<MultiplayerGameManager>().UndoPieceSelect();
+            isSelected = false;
+
+            // Destroy the selection animation when the tile is deselected
+            CleanupSelectionAnimation();
+            return;
+        }
+
+        if (!board.GetComponent<MultiplayerGameManager>().moveInProgress)
+        {
+            char tileState = board.GetComponent<MultiplayerGameManager>().GetTileState(nameOfObject);
+
+            // Check if the tile is occupied by the current player or is empty
+            if ((board.GetComponent<MultiplayerGameManager>().playerTurn == 'X' && (tileState == 'X' || tileState == '-')) ||
+                (board.GetComponent<MultiplayerGameManager>().playerTurn == 'O' && (tileState == 'O' || tileState == '-')))
+            {
+                // Instantiate the selection animation here
+                if (selectAnimation != null && selectAnimationInstance == null)
+                {
+                    selectAnimationInstance = Instantiate(selectAnimation, transform.position, Quaternion.identity);
+                }   
+                blueSprite.color = Color.red;
+                isSelected = true;
+                board.GetComponent<MultiplayerGameManager>().GetPieceToBeMoved(nameOfObject);
+            }
+            else
+            {
+                isSelected = false;
+                CleanupSelectionAnimation();
+            }
+
+        }
+        else
+        {
+            isSelected = false;
+            CleanupSelectionAnimation();
+        }
+
+    }
+
     private void OnMouseDown()
     {
+
         GameObject board = GameObject.Find("Board");
-        if (board.GetComponent<AIGameManager>() != null || board.GetComponent<AIStoryModeGameManager>() != null)
+        if (board.GetComponent<GameManager>() != null)
         {
             // If this tile is an available move, play the animation
             if (isAvailableMove)
@@ -239,7 +315,21 @@ public class SquareSelect : MonoBehaviour
                 }
                 CleanupSelectionAnimation(); // Call cleanup here when moving
             }
-            AIScript();
+            OfflineScript();
+        }
+        else if (board.GetComponent<MultiplayerGameManager>() != null)
+        {
+            // If this tile is an available move, play the animation
+            if (isAvailableMove)
+            {
+                // Instantiate the animation at this tile's position
+                if (animationPrefab != null)
+                {
+                    Instantiate(animationPrefab, transform.position, Quaternion.identity);
+                }
+                CleanupSelectionAnimation(); // Call cleanup here when moving
+            }
+            MultiplayerScript();
         }
         else
         {
@@ -253,48 +343,9 @@ public class SquareSelect : MonoBehaviour
                 }
                 CleanupSelectionAnimation(); // Call cleanup here when moving
             }
-            OfflineScript();
-            Debug.Log("NON-AI");
+            AIScript();
         }
-
-
-
-        //GameObject board = GameObject.Find("Board");
-        //if (board.GetComponent<AIGameManager>() == null )
-        //{
-        //    Debug.Log("NON-AI");
-        //}
-        //bool gameOver = board.GetComponent<AIGameManager>().isGameFinished;
-        //if (gameOver)
-        //{
-        //    return;
-        //}
-        //if (isAvailableMove)
-        //{
-        //    board.GetComponent<AIGameManager>().PlayMove(nameOfObject);
-        //    return;
-        //}
-
-        //if (isSelected)
-        //{
-        //    board.GetComponent<AIGameManager>().UndoPieceSelect();
-        //    isSelected = false;
-        //    return;
-        //}
-
-        //if (!board.GetComponent<AIGameManager>().moveInProgress)
-        //{
-        //    blueSprite.color = Color.blue;
-        //    isSelected = true;
-        //    board.GetComponent<AIGameManager>().GetPieceToBeMoved(nameOfObject);
-
-        //}
-        //else
-        //{
-        //    isSelected = false;
-        //}
     }
-
     public void CleanupSelectionAnimation()
     {
         if (selectAnimationInstance != null)

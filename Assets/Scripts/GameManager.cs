@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
 
+    public static GameManager instance;
     GameObject playAgainButton;
     private char[,] board;
     public string pieceSelected;
@@ -25,6 +27,7 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+
         board = new char[,]
        {
             { '-', '-', '-', '-', '-' },
@@ -461,5 +464,6 @@ public class GameManager : MonoBehaviour
             tile.CleanupSelectionAnimation();
         }
     }
+    
 }
 

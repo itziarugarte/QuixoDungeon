@@ -39,6 +39,20 @@ MonoBehaviour:
   - DestroySpaceship
   - Fire
   - RespawnSpaceship
+  - RpcPlayMove
+  - RpcSelectPiece
+  - RpcUndoPieceSelect
+  - GetPieceToBeMoved
+  - PlayMove
+  - UndoPieceSelect
+  - ApplyMove
+  - RpcUpdateBoard
+  - SetPieceSelected
+  - MultiplayerScript
+  - RPC_PlayMove
+  - SwitchTurn
+  - RPC_GetPieceSelected
+  - OnClickLeaveRoom
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0
