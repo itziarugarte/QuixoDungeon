@@ -20,10 +20,7 @@ public class CharacterManager : MonoBehaviour
         Debug.Log("Second Character Index: " + characterTwo); // Log the selected index for debugging
 
         ShowCharacter(characterOne, spawnPoint);
-        if (spawnPtTwo != null)
-        {
-            ShowCharacter(characterTwo, spawnPtTwo);
-        }
+        ShowCharacter(characterTwo, spawnPtTwo);
     }
 
     public void ShowCharacter(int index, Transform spawn)
