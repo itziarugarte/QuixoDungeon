@@ -4948,6 +4948,7 @@ MonoBehaviour:
   playerTurn: 256
   playerTurnName: 
   host: 
+  otherPlayer: 
 --- !u!114 &684463719
 MonoBehaviour:
   m_ObjectHideFlags: 0

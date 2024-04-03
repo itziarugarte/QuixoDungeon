@@ -5,26 +5,9 @@ using UnityEngine.SceneManagement;
 using Photon.Pun;
 using Photon.Realtime;
 
-public class MultiplayerQuitScene : MonoBehaviour
+public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
 {
     public string sceneName;
-    private new PhotonView photonView;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-[PunRPC]
-    public void onlyPlayerLeftLeaveRoom() {
-        PhotonNetwork.LeaveRoom();
-    }
 
     public void ChangeScene()
     {
@@ -33,12 +16,19 @@ public class MultiplayerQuitScene : MonoBehaviour
 
     public void OnClickLeaveRoom()
     {
-        photonView.RPC("onlyPlayerLeftLeaveRoom", RpcTarget.All);
+        PhotonNetwork.LeaveRoom();
     }
 
     public IEnumerator LoadScene()
     {
-        yield return new WaitForSeconds((float)0.7);
+        yield return new WaitForSeconds(0.7f);
         SceneManager.LoadScene(sceneName);
+    }
+
+    // Called when another player leaves the room
+    public override void OnPlayerLeftRoom(Player otherPlayer)
+    {
+        // Leave the room when another player leaves
+        PhotonNetwork.LeaveRoom();
     }
 }

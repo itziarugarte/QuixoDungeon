@@ -71,3 +71,9 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 Assets/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF.asset
+Assets/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF.asset
+Assets/StreamingAssets/2DAnimationSampleAssetBundles/skeleton.manifest
+Assets/StreamingAssets/2DAnimationSampleAssetBundles/skeleton
+Assets/StreamingAssets/2DAnimationSampleAssetBundles/2DAnimationSampleAssetBundles.manifest
+Assets/StreamingAssets/2DAnimationSampleAssetBundles/2DAnimationSampleAssetBundles
+Assets/Sprites/Creatures/SpartanKing/Lava_Flowing_Shader/Materials/mtl_lava_distort.mat
