@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
-        PrintBoard();
+        PrintBoardNoDelay();
     }
 
     private void Awake()
@@ -438,6 +438,42 @@ public class GameManager : MonoBehaviour
                 else
                 {
                     StartCoroutine(ShowMoveDelay(spritePicker, nullSprite));
+                    spritePicker.color = Color.white;
+                }
+
+            }
+        }
+    }
+
+    void PrintBoardNoDelay()
+    {
+        string boardPiece = new string("");
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                char colChar = (char)('A' + j);
+                string col = new string(colChar.ToString());
+                char rowChar = (char)('1' + i);
+                string row = new string(rowChar.ToString());
+
+                boardPiece = (col + row);
+                GameObject gameObject = GameObject.Find(boardPiece);
+                SpriteRenderer spritePicker = gameObject.GetComponent<SpriteRenderer>();
+
+                if (board[i, j] == 'O')
+                {
+                    spritePicker.sprite = OSprite;
+                    spritePicker.color = Color.white;
+                }
+                else if (board[i, j] == 'X')
+                {
+                    spritePicker.sprite = XSprite;
+                    spritePicker.color = Color.white;
+                }
+                else
+                {
+                    spritePicker.sprite = nullSprite;
                     spritePicker.color = Color.white;
                 }
 

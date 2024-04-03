@@ -17,6 +17,7 @@ public class AIGameManager : MonoBehaviour
     public Sprite XSprite;
     public GameObject winPanel;
     public GameObject losePanel;
+    public GameObject drawPanel;
 
     int moveCounter;
 
@@ -38,12 +39,9 @@ public class AIGameManager : MonoBehaviour
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
-        if (drawButton != null)
-        {
-            drawButton.gameObject.SetActive(false);
-        }
+        drawButton.gameObject.SetActive(false);
         moveCounter = 0;
-        PrintBoard();
+        PrintBoardNoDelay();
     }
 
     private void Awake()
@@ -166,7 +164,7 @@ public class AIGameManager : MonoBehaviour
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
 
-        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneExpert" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StoryModeThree")
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneExpert")
             Invoke("PrintBoard", 1.5f);
         else
             PrintBoard();
@@ -616,6 +614,42 @@ public class AIGameManager : MonoBehaviour
                 else
                 {
                     StartCoroutine(ShowMoveDelay(spritePicker, nullSprite));
+                    spritePicker.color = Color.white;
+                }
+
+            }
+        }
+    }
+
+    void PrintBoardNoDelay()
+    {
+        string boardPiece = new string("");
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                char colChar = (char)('A' + j);
+                string col = new string(colChar.ToString());
+                char rowChar = (char)('1' + i);
+                string row = new string(rowChar.ToString());
+
+                boardPiece = (col + row);
+                GameObject gameObject = GameObject.Find(boardPiece);
+                SpriteRenderer spritePicker = gameObject.GetComponent<SpriteRenderer>();
+
+                if (board[i, j] == 'O')
+                {
+                    spritePicker.sprite = OSprite;
+                    spritePicker.color = Color.white;
+                }
+                else if (board[i, j] == 'X')
+                {
+                    spritePicker.sprite = XSprite;
+                    spritePicker.color = Color.white;
+                }
+                else
+                {
+                    spritePicker.sprite = nullSprite;
                     spritePicker.color = Color.white;
                 }
 

@@ -3676,7 +3676,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1521326891}
   - component: {fileID: 1521326890}
-  - component: {fileID: 1521326892}
   - component: {fileID: 1521326893}
   m_Layer: 0
   m_Name: Music Manager
@@ -3796,24 +3795,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1521326892
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1521326889}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 370fec769da0e4286b63f60d2fb13cc2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  stopMusicScenes:
-  - GameScene
-  - MultiplayerGameScene
-  - AIGameSceneAdvanced
-  - AIGameSceneExpert
-  - AIGameSceneNovice
 --- !u!114 &1521326893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4416,6 +4397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1889202256}
   - component: {fileID: 1889202255}
+  - component: {fileID: 1889202257}
   m_Layer: 0
   m_Name: ButtonSoundManager
   m_TagString: Untagged
@@ -4534,6 +4516,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1889202257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889202253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82f7995fd1843c3a020e9a0c934911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1906934026
 GameObject:
   m_ObjectHideFlags: 0
