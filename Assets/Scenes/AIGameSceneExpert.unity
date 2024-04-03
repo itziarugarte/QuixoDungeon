@@ -5424,6 +5424,50 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &890121066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 890121068}
+  - component: {fileID: 890121067}
+  m_Layer: 0
+  m_Name: DrawButtonManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &890121067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890121066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1de14db64e71397459a1fd7ad0acc7e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &890121068
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890121066}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.374486, y: 0.7010426, z: -2.7967122}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &899759378
 GameObject:
   m_ObjectHideFlags: 0
@@ -5610,6 +5654,7 @@ MonoBehaviour:
   XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
   winPanel: {fileID: 124955329}
   losePanel: {fileID: 691038721}
+  drawPanel: {fileID: 505786491}
   playerTurn: 55
 --- !u!114 &919202068
 MonoBehaviour:
@@ -14359,9 +14404,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1248816350}
-        m_TargetAssemblyTypeName: ScreenManager, Assembly-CSharp
-        m_MethodName: ChangeScene
+      - m_Target: {fileID: 890121067}
+        m_TargetAssemblyTypeName: DrawAction, Assembly-CSharp
+        m_MethodName: ActivateDraw
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -15550,6 +15595,7 @@ SceneRoots:
   - {fileID: 572965854}
   - {fileID: 1675618718}
   - {fileID: 1679024732}
+  - {fileID: 890121068}
   - {fileID: 1248816351}
   - {fileID: 847807227}
   - {fileID: 222763043}
