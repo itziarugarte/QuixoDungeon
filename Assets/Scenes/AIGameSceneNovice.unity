@@ -3581,6 +3581,7 @@ MonoBehaviour:
   XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
   winPanel: {fileID: 1919592272}
   losePanel: {fileID: 1884101628}
+  drawPanel: {fileID: 199049167}
   playerTurn: 55
 --- !u!114 &384694360
 MonoBehaviour:
