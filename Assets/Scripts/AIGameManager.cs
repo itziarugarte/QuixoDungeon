@@ -17,6 +17,7 @@ public class AIGameManager : MonoBehaviour
     public Sprite XSprite;
     public GameObject winPanel;
     public GameObject losePanel;
+    public GameObject drawPanel;
 
     int moveCounter;
 
@@ -38,10 +39,7 @@ public class AIGameManager : MonoBehaviour
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
-        if (drawButton != null)
-        {
-            drawButton.gameObject.SetActive(false);
-        }
+        drawButton.gameObject.SetActive(false);
         moveCounter = 0;
         PrintBoardNoDelay();
     }
@@ -166,7 +164,7 @@ public class AIGameManager : MonoBehaviour
 
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
 
-        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneExpert" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StoryModeThree")
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneNovice" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneAdvanced" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "AIGameSceneExpert")
             Invoke("PrintBoard", 1.5f);
         else
             PrintBoard();
