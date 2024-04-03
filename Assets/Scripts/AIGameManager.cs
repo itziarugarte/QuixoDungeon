@@ -605,17 +605,17 @@ public class AIGameManager : MonoBehaviour
 
                 if (board[i, j] == 'O')
                 {
-                    spritePicker.sprite = OSprite;
+                    StartCoroutine(ShowMoveDelay(spritePicker, OSprite));
                     spritePicker.color = Color.white;
                 }
                 else if (board[i, j] == 'X')
                 {
-                    spritePicker.sprite = XSprite;
+                    StartCoroutine(ShowMoveDelay(spritePicker, XSprite));
                     spritePicker.color = Color.white;
                 }
                 else
                 {
-                    spritePicker.sprite = nullSprite;
+                    StartCoroutine(ShowMoveDelay(spritePicker, nullSprite));
                     spritePicker.color = Color.white;
                 }
 
@@ -637,6 +637,12 @@ public class AIGameManager : MonoBehaviour
         int row = tileName[1] - '1';
         int column = tileName[0] - 'A';
         return board[row, column];
+    }
+
+    private IEnumerator ShowMoveDelay(SpriteRenderer spritePicker, Sprite piece)
+    {
+        yield return new WaitForSeconds((float)1.1);
+        spritePicker.sprite = piece;
     }
 
     private IEnumerator ShowPanelDelay(GameObject panel, GameObject button, double delay)
