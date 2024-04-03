@@ -21,6 +21,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public Sprite XSprite;
     public TMP_Text winText;
     public GameObject winPanel;
+    public TMP_Text CurrentPlayerText;
     public char playerTurn;
     public string playerTurnName;
     public string host;
@@ -41,6 +42,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         host = PhotonNetwork.MasterClient.NickName;
         otherPlayer = getOtherPlayerName();
         playerTurn = 'X';
+        CurrentPlayerText.text = host + "'s turn!";
         isGameFinished = false;
         moveInProgress = false;
         //playAgainButton.gameObject.SetActive(false);
@@ -495,10 +497,12 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         Debug.Log("SWITCHING TURNS RPC");
         if(playerTurn == 'X') {
             Debug.Log("Changing to player O's turn");
+            CurrentPlayerText.text = otherPlayer + "'s turn!";
             playerTurn = 'O';
         }
         else if(playerTurn == 'O') {
             Debug.Log("Changing to player X's turn");
+            CurrentPlayerText.text = host + "'s turn!";
             playerTurn = 'X';
         }
     }

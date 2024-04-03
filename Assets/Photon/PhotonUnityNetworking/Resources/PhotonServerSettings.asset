@@ -54,6 +54,7 @@ MonoBehaviour:
   - RPC_GetPieceSelected
   - OnClickLeaveRoom
   - onlyPlayerLeftLeaveRoom
+  - RPC_LeaveRoomIfJustMe
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0
