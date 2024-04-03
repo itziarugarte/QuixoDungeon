@@ -66,14 +66,13 @@ public class CharacterSelect : MonoBehaviour
         {
             currentCharacterDisplay = Instantiate(prefab, Vector3.zero, Quaternion.identity); // Fallback to default if no spawn point is set
         }
+        // Save the selected character index
+        PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
+        PlayerPrefs.Save();
     }
 
     public void StartGame()
     {
-        // Save the selected character index
-        PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
-        PlayerPrefs.Save();
-
         StartCoroutine(LoadScene());
     }
 
