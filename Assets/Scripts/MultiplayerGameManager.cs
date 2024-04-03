@@ -24,6 +24,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public char playerTurn;
     public string playerTurnName;
     public string host;
+    public string otherPlayer;
 
     void Start()
     {
@@ -38,12 +39,27 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
        };
         playerTurnName = PhotonNetwork.MasterClient.NickName;
         host = PhotonNetwork.MasterClient.NickName;
+        otherPlayer = getOtherPlayerName();
         playerTurn = 'X';
         isGameFinished = false;
         moveInProgress = false;
         //playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
         PrintBoard();
+    }
+
+    private string getOtherPlayerName() {
+        foreach (Player player in PhotonNetwork.PlayerList)
+        {
+            // Check if the player is not the host
+            if (player.NickName != host)
+            {
+                // This player is not the host, you can use it here
+                return player.NickName;
+                // Do something with otherPlayerNickname
+            }
+        }
+        return "No name found";
     }
 
     private bool IsMyTurn()
@@ -175,7 +191,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     Debug.Log("X Winner");
                     isGameFinished = true;
                     //playAgainButton.gameObject.SetActive(true);
-                    winText.text = "User 1 won User 2 lost";
+                    winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
                 }
                 else if (isoWinner)
@@ -183,7 +199,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     Debug.Log("O Winner");
                     isGameFinished = true;
                     //playAgainButton.gameObject.SetActive(true);
-                    winText.text = "User 1 lost User 2 won";
+                    winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
                 }
 
@@ -195,7 +211,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     Debug.Log("O Winner");
                     isGameFinished = true;
                     //playAgainButton.gameObject.SetActive(true);
-                    winText.text = "User 1 lost User 2 won";
+                    winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
                 }
                 else if (isxWinner)
@@ -203,7 +219,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     Debug.Log("X Winner");
                     isGameFinished = true;
                     //playAgainButton.gameObject.SetActive(true);
-                    winText.text = "User 1 won User 2 lost";
+                    winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
                 }
             }
@@ -496,7 +512,6 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             Debug.Log("Not My turn");
         }
         else {
-            //PlayMove(move, piece);
             photonView.RPC("RPC_PlayMove", RpcTarget.All, move, piece);
             photonView.RPC("SwitchTurn", RpcTarget.AllBuffered);
         }

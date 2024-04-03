@@ -18,18 +18,12 @@ public class MultiplayerQuitScene : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Check if there's only one player in the room
-        if (PhotonNetwork.CurrentRoom.PlayerCount == 1)
-        {
-            // Leave the room
-            PhotonNetwork.LeaveRoom();
-            ChangeScene();
-        }
-        else
-        {
-            // You're not alone in the room, do nothing or handle the case as needed
-            Debug.Log("You are not alone in the room.");
-        }
+        
+    }
+
+[PunRPC]
+    public void onlyPlayerLeftLeaveRoom() {
+        PhotonNetwork.LeaveRoom();
     }
 
     public void ChangeScene()
@@ -39,7 +33,7 @@ public class MultiplayerQuitScene : MonoBehaviour
 
     public void OnClickLeaveRoom()
     {
-        PhotonNetwork.LeaveRoom();
+        photonView.RPC("onlyPlayerLeftLeaveRoom", RpcTarget.All);
     }
 
     public IEnumerator LoadScene()
