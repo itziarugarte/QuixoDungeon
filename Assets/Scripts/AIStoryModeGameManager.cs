@@ -37,7 +37,7 @@ public class AIStoryModeGameManager : MonoBehaviour
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
         nextLevelButton.gameObject.SetActive(false);
-        PrintBoard();
+        PrintBoardNoDelay();
     }
 
     private void Awake()
@@ -161,7 +161,7 @@ public class AIStoryModeGameManager : MonoBehaviour
         board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
 
         if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StoryModeOne" || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StoryModeTwo")
-            Invoke("PrintBoard", 3f);
+            Invoke("PrintBoard", 1.5f);
         else
             Invoke("PrintBoard", 1f);
 
@@ -595,6 +595,42 @@ public class AIStoryModeGameManager : MonoBehaviour
                 else
                 {
                     StartCoroutine(ShowMoveDelay(spritePicker, nullSprite));
+                    spritePicker.color = Color.white;
+                }
+
+            }
+        }
+    }
+
+    void PrintBoardNoDelay()
+    {
+        string boardPiece = new string("");
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                char colChar = (char)('A' + j);
+                string col = new string(colChar.ToString());
+                char rowChar = (char)('1' + i);
+                string row = new string(rowChar.ToString());
+
+                boardPiece = (col + row);
+                GameObject gameObject = GameObject.Find(boardPiece);
+                SpriteRenderer spritePicker = gameObject.GetComponent<SpriteRenderer>();
+
+                if (board[i, j] == 'O')
+                {
+                    spritePicker.sprite = OSprite;
+                    spritePicker.color = Color.white;
+                }
+                else if (board[i, j] == 'X')
+                {
+                    spritePicker.sprite = XSprite;
+                    spritePicker.color = Color.white;
+                }
+                else
+                {
+                    spritePicker.sprite = nullSprite;
                     spritePicker.color = Color.white;
                 }
 
