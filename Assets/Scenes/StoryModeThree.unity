@@ -8768,7 +8768,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1422536829}
   - component: {fileID: 1422536831}
-  - component: {fileID: 1422536830}
+  - component: {fileID: 1422536833}
   - component: {fileID: 1422536832}
   m_Layer: 0
   m_Name: Board
@@ -8817,27 +8817,6 @@ Transform:
   - {fileID: 2000074653}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1422536830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1422536828}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83f49f6744bd5fa499aff7dd7d893671, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pieceSelected: 
-  moveInProgress: 0
-  isGameFinished: 1
-  nullSprite: {fileID: 21300000, guid: 90d2aafbd431d4271820e68ef69b56dc, type: 3}
-  OSprite: {fileID: 21300000, guid: c6e5921cecf4fb7469012ade6c328950, type: 3}
-  XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
-  winPanel: {fileID: 1466702617}
-  losePanel: {fileID: 1486240752}
-  playerTurn: 55
 --- !u!114 &1422536831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8863,6 +8842,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2672ffc3f701691428d752c6fc40f4d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1422536833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422536828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0390a926c1b3bff48b64beaaa49ff00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pieceSelected: 
+  moveInProgress: 0
+  isGameFinished: 0
+  nullSprite: {fileID: 21300000, guid: 90d2aafbd431d4271820e68ef69b56dc, type: 3}
+  OSprite: {fileID: 21300000, guid: c6e5921cecf4fb7469012ade6c328950, type: 3}
+  XSprite: {fileID: 21300000, guid: af658f27a6eff6b4488190c32508f4e7, type: 3}
+  winPanel: {fileID: 1466702617}
+  losePanel: {fileID: 1486240752}
+  playerTurn: 55
 --- !u!1001 &1429267715
 PrefabInstance:
   m_ObjectHideFlags: 0
