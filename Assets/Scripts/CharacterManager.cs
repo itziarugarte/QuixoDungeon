@@ -20,10 +20,7 @@ public class CharacterManager : MonoBehaviour
         Debug.Log("Second Character Index: " + characterTwo); // Log the selected index for debugging
 
         ShowCharacter(characterOne, spawnPoint);
-        if (spawnPtTwo != null)
-        {
-            ShowCharacter(characterTwo, spawnPtTwo);
-        }
+        ShowCharacter(characterTwo, spawnPtTwo);
     }
 
     public void ShowCharacter(int index, Transform spawn)
@@ -32,6 +29,7 @@ public class CharacterManager : MonoBehaviour
         if (spawn != null) // Check if a spawn point has been assigned
         {
             currentCharacter = Instantiate(characters[index], spawn.position, spawn.rotation);
+            currentCharacter.SetActive(true);
         }
         else // Fallback to using the GameObject's own position and rotation
         {
