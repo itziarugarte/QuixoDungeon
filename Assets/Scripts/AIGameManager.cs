@@ -183,17 +183,14 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
-
         }
         else if (playerTurn == 'O')
         {
@@ -201,6 +198,7 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
                 playAgainButton.gameObject.SetActive(true);
                 losePanel.SetActive(true);
             }
@@ -208,8 +206,7 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
             }
         }
 
@@ -353,15 +350,13 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
 
         }
@@ -371,15 +366,13 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
             }
         }
         
@@ -646,4 +639,10 @@ public class AIGameManager : MonoBehaviour
         return board[row, column];
     }
 
+    private IEnumerator ShowPanelDelay(GameObject panel, GameObject button, double delay)
+    {
+        yield return new WaitForSeconds((float)delay);
+        panel.SetActive(true);
+        button.SetActive(true);
+    }
 }

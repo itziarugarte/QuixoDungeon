@@ -177,17 +177,14 @@ public class AIStoryModeGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                nextLevelButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, nextLevelButton, 1.8));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
-
         }
         else if (playerTurn == 'O')
         {
@@ -195,15 +192,13 @@ public class AIStoryModeGameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                nextLevelButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, nextLevelButton, 1.8));
             }
         }
 
@@ -345,15 +340,13 @@ public class AIStoryModeGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                nextLevelButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, nextLevelButton, 1.8));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
 
         }
@@ -363,15 +356,13 @@ public class AIStoryModeGameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, 4.1));
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                nextLevelButton.gameObject.SetActive(true);
-                winPanel.SetActive(true);
+                StartCoroutine(ShowPanelDelay(winPanel, nextLevelButton, 1.8));
             }
         }
         GameObject AI = GameObject.Find("Board");
@@ -625,6 +616,13 @@ public class AIStoryModeGameManager : MonoBehaviour
         int row = tileName[1] - '1';
         int column = tileName[0] - 'A';
         return board[row, column];
+    }
+
+    private IEnumerator ShowPanelDelay(GameObject panel, GameObject button, double delay)
+    {
+        yield return new WaitForSeconds((float)delay);
+        panel.SetActive(true);
+        button.SetActive(true);
     }
 
 }
