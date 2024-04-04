@@ -101,7 +101,7 @@ public class AIValueIteration : MonoBehaviour
         else
         {
             reward += rowcol_reward * ControlledRowsAndColumnsReward(board, AIChar);
-            reward -= rowcol_reward * ControlledRowsAndColumnsReward(board, opponentChar);
+            reward -= ((rowcol_reward * ControlledRowsAndColumnsReward(board, opponentChar)) * 2);
 
             reward += tile_reward * ControlledTiles(board, AIChar);
 
@@ -111,7 +111,7 @@ public class AIValueIteration : MonoBehaviour
             }
             if (NearWinReward(board, opponentChar))
             {
-                reward -= nearWin_reward;
+                reward -= (nearWin_reward * 2);
             }
         }
         return reward;
