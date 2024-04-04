@@ -64,7 +64,8 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         char savedPlayerTurn = PlayerPrefs.HasKey("playerTurn") ?
             PlayerPrefs.GetString("playerTurn")[0] : 'X';
 
-        if (numberOfGames % 2 == 0) {
+        if (savedPlayerTurn == 'O')
+        {
             playerTurn = 'O';
             CurrentPlayerText.text = otherPlayer + "'s turn!";
         }
