@@ -53,6 +53,21 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         this.numberOfGames = gamesPlayed;
     }
 
+    void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+    {
+        if (stream.IsWriting)
+        {
+            // Sending data to other players
+            stream.SendNext(numberOfGames);
+        }
+        else
+        {
+            // Receiving data from others
+            this.numberOfGames = (int)stream.ReceiveNext();
+            Debug.Log("Received numberOfGames: " + numberOfGames);
+        }
+    }
+
     void Start()
     {
         photonView = GetComponent<PhotonView>();

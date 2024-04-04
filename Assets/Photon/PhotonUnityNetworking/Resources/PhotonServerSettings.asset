@@ -58,6 +58,7 @@ MonoBehaviour:
   - RPC_UpdatePlayerCount
   - RPC_updateButtonClick
   - RPC_UpdateNumberOfgames
+  - RPC_UpdateNumberOfGames
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0
