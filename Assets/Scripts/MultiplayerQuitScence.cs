@@ -8,20 +8,37 @@ using Photon.Realtime;
 public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
 {
     public string sceneName;
+    private new PhotonView photonView;
+    private int PlayerCount = 2;
 
-    
+    void Start()
+    {
+        photonView = GetComponent<PhotonView>();
+    }
+    void Update()
+    {
+        if(PlayerCount == 1)
+        {
+            PhotonNetwork.LeaveRoom();
+            base.OnLeftRoom();
+            Debug.Log("OnLeftRoom called");
+            SceneManager.LoadScene(sceneName);
+        }
+    }
     public void ChangeScene()
     {
         StartCoroutine(LoadScene());
     }
 
-    public void OnPlayerLeftroom()
+    [PunRPC]
+    private void RPC_UpdatePlayerCount()
     {
-        Debug.Log("OnPlayerLeftRoom called");
-        OnClickLeaveRoom();
+        PlayerCount--;
     }
     public void OnClickLeaveRoom()
-    {
+    {   
+        photonView.RPC("RPC_UpdatePlayerCount", RpcTarget.All);
+        Debug.Log("PlayerCount: " + PlayerCount);
         PhotonNetwork.LeaveRoom();
     }
 

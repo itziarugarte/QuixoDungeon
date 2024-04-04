@@ -55,6 +55,7 @@ MonoBehaviour:
   - OnClickLeaveRoom
   - onlyPlayerLeftLeaveRoom
   - RPC_LeaveRoomIfJustMe
+  - RPC_UpdatePlayerCount
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0
