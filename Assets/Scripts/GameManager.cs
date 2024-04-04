@@ -183,14 +183,14 @@ public class GameManager : MonoBehaviour
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 winText.text = "User 1 won User 2 lost";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 winText.text = "User 1 lost User 2 won";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
             }
 
         }
@@ -201,14 +201,14 @@ public class GameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 winText.text = "User 1 lost User 2 won";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 winText.text = "User 1 won User 2 lost";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 1.8));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
             }
         }
         return true;
