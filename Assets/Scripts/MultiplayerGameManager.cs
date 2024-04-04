@@ -46,6 +46,13 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         }
         
     }
+
+    [PunRPC]
+    void RPC_UpdateNumberOfGames(int gamesPlayed)
+    {
+        this.numberOfGames = gamesPlayed;
+    }
+
     void Start()
     {
         photonView = GetComponent<PhotonView>();
@@ -65,6 +72,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         PlayerPrefs.SetInt("numberOfGames", numberOfGames);
         PlayerPrefs.Save();
         Debug.Log("numberOfGames: " + numberOfGames);
+        photonView.RPC("RPC_UpdateNumberOfGames", RpcTarget.Others, numberOfGames);
         if(numberOfGames % 2 == 0) {
             playerTurn = 'O';
             CurrentPlayerText.text = otherPlayer + "'s turn!";
