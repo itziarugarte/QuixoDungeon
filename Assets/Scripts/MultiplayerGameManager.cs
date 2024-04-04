@@ -28,7 +28,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public string playerTurnName;
     public string host;
     public string otherPlayer;
-    private int numberOfGames = 1;
+    private int numberOfGames;
 
     void Start()
     {
@@ -44,6 +44,11 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         playerTurnName = PhotonNetwork.MasterClient.NickName;
         host = PhotonNetwork.MasterClient.NickName;
         otherPlayer = getOtherPlayerName();
+        numberOfGames = PlayerPrefs.GetInt("numberOfGames", 0);
+        numberOfGames++;
+        PlayerPrefs.SetInt("numberOfGames", numberOfGames);
+        PlayerPrefs.Save();
+        Debug.Log("numberOfGames: " + numberOfGames);
         if(numberOfGames % 2 == 0) {
             playerTurn = 'O';
             CurrentPlayerText.text = otherPlayer + "'s turn!";
@@ -502,20 +507,16 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 
     [PunRPC]
     void RPC_PlayMove(string move, string pieceSelected) {
-        Debug.Log("**RPC function called || Move sent: " + move);
         PlayMove(move, pieceSelected);
     }
 
     [PunRPC]
     void SwitchTurn() {
-        Debug.Log("SWITCHING TURNS RPC");
         if(playerTurn == 'X') {
-            Debug.Log("Changing to player O's turn");
             CurrentPlayerText.text = otherPlayer + "'s turn!";
             playerTurn = 'O';
         }
         else if(playerTurn == 'O') {
-            Debug.Log("Changing to player X's turn");
             CurrentPlayerText.text = host + "'s turn!";
             playerTurn = 'X';
         }
@@ -523,9 +524,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 
 
     public void Gamelogic(string move) {
-        Debug.Log("Move sent from select square" + move);
         string piece = GameObject.Find(pieceSelected).ToString();
-        Debug.Log("Piece from GameLogic" + piece);
         if(!IsMyTurn()) {
             Debug.Log("Not My turn");
         }
