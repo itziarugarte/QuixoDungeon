@@ -9110,6 +9110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneName: Lobby
+  currentPlayerText: {fileID: 2068589188}
 --- !u!114 &1180256403
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,10 +4,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Photon.Pun;
 using Photon.Realtime;
+using TMPro;
 
 public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
 {
     public string sceneName;
+
+    public TMP_Text currentPlayerText;
     private new PhotonView photonView;
     private int PlayerCount = 2;
 
@@ -21,7 +24,6 @@ public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
         {
             PhotonNetwork.LeaveRoom();
             base.OnLeftRoom();
-            Debug.Log("OnLeftRoom called");
             SceneManager.LoadScene(sceneName);
         }
     }
@@ -33,18 +35,18 @@ public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPC_UpdatePlayerCount()
     {
+        currentPlayerText.text = "Player left ... going to Lobby";
         PlayerCount--;
     }
     public void OnClickLeaveRoom()
     {   
         photonView.RPC("RPC_UpdatePlayerCount", RpcTarget.All);
-        Debug.Log("PlayerCount: " + PlayerCount);
         PhotonNetwork.LeaveRoom();
     }
 
     public IEnumerator LoadScene()
     {
-        yield return new WaitForSeconds(0.7f);
+        yield return new WaitForSeconds(15.00f);
         SceneManager.LoadScene(sceneName);
     }
 }
