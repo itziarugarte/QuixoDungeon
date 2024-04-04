@@ -23,6 +23,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public GameObject winPanel;
     public GameObject waitingPanel;
     public GameObject playAgainButton;
+    public TMP_Text seeBoardButttonText;
     public TMP_Text CurrentPlayerText;
     public char playerTurn;
     public string playerTurnName;
@@ -30,6 +31,21 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public string otherPlayer;
     private int numberOfGames;
 
+
+    public void OnClick()
+    {   
+        if(winPanel.activeInHierarchy)
+        {
+            winPanel.SetActive(false);
+            seeBoardButttonText.text = "Back";
+        }
+        else
+        {
+            winPanel.SetActive(true);
+            seeBoardButttonText.text = "Board";
+        }
+        
+    }
     void Start()
     {
         photonView = GetComponent<PhotonView>();
