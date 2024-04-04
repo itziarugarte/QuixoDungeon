@@ -21,11 +21,14 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public Sprite XSprite;
     public TMP_Text winText;
     public GameObject winPanel;
+    public GameObject waitingPanel;
+    public GameObject playAgainButton;
     public TMP_Text CurrentPlayerText;
     public char playerTurn;
     public string playerTurnName;
     public string host;
     public string otherPlayer;
+    private int numberOfGames;
 
     void Start()
     {
@@ -41,12 +44,24 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         playerTurnName = PhotonNetwork.MasterClient.NickName;
         host = PhotonNetwork.MasterClient.NickName;
         otherPlayer = getOtherPlayerName();
-        playerTurn = 'X';
-        CurrentPlayerText.text = host + "'s turn!";
+        numberOfGames = PlayerPrefs.GetInt("numberOfGames", 0);
+        numberOfGames++;
+        PlayerPrefs.SetInt("numberOfGames", numberOfGames);
+        PlayerPrefs.Save();
+        Debug.Log("numberOfGames: " + numberOfGames);
+        if(numberOfGames % 2 == 0) {
+            playerTurn = 'O';
+            CurrentPlayerText.text = otherPlayer + "'s turn!";
+        }
+        else {
+            playerTurn = 'X';
+            CurrentPlayerText.text = host + "'s turn!";
+        }
         isGameFinished = false;
         moveInProgress = false;
-        //playAgainButton.gameObject.SetActive(false);
+        playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
+        waitingPanel.SetActive(false);
         PrintBoard();
     }
 
@@ -192,19 +207,19 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                 {
                     Debug.Log("X Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
                 else if (isoWinner)
                 {
                     Debug.Log("O Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
+                    playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
 
             }
@@ -214,19 +229,19 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                 {
                     Debug.Log("O Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
+                    playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
                 else if (isxWinner)
                 {
                     Debug.Log("X Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
+                    playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
             }
 
@@ -492,20 +507,16 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 
     [PunRPC]
     void RPC_PlayMove(string move, string pieceSelected) {
-        Debug.Log("**RPC function called || Move sent: " + move);
         PlayMove(move, pieceSelected);
     }
 
     [PunRPC]
     void SwitchTurn() {
-        Debug.Log("SWITCHING TURNS RPC");
         if(playerTurn == 'X') {
-            Debug.Log("Changing to player O's turn");
             CurrentPlayerText.text = otherPlayer + "'s turn!";
             playerTurn = 'O';
         }
         else if(playerTurn == 'O') {
-            Debug.Log("Changing to player X's turn");
             CurrentPlayerText.text = host + "'s turn!";
             playerTurn = 'X';
         }
@@ -513,15 +524,15 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
 
 
     public void Gamelogic(string move) {
-        Debug.Log("Move sent from select square" + move);
         string piece = GameObject.Find(pieceSelected).ToString();
-        Debug.Log("Piece from GameLogic" + piece);
         if(!IsMyTurn()) {
             Debug.Log("Not My turn");
         }
         else {
             photonView.RPC("RPC_PlayMove", RpcTarget.All, move, piece);
-            photonView.RPC("SwitchTurn", RpcTarget.AllBuffered);
+            if (!CheckWin('X') && !CheckWin('O')) {
+                photonView.RPC("SwitchTurn", RpcTarget.AllBuffered);
+            }
         }
     }
 
