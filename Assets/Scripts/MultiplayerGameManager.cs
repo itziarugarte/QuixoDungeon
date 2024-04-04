@@ -195,6 +195,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     //playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
+                    CurrentPlayerText.text = "";
                 }
                 else if (isoWinner)
                 {
@@ -203,6 +204,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     //playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
+                    CurrentPlayerText.text = "";
                 }
 
             }
@@ -215,6 +217,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     //playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
+                    CurrentPlayerText.text = "";
                 }
                 else if (isxWinner)
                 {
@@ -223,6 +226,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     //playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
+                    CurrentPlayerText.text = "";
                 }
             }
 
