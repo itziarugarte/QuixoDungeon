@@ -47,27 +47,6 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         
     }
 
-    [PunRPC]
-    void RPC_UpdateNumberOfGames(int gamesPlayed)
-    {
-        this.numberOfGames = gamesPlayed;
-    }
-
-    void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
-    {
-        if (stream.IsWriting)
-        {
-            // Sending data to other players
-            stream.SendNext(numberOfGames);
-        }
-        else
-        {
-            // Receiving data from others
-            this.numberOfGames = (int)stream.ReceiveNext();
-            Debug.Log("Received numberOfGames: " + numberOfGames);
-        }
-    }
-
     void Start()
     {
         photonView = GetComponent<PhotonView>();
@@ -82,13 +61,10 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         playerTurnName = PhotonNetwork.MasterClient.NickName;
         host = PhotonNetwork.MasterClient.NickName;
         otherPlayer = getOtherPlayerName();
-        numberOfGames = PlayerPrefs.GetInt("numberOfGames", 0);
-        numberOfGames++;
-        PlayerPrefs.SetInt("numberOfGames", numberOfGames);
-        PlayerPrefs.Save();
-        Debug.Log("numberOfGames: " + numberOfGames);
-        photonView.RPC("RPC_UpdateNumberOfGames", RpcTarget.Others, numberOfGames);
-        if(numberOfGames % 2 == 0) {
+        char savedPlayerTurn = PlayerPrefs.HasKey("playerTurn") ?
+            PlayerPrefs.GetString("playerTurn")[0] : 'X';
+
+        if (numberOfGames % 2 == 0) {
             playerTurn = 'O';
             CurrentPlayerText.text = otherPlayer + "'s turn!";
         }
@@ -96,6 +72,10 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             playerTurn = 'X';
             CurrentPlayerText.text = host + "'s turn!";
         }
+        char nextPlayerTurn = (playerTurn == 'X') ? 'O' : 'X';
+        PlayerPrefs.SetString("playerTurn", nextPlayerTurn.ToString());
+        PlayerPrefs.Save();
+
         isGameFinished = false;
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
