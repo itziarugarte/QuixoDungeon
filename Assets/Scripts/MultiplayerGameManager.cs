@@ -21,11 +21,14 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public Sprite XSprite;
     public TMP_Text winText;
     public GameObject winPanel;
+    public GameObject waitingPanel;
+    public GameObject playAgainButton;
     public TMP_Text CurrentPlayerText;
     public char playerTurn;
     public string playerTurnName;
     public string host;
     public string otherPlayer;
+    private int numberOfGames = 1;
 
     void Start()
     {
@@ -41,12 +44,19 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         playerTurnName = PhotonNetwork.MasterClient.NickName;
         host = PhotonNetwork.MasterClient.NickName;
         otherPlayer = getOtherPlayerName();
-        playerTurn = 'X';
-        CurrentPlayerText.text = host + "'s turn!";
+        if(numberOfGames % 2 == 0) {
+            playerTurn = 'O';
+            CurrentPlayerText.text = otherPlayer + "'s turn!";
+        }
+        else {
+            playerTurn = 'X';
+            CurrentPlayerText.text = host + "'s turn!";
+        }
         isGameFinished = false;
         moveInProgress = false;
-        //playAgainButton.gameObject.SetActive(false);
+        playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
+        waitingPanel.SetActive(false);
         PrintBoard();
     }
 
@@ -192,19 +202,19 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                 {
                     Debug.Log("X Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
                 else if (isoWinner)
                 {
                     Debug.Log("O Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
+                    playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
 
             }
@@ -214,19 +224,19 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                 {
                     Debug.Log("O Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
+                    playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
                 else if (isxWinner)
                 {
                     Debug.Log("X Winner");
                     isGameFinished = true;
-                    //playAgainButton.gameObject.SetActive(true);
+                    CurrentPlayerText.text = " ";
+                    playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
-                    CurrentPlayerText.text = "";
                 }
             }
 
@@ -521,7 +531,9 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         }
         else {
             photonView.RPC("RPC_PlayMove", RpcTarget.All, move, piece);
-            photonView.RPC("SwitchTurn", RpcTarget.AllBuffered);
+            if (!CheckWin('X') && !CheckWin('O')) {
+                photonView.RPC("SwitchTurn", RpcTarget.AllBuffered);
+            }
         }
     }
 
