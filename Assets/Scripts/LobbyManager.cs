@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class LobbyManager : MonoBehaviourPunCallbacks
 {
+
     public InputField roomInputField;
     public GameObject lobbyPanel;
     public GameObject roomPanel;
@@ -35,7 +36,10 @@ public class LobbyManager : MonoBehaviourPunCallbacks
     {
         if(roomInputField.text.Length >= 1 && roomInputField.text.Length <= 12)
         {
-            PhotonNetwork.CreateRoom(roomInputField.text, new RoomOptions(){ MaxPlayers = 2});
+            RoomOptions roomOptions = new RoomOptions();
+            roomOptions.EmptyRoomTtl = 0;
+            roomOptions.MaxPlayers = 2;
+            PhotonNetwork.CreateRoom(roomInputField.text, roomOptions);
         }
     }
 
@@ -57,21 +61,27 @@ public class LobbyManager : MonoBehaviourPunCallbacks
     }
 
     void UpdateRoomList(List<RoomInfo> list)
-{
-    foreach (RoomItem item in roomItemsList)
     {
-        Destroy(item.gameObject);
-    }
-    roomItemsList.Clear();
+        foreach (RoomItem item in roomItemsList)
+        {
+            Destroy(item.gameObject);
+        }
+        roomItemsList.Clear();
 
-    foreach (RoomInfo room in list)
-    {
-        RoomItem newRoom = Instantiate(roomItemPrefab, contentObject);
-        newRoom.Initialize(this); // Pass LobbyManager reference
-        newRoom.SetRoomName(room.Name);
-        roomItemsList.Add(newRoom);
+        // Iterate through the updated room list
+        foreach (RoomInfo room in list)
+        {
+            // Check if the room is still open for joining
+            if (room.PlayerCount < room.MaxPlayers && room.IsOpen)
+            {
+                // Instantiate a new RoomItem prefab for the joinable room
+                RoomItem newRoom = Instantiate(roomItemPrefab, contentObject);
+                newRoom.Initialize(this);
+                newRoom.SetRoomName(room.Name);
+                roomItemsList.Add(newRoom);
+            }
+        }
     }
-}
 
     public void JoinRoom(string roomName)
     {

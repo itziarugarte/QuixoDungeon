@@ -59,6 +59,7 @@ MonoBehaviour:
   - RPC_updateButtonClick
   - RPC_UpdateNumberOfgames
   - RPC_UpdateNumberOfGames
+  - UpdateRoomList
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

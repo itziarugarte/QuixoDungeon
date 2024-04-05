@@ -10,7 +10,7 @@ public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
 {
     public string sceneName;
 
-    public TMP_Text currentPlayerText;
+    public GameObject PlayerLeftMessage;
     private new PhotonView photonView;
     private int PlayerCount = 2;
 
@@ -22,10 +22,15 @@ public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
     {
         if(PlayerCount == 1)
         {
-            PhotonNetwork.LeaveRoom();
-            base.OnLeftRoom();
-            SceneManager.LoadScene(sceneName);
+            PlayerLeftMessage.SetActive(true);
         }
+    }
+    public void OnClick2()
+    {
+        PlayerLeftMessage.SetActive(false);
+        PhotonNetwork.LeaveRoom();
+        base.OnLeftRoom();
+        SceneManager.LoadScene(sceneName);
     }
     public void ChangeScene()
     {
@@ -35,13 +40,13 @@ public class MultiplayerQuitScene : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPC_UpdatePlayerCount()
     {
-        currentPlayerText.text = "Player left ... going to Lobby";
         PlayerCount--;
     }
     public void OnClickLeaveRoom()
     {   
-        photonView.RPC("RPC_UpdatePlayerCount", RpcTarget.All);
+        photonView.RPC("RPC_UpdatePlayerCount", RpcTarget.Others);
         PhotonNetwork.LeaveRoom();
+        SceneManager.LoadScene(sceneName);
     }
 
     public IEnumerator LoadScene()
