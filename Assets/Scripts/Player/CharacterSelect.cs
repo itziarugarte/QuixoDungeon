@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class CharacterSelect : MonoBehaviour
 {
@@ -9,6 +11,10 @@ public class CharacterSelect : MonoBehaviour
     private int selectedCharacterIndex; // Variable to store the index of player 1 character
     private GameObject currentCharacterDisplay; // GameObject to hold the current display
     public Transform spawnPoint;
+    public InputField usernameOne;
+    public InputField usernameTwo;
+    public TMP_Text errorText1;
+    public TMP_Text errorText2;
 
     // Static variable to hold the index of the selected character across scenes
     public static int SelectedCharacterIndex { get; private set; }
@@ -73,9 +79,42 @@ public class CharacterSelect : MonoBehaviour
 
     public void StartGame()
     {
-        StartCoroutine(LoadScene());
+        if (CheckInputs())
+        {
+            PlayerPrefs.SetString("Username1", usernameOne.text);
+            PlayerPrefs.SetString("Username2", usernameTwo.text);
+            PlayerPrefs.Save();
+
+            StartCoroutine(LoadScene());
+        }
     }
 
+    private bool CheckInputs()
+    {
+        bool isUserOneValid;
+        bool isUserTwoValid;
+        if (usernameOne.text.Length >= 1 && usernameOne.text.Length <= 15)
+        {
+            isUserOneValid = true;
+            errorText1.text = "";
+        }
+        else
+        {
+            errorText1.text = "Please enter username";
+            isUserOneValid= false;
+        }
+        if (usernameTwo.text.Length >= 1 && usernameTwo.text.Length <= 15)
+        {
+            isUserTwoValid = true;
+            errorText2.text = "";
+        }
+        else
+        {
+            errorText2.text = "Please enter username";
+            isUserTwoValid = false;
+        }
+        return isUserOneValid && isUserTwoValid;
+    }
     public IEnumerator LoadScene()
     {
         yield return new WaitForSeconds((float)0.7);
