@@ -8,7 +8,7 @@ using UnityEngine.Video;
 public class LogoIntroManager : MonoBehaviour
 {
     public VideoPlayer videoPlayer;
-    private float sceneDuration = 10f;
+    private float sceneDuration = 11f;
     private float timer = 0f;
     public string nextSceneName;
 
