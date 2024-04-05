@@ -20,9 +20,28 @@ public class GameManager : MonoBehaviour
     public Sprite XSprite;
     public TMP_Text winText;
     public GameObject winPanel;
+    public GameObject seeBoardButton;
+    public TMP_Text seeBoardButtonText;
+    public GameObject themeButton;
 
     // PlayerTurn contains whos move X-Player = 'X' and O-Player = 'O'
     public char playerTurn;
+
+    public void OnClick()
+    {
+        if (winPanel.activeInHierarchy)
+        {
+            winPanel.SetActive(false);
+            themeButton.SetActive(false);
+            seeBoardButton.SetActive(true);
+            seeBoardButtonText.text = "Back";
+        }
+        else
+        {
+            winPanel.SetActive(true);
+            seeBoardButtonText.text = "View Board";
+        }
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -183,14 +202,14 @@ public class GameManager : MonoBehaviour
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 winText.text = "User 1 won User 2 lost";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 winText.text = "User 1 lost User 2 won";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
 
         }
@@ -201,14 +220,14 @@ public class GameManager : MonoBehaviour
                 Debug.Log("O Winner");
                 isGameFinished = true;
                 winText.text = "User 1 lost User 2 won";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
                 winText.text = "User 1 won User 2 lost";
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, 3.2));
+                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
         }
         return true;
@@ -502,11 +521,12 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds((float)1.1);
         spritePicker.sprite = piece;
     }
-    private IEnumerator ShowPanelDelay(GameObject panel, GameObject button, double delay)
+    private IEnumerator ShowPanelDelay(GameObject panel, GameObject button, GameObject button2, double delay)
     {
         yield return new WaitForSeconds((float)delay);
         panel.SetActive(true);
         button.SetActive(true);
+        button2.SetActive(true);
     }
 }
 
