@@ -12013,7 +12013,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Be the first to achieve 5 blocks (bearing your symbol) in a row horizontally,
+  m_text: Be the first to achieve 5 blocks in a row with your symbol horizontally,
     vertically, or diagonally.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f7b3de3f880ca49a08beb964b680626d, type: 2}
