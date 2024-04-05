@@ -33,7 +33,7 @@ public class LobbyManager : MonoBehaviourPunCallbacks
 
     public void OnClickCreate()
     {
-        if(roomInputField.text.Length >= 1)
+        if(roomInputField.text.Length >= 1 && roomInputField.text.Length <= 12)
         {
             PhotonNetwork.CreateRoom(roomInputField.text, new RoomOptions(){ MaxPlayers = 2});
         }

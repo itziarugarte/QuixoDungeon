@@ -1515,6 +1515,7 @@ RectTransform:
   - {fileID: 834460240}
   - {fileID: 615561654}
   - {fileID: 2068589187}
+  - {fileID: 178231336}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1758,7 +1759,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &178231333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1860,17 +1861,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 178231332}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.17083326}
+  m_LocalScale: {x: 1, y: 0.9999008, z: 0.008333333}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 233243527}
-  m_Father: {fileID: 950423103}
+  m_Father: {fileID: 121426021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 262, y: -136}
+  m_AnchoredPosition: {x: 262, y: -135.98653}
   m_SizeDelta: {x: 209.92, y: 48.57}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &179610060
@@ -5530,7 +5531,9 @@ MonoBehaviour:
   winPanel: {fileID: 950423102}
   waitingPanel: {fileID: 91906086}
   playAgainButton: {fileID: 1242870387}
-  seeBoardButttonText: {fileID: 233243528}
+  themeButton: {fileID: 1675529606}
+  seeBoardButton: {fileID: 178231332}
+  seeBoardButtonText: {fileID: 0}
   CurrentPlayerText: {fileID: 2068589188}
   playerTurn: 256
   playerTurnName: 
@@ -7980,7 +7983,6 @@ RectTransform:
   - {fileID: 2027506169}
   - {fileID: 482420979}
   - {fileID: 766866883}
-  - {fileID: 178231336}
   m_Father: {fileID: 121426021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9038,7 +9040,6 @@ MonoBehaviour:
   dancingCowboy1: {fileID: 1416767131}
   dancingCowboy2: {fileID: 2027506170}
   dancingCowboy3: {fileID: 482420980}
-  seeBoardBtn: {fileID: 178231332}
   CurrentPlayerTxt: {fileID: 2068589188}
 --- !u!114 &1070486742
 MonoBehaviour:

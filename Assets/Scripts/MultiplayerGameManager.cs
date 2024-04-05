@@ -23,7 +23,9 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public GameObject winPanel;
     public GameObject waitingPanel;
     public GameObject playAgainButton;
-    public TMP_Text seeBoardButttonText;
+    public GameObject themeButton;
+    public GameObject seeBoardButton;
+    public TMP_Text seeBoardButtonText;
     public TMP_Text CurrentPlayerText;
     public char playerTurn;
     public string playerTurnName;
@@ -37,12 +39,14 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         if(winPanel.activeInHierarchy)
         {
             winPanel.SetActive(false);
-            seeBoardButttonText.text = "Back";
+            themeButton.SetActive(false);
+            seeBoardButton.SetActive(true);
+            seeBoardButtonText.text = "Back";
         }
         else
         {
             winPanel.SetActive(true);
-            seeBoardButttonText.text = "Board";
+            seeBoardButtonText.text = "Board";
         }
         
     }
@@ -82,6 +86,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
         waitingPanel.SetActive(false);
+        seeBoardButton.SetActive(false);
         PrintBoard();
     }
 
@@ -231,7 +236,8 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     CurrentPlayerText.text = " ";
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
-                }
+                    seeBoardButton.SetActive(true);
+            }
                 else if (isoWinner)
                 {
                     Debug.Log("O Winner");
@@ -240,7 +246,8 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
-                }
+                    seeBoardButton.SetActive(true);
+            }
 
             }
             else if (playerTurn == 'O')
@@ -253,6 +260,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
+                    seeBoardButton.SetActive(true);
                 }
                 else if (isxWinner)
                 {
@@ -262,6 +270,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     playAgainButton.gameObject.SetActive(true);
                     winText.text = host + " won " + otherPlayer + " lost";
                     winPanel.SetActive(true);
+                    seeBoardButton.SetActive(true);
                 }
             }
 

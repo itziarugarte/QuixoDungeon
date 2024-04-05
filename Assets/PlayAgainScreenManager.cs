@@ -13,7 +13,6 @@ public class PlayAgainScreenManager : MonoBehaviour
     public GameObject dancingCowboy1;
     public GameObject dancingCowboy2;
     public GameObject dancingCowboy3;
-    public GameObject seeBoardBtn;
     public TMP_Text CurrentPlayerTxt;
     private int buttonClicks = 0;
     new PhotonView photonView;
@@ -49,7 +48,6 @@ public class PlayAgainScreenManager : MonoBehaviour
         playAgainButton.SetActive(false);
         CurrentPlayerTxt.text = "";
         waitingPanel.SetActive(true);
-        seeBoardBtn.SetActive(false);
         dancingCowboy1.SetActive(false);
         dancingCowboy2.SetActive(false);
         dancingCowboy3.SetActive(false);
