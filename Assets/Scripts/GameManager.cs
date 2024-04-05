@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     public string pieceSelected;
     public bool moveInProgress;
     public bool isGameFinished;
+    private string usernameOne;
+    private string usernameTwo;
 
     public Sprite nullSprite;
     public Sprite OSprite;
@@ -60,6 +62,8 @@ public class GameManager : MonoBehaviour
         moveInProgress = false;
         playAgainButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
+        usernameOne = PlayerPrefs.GetString("Username1");
+        usernameTwo = PlayerPrefs.GetString("Username2");
         PrintBoardNoDelay();
     }
 
@@ -201,14 +205,14 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                winText.text = "User 1 won User 2 lost";
+                winText.text = usernameOne + " won " + usernameTwo + " lost";
                 StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                winText.text = "User 1 lost User 2 won";
+                winText.text = usernameOne + " lost " + usernameTwo + " won";
                 StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
 
@@ -219,14 +223,14 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                winText.text = "User 1 lost User 2 won";
+                winText.text = usernameOne + " lost " + usernameTwo + " won";
                 StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                winText.text = "User 1 won User 2 lost";
+                winText.text = usernameOne + " won " + usernameTwo + " lost";
                 StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
             }
         }
