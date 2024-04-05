@@ -18,6 +18,6 @@ public class StoryModeScene : MonoBehaviour
     public IEnumerator LoadScene()
     {
         yield return new WaitForSeconds((float)0.7);
-        SceneManager.LoadScene("ChooseCharacter");
+        SceneManager.LoadScene("IntroStory");
     }
 }
