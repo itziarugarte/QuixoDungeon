@@ -55,31 +55,20 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     {
         photonView = GetComponent<PhotonView>();
         board = new char[,]
-       {
+        {
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' },
             { '-', '-', '-', '-', '-' }
-       };
-        playerTurnName = PhotonNetwork.MasterClient.NickName;
+        };
+             
         host = PhotonNetwork.MasterClient.NickName;
         otherPlayer = getOtherPlayerName();
-        char savedPlayerTurn = PlayerPrefs.HasKey("playerTurn") ?
-            PlayerPrefs.GetString("playerTurn")[0] : 'X';
+        playerTurn = 'X';
 
-        if (savedPlayerTurn == 'O')
-        {
-            playerTurn = 'O';
-            CurrentPlayerText.text = otherPlayer + "'s turn!";
-        }
-        else {
-            playerTurn = 'X';
-            CurrentPlayerText.text = host + "'s turn!";
-        }
-        char nextPlayerTurn = (playerTurn == 'X') ? 'O' : 'X';
-        PlayerPrefs.SetString("playerTurn", nextPlayerTurn.ToString());
-        PlayerPrefs.Save();
+        CurrentPlayerText.text = (playerTurn == 'X') ? $"{host}'s turn!" : $"{otherPlayer}'s turn!";
+
         numberOfMoves = 0;
 
         isGameFinished = false;
@@ -250,7 +239,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     winText.text = host + " lost " + otherPlayer + " won ";
                     winPanel.SetActive(true);
                     seeBoardButton.SetActive(true);
-            }
+                }
 
             }
             else if (playerTurn == 'O')
