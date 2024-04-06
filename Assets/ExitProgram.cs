@@ -11,6 +11,12 @@ public class ExitProgram : MonoBehaviour
 
     public void ExitApp()
     {
+        StartCoroutine(DelayExit());
+    }
+
+    private IEnumerator DelayExit()
+    {
+        yield return new WaitForSeconds((float)0.65);
         Application.Quit();
     }
 }
