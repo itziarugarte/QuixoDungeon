@@ -31,7 +31,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
     public string playerTurnName;
     public string host;
     public string otherPlayer;
-    private int numberOfGames = 0;
+    private int numberOfMoves;
 
 
     public void OnClick()
@@ -80,6 +80,7 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         char nextPlayerTurn = (playerTurn == 'X') ? 'O' : 'X';
         PlayerPrefs.SetString("playerTurn", nextPlayerTurn.ToString());
         PlayerPrefs.Save();
+        numberOfMoves = 0;
 
         isGameFinished = false;
         moveInProgress = false;
@@ -222,6 +223,8 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
             ResetButtons();
             pieceSelected = null;
             moveInProgress = false;
+            numberOfMoves++;
+            Debug.Log("Number Of Moves: " + numberOfMoves);
 
             bool isxWinner = CheckWin('X');
             bool isoWinner = CheckWin('O');
@@ -273,7 +276,13 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
                     seeBoardButton.SetActive(true);
                 }
             }
-
+            else if (numberOfMoves == 30)
+            {
+                Debug.Log("Draw");
+                isGameFinished = true;
+                CurrentPlayerText.text = "Draw";
+                playAgainButton.gameObject.SetActive(true);
+            }
         return true;
     }
 
