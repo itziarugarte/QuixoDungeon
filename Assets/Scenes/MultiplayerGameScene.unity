@@ -1510,11 +1510,11 @@ RectTransform:
   - {fileID: 91906090}
   - {fileID: 1242870388}
   - {fileID: 920562957}
+  - {fileID: 2068589187}
   - {fileID: 1500991685}
   - {fileID: 1487351738}
   - {fileID: 834460240}
   - {fileID: 615561654}
-  - {fileID: 2068589187}
   - {fileID: 178231336}
   - {fileID: 1029368329}
   m_Father: {fileID: 0}
@@ -1808,6 +1808,18 @@ MonoBehaviour:
       - m_Target: {fileID: 684463718}
         m_TargetAssemblyTypeName: MultiplayerGameManager, Assembly-CSharp
         m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2110038416}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7005,6 +7017,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1180256402}
         m_TargetAssemblyTypeName: MultiplayerQuitScene, Assembly-CSharp
         m_MethodName: OnClick2
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2110038416}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
