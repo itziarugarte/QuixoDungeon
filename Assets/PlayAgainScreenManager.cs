@@ -10,8 +10,6 @@ public class PlayAgainScreenManager : MonoBehaviour
     public string sceneName;
     public GameObject waitingPanel;
     public GameObject playAgainButton;
-    public GameObject dancingCowboy1;
-    public GameObject dancingCowboy2;
     public GameObject dancingCowboy3;
     public TMP_Text CurrentPlayerTxt;
     private int buttonClicks = 0;
@@ -48,8 +46,6 @@ public class PlayAgainScreenManager : MonoBehaviour
         playAgainButton.SetActive(false);
         CurrentPlayerTxt.text = "";
         waitingPanel.SetActive(true);
-        dancingCowboy1.SetActive(false);
-        dancingCowboy2.SetActive(false);
         dancingCowboy3.SetActive(false);
     }
 
