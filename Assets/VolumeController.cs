@@ -10,11 +10,19 @@ public class VolumeController : MonoBehaviour
 
     void Start()
     {
-    
         if (audioSource != null && musicSlider != null)
         {
-            audioSource.volume = 0.5f;
-            musicSlider.value = 0.5f;
+            if (PlayerPrefs.HasKey("MusicVolume"))
+            {
+                float savedVolume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+                musicSlider.value = savedVolume;
+                audioSource.volume = musicSlider.value;
+            }
+            else
+            {
+                audioSource.volume = 0.5f;
+                musicSlider.value = 0.5f;
+            }
         }
         else
         {
@@ -34,6 +42,8 @@ public class VolumeController : MonoBehaviour
         {
             Debug.LogWarning("VolumeController: Missing component references.");
         }
+        PlayerPrefs.SetFloat("MusicVolume", musicSlider.value);
+        PlayerPrefs.Save();
     }
 
 }
