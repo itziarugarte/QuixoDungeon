@@ -93,20 +93,32 @@ public class CharacterSelect : MonoBehaviour
     {
         bool isUserOneValid;
         bool isUserTwoValid;
+        // check username for user 1
         if (usernameOne.text.Length >= 1 && usernameOne.text.Length <= 15)
         {
             isUserOneValid = true;
             errorText1.text = "";
+        }
+        else if (usernameOne.text.Length > 15)
+        {
+            isUserOneValid = false;
+            errorText1.text = "Username too long";
         }
         else
         {
             errorText1.text = "Please enter username";
             isUserOneValid= false;
         }
+        // check username for user 2
         if (usernameTwo.text.Length >= 1 && usernameTwo.text.Length <= 15)
         {
             isUserTwoValid = true;
             errorText2.text = "";
+        }
+        else if (usernameTwo.text.Length > 15)
+        {
+            isUserTwoValid = false;
+            errorText2.text = "Username too long";
         }
         else
         {
