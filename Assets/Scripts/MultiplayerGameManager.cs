@@ -107,171 +107,170 @@ public class MultiplayerGameManager : MonoBehaviourPunCallbacks
         return false;
     }
 
-    public bool PlayMove(string positionToMove, string pieceSelected) {
+    public bool PlayMove(string positionToMove, string pieceSelected) 
+    {
+        if (pieceSelected == null) {
+            Debug.Log("pieceSelect was null ... ");
+        }
 
-            if (pieceSelected == null) {
-                Debug.Log("pieceSelect was null ... ");
-            }
-
-            int column = (int)pieceSelected[0] - 'A';
-            int row = (int)pieceSelected[1] - '1';
+        int column = (int)pieceSelected[0] - 'A';
+        int row = (int)pieceSelected[1] - '1';
 
 
-            if (playerTurn == 'O')
+        if (playerTurn == 'O')
+        {
+            board[row, column] = 'O';
+        }
+        else
+        {
+            board[row, column] = 'X';
+        }
+
+        char temp = board[row, column];
+
+            //Top Left
+        if (pieceSelected == "A1")
+        {
+            if (positionToMove != "A5" && positionToMove != "E1") return false;
+            if (positionToMove == "A5") DownMove(row, column);
+            if (positionToMove == "E1") RightMove(row, column);
+        }
+        // Bottom Left
+        else if (pieceSelected == "A5")
+        {
+            if (positionToMove != "A1" && positionToMove != "E5") return false;
+            if (positionToMove == "A1") UpMove(row, column);
+            if (positionToMove == "E5") RightMove(row, column);
+        }
+        // Top Right
+        else if (pieceSelected == "E1")
+        {
+            if (positionToMove != "A1" && positionToMove != "E5") return false;
+            if (positionToMove == "A1") LeftMove(row, column);
+            if (positionToMove == "E5") DownMove(row, column);
+        }
+        // Bottom Right
+        else if (pieceSelected == "E5")
+        {
+            if (positionToMove != "A5" && positionToMove != "E1") return false;
+            if (positionToMove == "A5") LeftMove(row, column);
+            if (positionToMove == "E1") UpMove(row, column);
+        }
+
+        else
+        {
+            // Top Row
+            if (pieceSelected[1] == '1')
             {
-                board[row, column] = 'O';
-            }
-            else
-            {
-                board[row, column] = 'X';
-            }
-
-            char temp = board[row, column];
-
-                //Top Left
-            if (pieceSelected == "A1")
-            {
-                if (positionToMove != "A5" && positionToMove != "E1") return false;
-                if (positionToMove == "A5") DownMove(row, column);
-                if (positionToMove == "E1") RightMove(row, column);
-            }
-            // Bottom Left
-            else if (pieceSelected == "A5")
-            {
-                if (positionToMove != "A1" && positionToMove != "E5") return false;
-                if (positionToMove == "A1") UpMove(row, column);
-                if (positionToMove == "E5") RightMove(row, column);
-            }
-            // Top Right
-            else if (pieceSelected == "E1")
-            {
-                if (positionToMove != "A1" && positionToMove != "E5") return false;
+                string potentialPosition = pieceSelected[0] + "5";
+                if (positionToMove != "A1" && positionToMove != "E1" && positionToMove != potentialPosition) return false;
                 if (positionToMove == "A1") LeftMove(row, column);
-                if (positionToMove == "E5") DownMove(row, column);
+                else if (positionToMove == "E1") RightMove(row, column);
+                else DownMove(row, column);
             }
-            // Bottom Right
-            else if (pieceSelected == "E5")
+            // Bottom Row
+            else if (pieceSelected[1] == '5')
             {
-                if (positionToMove != "A5" && positionToMove != "E1") return false;
+                string potentialPosition = pieceSelected[0] + "1";
+                if (positionToMove != "A5" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
                 if (positionToMove == "A5") LeftMove(row, column);
-                if (positionToMove == "E1") UpMove(row, column);
+                else if (positionToMove == "E5") RightMove(row, column);
+                else UpMove(row, column);
             }
 
-            else
+            // Left column
+            else if (pieceSelected[0] == 'A')
             {
-                // Top Row
-                if (pieceSelected[1] == '1')
-                {
-                    string potentialPosition = pieceSelected[0] + "5";
-                    if (positionToMove != "A1" && positionToMove != "E1" && positionToMove != potentialPosition) return false;
-                    if (positionToMove == "A1") LeftMove(row, column);
-                    else if (positionToMove == "E1") RightMove(row, column);
-                    else DownMove(row, column);
-                }
-                // Bottom Row
-                else if (pieceSelected[1] == '5')
-                {
-                    string potentialPosition = pieceSelected[0] + "1";
-                    if (positionToMove != "A5" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
-                    if (positionToMove == "A5") LeftMove(row, column);
-                    else if (positionToMove == "E5") RightMove(row, column);
-                    else UpMove(row, column);
-                }
+                string potentialPosition = "E" + pieceSelected[1];
+                if (positionToMove != "A1" && positionToMove != "A5" && positionToMove != potentialPosition) return false;
+                if (positionToMove == "A1") UpMove(row, column);
+                else if (positionToMove == "A5") DownMove(row, column);
+                else RightMove(row, column);
 
-                // Left column
-                else if (pieceSelected[0] == 'A')
-                {
-                    string potentialPosition = "E" + pieceSelected[1];
-                    if (positionToMove != "A1" && positionToMove != "A5" && positionToMove != potentialPosition) return false;
-                    if (positionToMove == "A1") UpMove(row, column);
-                    else if (positionToMove == "A5") DownMove(row, column);
-                    else RightMove(row, column);
-
-                }
-                // Right column
-                else if (pieceSelected[0] == 'E')
-                {
-                    string potentialPosition = "A" + pieceSelected[1];
-                    if (positionToMove != "E1" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
-                    if (positionToMove == "E1") UpMove(row, column);
-                    else if (positionToMove == "E5") DownMove(row, column);
-                    else LeftMove(row, column);
-                }
             }
+            // Right column
+            else if (pieceSelected[0] == 'E')
+            {
+                string potentialPosition = "A" + pieceSelected[1];
+                if (positionToMove != "E1" && positionToMove != "E5" && positionToMove != potentialPosition) return false;
+                if (positionToMove == "E1") UpMove(row, column);
+                else if (positionToMove == "E5") DownMove(row, column);
+                else LeftMove(row, column);
+            }
+        }
 
-            CleanupAllSelectionAnimations();
+        CleanupAllSelectionAnimations();
             
 
-            char x = positionToMove[0];
-            char y = positionToMove[1];
+        char x = positionToMove[0];
+        char y = positionToMove[1];
 
-            string move = x.ToString() + y.ToString();
+        string move = x.ToString() + y.ToString();
 
-            board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
-            PrintBoard();
-            ResetButtons();
-            pieceSelected = null;
-            moveInProgress = false;
-            numberOfMoves++;
-            Debug.Log("Number Of Moves: " + numberOfMoves);
+        board[(int)move[1] - '1', (int)move[0] - 'A'] = temp;
+        PrintBoard();
+        ResetButtons();
+        pieceSelected = null;
+        moveInProgress = false;
+        numberOfMoves++;
+        Debug.Log("Number Of Moves: " + numberOfMoves);
 
-            bool isxWinner = CheckWin('X');
-            bool isoWinner = CheckWin('O');
+        bool isxWinner = CheckWin('X');
+        bool isoWinner = CheckWin('O');
 
-            if (playerTurn == 'X')
+        if (playerTurn == 'X')
+        {
+            if (isoWinner)
             {
-                if (isxWinner)
-                {
-                    Debug.Log("X Winner");
-                    isGameFinished = true;
-                    playAgainButton.gameObject.SetActive(true);
-                    CurrentPlayerText.text = " ";
-                    winText.text = host + " won " + otherPlayer + " lost";
-                    winPanel.SetActive(true);
-                    seeBoardButton.SetActive(true);
-            }
-                else if (isoWinner)
-                {
-                    Debug.Log("O Winner");
-                    isGameFinished = true;
-                    CurrentPlayerText.text = " ";
-                    playAgainButton.gameObject.SetActive(true);
-                    winText.text = host + " lost " + otherPlayer + " won ";
-                    winPanel.SetActive(true);
-                    seeBoardButton.SetActive(true);
-                }
-
-            }
-            else if (playerTurn == 'O')
-            {
-                if (isoWinner)
-                {
-                    Debug.Log("O Winner");
-                    isGameFinished = true;
-                    CurrentPlayerText.text = " ";
-                    playAgainButton.gameObject.SetActive(true);
-                    winText.text = host + " lost " + otherPlayer + " won ";
-                    winPanel.SetActive(true);
-                    seeBoardButton.SetActive(true);
-                }
-                else if (isxWinner)
-                {
-                    Debug.Log("X Winner");
-                    isGameFinished = true;
-                    CurrentPlayerText.text = " ";
-                    playAgainButton.gameObject.SetActive(true);
-                    winText.text = host + " won " + otherPlayer + " lost";
-                    winPanel.SetActive(true);
-                    seeBoardButton.SetActive(true);
-                }
-            }
-            else if (numberOfMoves == 30)
-            {
-                Debug.Log("Draw");
+                Debug.Log("O Winner");
                 isGameFinished = true;
-                CurrentPlayerText.text = "Draw";
+                CurrentPlayerText.text = " ";
                 playAgainButton.gameObject.SetActive(true);
+                winText.text = host + " lost " + otherPlayer + " won ";
+                winPanel.SetActive(true);
+                seeBoardButton.SetActive(true);
             }
+            else if (isxWinner)
+            {
+                Debug.Log("X Winner");
+                isGameFinished = true;
+                playAgainButton.gameObject.SetActive(true);
+                CurrentPlayerText.text = " ";
+                winText.text = host + " won " + otherPlayer + " lost";
+                winPanel.SetActive(true);
+                seeBoardButton.SetActive(true);
+            }
+        }
+        else if (playerTurn == 'O')
+        {
+            if (isxWinner)
+            {
+                Debug.Log("X Winner");
+                isGameFinished = true;
+                CurrentPlayerText.text = " ";
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = host + " won " + otherPlayer + " lost";
+                winPanel.SetActive(true);
+                seeBoardButton.SetActive(true);
+            }
+            else if (isoWinner)
+            {
+                Debug.Log("O Winner");
+                isGameFinished = true;
+                CurrentPlayerText.text = " ";
+                playAgainButton.gameObject.SetActive(true);
+                winText.text = host + " lost " + otherPlayer + " won ";
+                winPanel.SetActive(true);
+                seeBoardButton.SetActive(true);
+            }
+        }
+        else if (numberOfMoves == 30)
+        {
+            Debug.Log("Draw");
+            isGameFinished = true;
+            CurrentPlayerText.text = "Draw";
+            playAgainButton.gameObject.SetActive(true);
+        }
         return true;
     }
 
