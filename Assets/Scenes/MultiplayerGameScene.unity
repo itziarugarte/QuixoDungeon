@@ -1507,6 +1507,7 @@ RectTransform:
   - {fileID: 1772498253}
   - {fileID: 1675529607}
   - {fileID: 950423103}
+  - {fileID: 178231336}
   - {fileID: 91906090}
   - {fileID: 1242870388}
   - {fileID: 920562957}
@@ -1515,7 +1516,6 @@ RectTransform:
   - {fileID: 1487351738}
   - {fileID: 834460240}
   - {fileID: 615561654}
-  - {fileID: 178231336}
   - {fileID: 1029368329}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9517,6 +9517,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sceneName: MultiplayerGameScene
   waitingPanel: {fileID: 91906086}
+  winPanel: {fileID: 950423102}
+  seeBoardButton: {fileID: 178231332}
   playAgainButton: {fileID: 1242870387}
   dancingCowboy3: {fileID: 482420980}
   CurrentPlayerTxt: {fileID: 2068589188}

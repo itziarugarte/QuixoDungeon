@@ -9,6 +9,8 @@ public class PlayAgainScreenManager : MonoBehaviour
 {
     public string sceneName;
     public GameObject waitingPanel;
+    public GameObject winPanel;
+    public GameObject seeBoardButton;
     public GameObject playAgainButton;
     public GameObject dancingCowboy3;
     public TMP_Text CurrentPlayerTxt;
@@ -47,6 +49,8 @@ public class PlayAgainScreenManager : MonoBehaviour
         CurrentPlayerTxt.text = "";
         waitingPanel.SetActive(true);
         dancingCowboy3.SetActive(false);
+        winPanel.SetActive(false);
+        seeBoardButton.SetActive(false);
     }
 
     public IEnumerator LoadScene()
