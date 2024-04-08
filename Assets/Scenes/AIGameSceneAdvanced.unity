@@ -6229,7 +6229,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: AI Move First
+  m_text: AI 1st
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b466577ce23da4c33b5127cd55308428, type: 2}
   m_sharedMaterial: {fileID: 2319840312077845483, guid: b466577ce23da4c33b5127cd55308428, type: 2}
