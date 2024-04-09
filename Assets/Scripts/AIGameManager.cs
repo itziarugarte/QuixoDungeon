@@ -97,6 +97,7 @@ public class AIGameManager : MonoBehaviour
 
     public bool PlayAIMove(string firstSelectedPiece, string secondSelectedPiece)
     {
+        GameObject.Find("AIMoveFirst").SetActive(false);
         GameObject piece = GameObject.Find(firstSelectedPiece);
         char pieceState = board[firstSelectedPiece[1] - '1', firstSelectedPiece[0] - 'A'];
         
@@ -404,17 +405,22 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                currentActivePanel = winPanel;
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
+                if (aiMovedFirst)
+                    currentActivePanel = losePanel;
+                else
+                    currentActivePanel = winPanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 2.9));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                currentActivePanel = losePanel;
-                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, seeBoardButton, 4.5));
+                if (aiMovedFirst)
+                    currentActivePanel = winPanel;
+                else
+                    currentActivePanel = losePanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 4.5));
             }
-
         }
         else if (playerTurn == 'O')
         {
@@ -422,18 +428,26 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                currentActivePanel = losePanel;
-                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, seeBoardButton, 4.5));
+                if (aiMovedFirst)
+                    currentActivePanel = winPanel;
+                else
+                    currentActivePanel = losePanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 4.5));
+                playAgainButton.gameObject.SetActive(true);
+                currentActivePanel.SetActive(true);
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                currentActivePanel = winPanel;
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
+                if (aiMovedFirst)
+                    currentActivePanel = losePanel;
+                else
+                    currentActivePanel = winPanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 2.9));
             }
         }
-        
+
         moveCounter++;
         GameObject AI = GameObject.Find("Board");
         if (!isGameFinished)
