@@ -8,6 +8,7 @@ public class AIGameManager : MonoBehaviour
 {
     GameObject playAgainButton;
     GameObject drawButton;
+    GameObject AIFirstButton;
     GameObject currentActivePanel;
     private char[,] board;
     private bool aiMovedFirst = false;
@@ -86,18 +87,25 @@ public class AIGameManager : MonoBehaviour
     {
         playAgainButton = GameObject.Find("PlayAgainBtn");
         drawButton = GameObject.Find("DrawBtn");
+        AIFirstButton = GameObject.Find("AIMoveFirst");
     }
 
     public void AIMoveFirst()
     {
-        GameObject.Find("AIMoveFirst").SetActive(false);
+        if (AIFirstButton != null)
+        {
+            AIFirstButton.SetActive(false);
+        }
         aiMovedFirst = true;
         gameObject.GetComponent<AIValueIteration>().StartAIMove(board);
     }
 
     public bool PlayAIMove(string firstSelectedPiece, string secondSelectedPiece)
     {
-        GameObject.Find("AIMoveFirst").SetActive(false);
+        if (AIFirstButton != null)
+        {
+            AIFirstButton.SetActive(false);
+        }
         GameObject piece = GameObject.Find(firstSelectedPiece);
         char pieceState = board[firstSelectedPiece[1] - '1', firstSelectedPiece[0] - 'A'];
         
