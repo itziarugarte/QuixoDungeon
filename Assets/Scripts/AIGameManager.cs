@@ -10,6 +10,7 @@ public class AIGameManager : MonoBehaviour
     GameObject drawButton;
     GameObject currentActivePanel;
     private char[,] board;
+    private bool aiMovedFirst = false;
     public string pieceSelected;
     public bool moveInProgress;
     public bool isGameFinished;
@@ -74,6 +75,7 @@ public class AIGameManager : MonoBehaviour
         playerTurn = 'X';
         isGameFinished = false;
         moveInProgress = false;
+        aiMovedFirst = false;
         playAgainButton.gameObject.SetActive(false);
         drawButton.gameObject.SetActive(false);
         moveCounter = 0;
@@ -88,6 +90,8 @@ public class AIGameManager : MonoBehaviour
 
     public void AIMoveFirst()
     {
+        GameObject.Find("AIMoveFirst").SetActive(false);
+        aiMovedFirst = true;
         gameObject.GetComponent<AIValueIteration>().StartAIMove(board);
     }
 
@@ -217,15 +221,21 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                currentActivePanel = winPanel;
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
+                if (aiMovedFirst)
+                    currentActivePanel = losePanel;
+                else
+                    currentActivePanel = winPanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 2.9));
             }
             else if (isoWinner)
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                currentActivePanel = losePanel;
-                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, seeBoardButton, 4.5));
+                if (aiMovedFirst)
+                    currentActivePanel = winPanel;
+                else
+                    currentActivePanel = losePanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 4.5));
             }
         }
         else if (playerTurn == 'O')
@@ -234,17 +244,23 @@ public class AIGameManager : MonoBehaviour
             {
                 Debug.Log("O Winner");
                 isGameFinished = true;
-                currentActivePanel = losePanel;
-                StartCoroutine(ShowPanelDelay(losePanel, playAgainButton, seeBoardButton, 4.5));
+                if (aiMovedFirst)
+                    currentActivePanel = winPanel;
+                else
+                    currentActivePanel = losePanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 4.5));
                 playAgainButton.gameObject.SetActive(true);
-                losePanel.SetActive(true);
+                currentActivePanel.SetActive(true);
             }
             else if (isxWinner)
             {
                 Debug.Log("X Winner");
                 isGameFinished = true;
-                currentActivePanel = winPanel;
-                StartCoroutine(ShowPanelDelay(winPanel, playAgainButton, seeBoardButton, 2.9));
+                if (aiMovedFirst)
+                    currentActivePanel = losePanel;
+                else
+                    currentActivePanel = winPanel;
+                StartCoroutine(ShowPanelDelay(currentActivePanel, playAgainButton, seeBoardButton, 2.9));
             }
         }
 
